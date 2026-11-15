@@ -41,6 +41,10 @@ export type TeamMember = {
   bio: string;
   /** Path under /public, e.g. "/team/erjon.jpg". Leave undefined to show initials. */
   photo?: string;
+  /** Where they work, e.g. "Pristina" or "New Jersey". */
+  location?: string;
+  /** A few skills or tools, shown as chips. */
+  skills?: string[];
 };
 export type PricingPackage = { name: string; price: string; includes: string };
 export type FaqItem = { question: string; answer: string };
@@ -205,7 +209,7 @@ export const site = {
       label: "Company",
       children: [
         { label: "About", href: "/about", description: "Who we are and how we are set up." },
-        { label: "Team", href: "/about#team", description: "The people who build it." },
+        { label: "Team", href: "/#team", description: "The people who build it." },
         { label: "Careers", href: "/careers", description: "Work with us in Pristina." },
         { label: "Contact", href: "/contact", description: "Tell us what you need built." },
       ],
@@ -289,9 +293,11 @@ export const site = {
 
   team: {
     heading: "The people who build it.",
+    line: "Real people, with real names.",
+    pickHint: "Pick someone to see what they do.",
     members: [
-      { name: "Erjon Peci", role: "Founder and AI Developer", bio: "[ONE-LINE BIO]" },
-      { name: "[SALES LEAD NAME]", role: "Client Partner, New Jersey", bio: "[ONE-LINE BIO]" },
+      { name: "Erjon Peci", role: "Founder and AI Developer", bio: "[ONE-LINE BIO]", location: "[LOCATION]", skills: ["[SKILL]"] },
+      { name: "[SALES LEAD NAME]", role: "Client Partner", location: "New Jersey", bio: "[ONE-LINE BIO]" },
       { name: "[TEAM MEMBER NAME]", role: "[ROLE]", bio: "[ONE-LINE BIO]" },
       { name: "[TEAM MEMBER NAME]", role: "[ROLE]", bio: "[ONE-LINE BIO]" },
     ] satisfies TeamMember[],
