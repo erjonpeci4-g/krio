@@ -1,0 +1,23 @@
+name: CI
+
+# Builds the site on every pull request and on pushes to dev and main.
+# Deployment itself is done by Vercel's GitHub integration (main = production).
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build

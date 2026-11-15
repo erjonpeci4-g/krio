@@ -16,6 +16,24 @@ Open http://localhost:3000.
 
 Other scripts: `npm run build` (production build, also type-checks), `npm start` (serve the build), `npm run typecheck`.
 
+## Git flow
+
+We use Git flow. Never commit straight to `main`.
+
+- **`main`**: production only. Every push to `main` deploys the live site automatically through Vercel.
+- **`dev`**: all development happens here. It is the base for new work.
+- **`feature/<name>`**: one branch per feature, created from `dev`. Open a pull request back into `dev` when done.
+- **`bugfix/<name>`**: non-urgent fixes, created from `dev` and merged back into `dev`.
+- **`release/<version>`**: created from `dev` when it is ready to ship. Only final checks and small fixes go here. Merge into `main`, tag the version (e.g. `v1.0.0`), then merge back into `dev`.
+- **`hotfix/<name>`**: urgent fixes to the live site, created from `main`. Merge into `main` (this deploys it), tag it, then merge into `dev` too.
+
+Rules:
+
+- All merges go through pull requests.
+- The CI check (`npm run build`) must pass before a merge.
+- Branch names are lowercase with hyphens, e.g. `feature/contact-form`.
+- Delete a branch after it is merged.
+
 ## Edit the text
 
 All copy, services, demos, team, pricing, FAQ and contact details live in **`content/site.ts`**. Change text there; you don't need to touch components.
