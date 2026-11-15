@@ -35,10 +35,10 @@ function Avatar({ member }: { member: TeamMember }) {
   );
 }
 
-export function Team() {
+export function Team({ tone = "alt" }: { tone?: "page" | "alt" }) {
   const { team } = site;
   return (
-    <Section id="team" tone="alt" labelledBy="team-heading">
+    <Section id="team" tone={tone} labelledBy="team-heading">
       <Reveal>
         <Eyebrow>Team</Eyebrow>
         <SectionHeading id="team-heading">{team.heading}</SectionHeading>

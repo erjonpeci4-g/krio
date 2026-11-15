@@ -3,10 +3,10 @@ import { Eyebrow, Section, SectionHeading, WithPlaceholders, buttonStyles } from
 import { Reveal } from "../Reveal";
 import { site } from "@/content/site";
 
-export function Pricing() {
+export function Pricing({ tone = "page" }: { tone?: "page" | "alt" }) {
   const { pricing, cta } = site;
   return (
-    <Section id="pricing" labelledBy="pricing-heading">
+    <Section id="pricing" tone={tone} labelledBy="pricing-heading">
       <Reveal>
         <Eyebrow>Pricing</Eyebrow>
         <SectionHeading id="pricing-heading">{pricing.heading}</SectionHeading>
