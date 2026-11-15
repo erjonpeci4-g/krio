@@ -2,7 +2,7 @@
  * Builds public/geo/globe.json for the hero globe from public-domain Natural Earth data
  * (world-atlas and us-atlas packages). Run once, or when the map needs to change:
  *
- *   node scripts/build-geo.mjs <countries-110m.json> <countries-10m.json> <states-10m.json>
+ *   npm run build:geo -- <countries-110m.json> <countries-10m.json> <states-10m.json>
  *
  * Output: GeoJSON for world land (110m), the USA (50m-ish detail from 110m is fine at globe size),
  * Pennsylvania (us-atlas 10m) and Kosovo (10m, detailed enough for the close-up zoom).
