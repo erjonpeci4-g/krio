@@ -211,7 +211,7 @@ export function HeroGlobe() {
   }, [motion]);
 
   const chipClass =
-    "pointer-events-none absolute flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-[10px] border border-line bg-white py-1.5 pl-1.5 pr-3 shadow-[0_10px_24px_-14px_rgba(11,13,16,0.35)] transition-opacity duration-300";
+    "pointer-events-none absolute flex w-max max-w-none -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-[10px] border border-line bg-white py-1.5 pl-1.5 pr-3 shadow-[0_10px_24px_-14px_rgba(11,13,16,0.35)] transition-opacity duration-300";
 
   return (
     <div
