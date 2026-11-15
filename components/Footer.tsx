@@ -34,7 +34,7 @@ export function Footer() {
           <h2 className={heading}>Company</h2>
           <ul className="space-y-2">
             <li><Link className={link} href="/about">About</Link></li>
-            <li><Link className={link} href="/about#team">Team</Link></li>
+            <li><Link className={link} href="/#team">Team</Link></li>
             <li><Link className={link} href="/careers">Careers</Link></li>
             <li><Link className={link} href="/contact">Contact</Link></li>
             <li><Link className={link} href="/privacy">Privacy policy</Link></li>

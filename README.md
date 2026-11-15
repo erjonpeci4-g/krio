@@ -39,7 +39,7 @@ Rules:
 All copy, services, demos, team, pricing, FAQ and contact details live in **`content/site.ts`**. Change text there; you don't need to touch components.
 
 - Anything in `[SQUARE BRACKETS]` is a placeholder. While developing (`npm run dev`) it shows with a yellow highlight. On the live site anything still holding a placeholder is hidden, so clients never see it. To check placeholders on a deployment, set `NEXT_PUBLIC_SHOW_PLACEHOLDERS=1`.
-- Team photos: put the file in `public/team/` and set `photo: "/team/name.jpg"` on that person. Without a photo, the card shows initials.
+- Team: each person in `team.members` takes `name`, `role`, `bio`, `location`, `skills` and `photo`. Put photos in `public/team/` (square, at least 480px) and set `photo: "/team/name.jpg"`. Without a photo the card shows initials. On the live site only people with a real name appear, and the "Choose a person" picker shows once there are two or more.
 - Demos: when a demo page exists, set `live: true` on it. The card then links to `/demos/<slug>`. (The demo pages themselves are phase 2 and not built yet.)
 
 ## Environment variables

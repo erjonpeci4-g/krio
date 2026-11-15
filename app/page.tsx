@@ -4,6 +4,7 @@ import { Work } from "@/components/sections/Work";
 import { Process } from "@/components/sections/Process";
 import { Why } from "@/components/sections/Why";
 import { Pricing } from "@/components/sections/Pricing";
+import { Team } from "@/components/sections/Team";
 import { Contact } from "@/components/sections/Contact";
 import { isPlaceholder, site } from "@/content/site";
 import { siteUrl } from "@/lib/siteUrl";
@@ -36,8 +37,9 @@ export default function Home() {
       <Work />
       <Process />
       <Why />
-      <Pricing tone="alt" />
-      <Contact />
+      <Team tone="alt" />
+      <Pricing />
+      <Contact tone="alt" />
     </>
   );
 }

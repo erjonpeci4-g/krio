@@ -35,7 +35,7 @@ export function Why({ tone = "page" }: { tone?: "page" | "alt" }) {
             })}
           </ul>
           <Reveal delay={240}>
-            <Link href="/about#team" className="group mt-8 inline-flex items-center gap-1.5 font-medium text-accent-ink">
+            <Link href="#team" className="group mt-8 inline-flex items-center gap-1.5 font-medium text-accent-ink">
               Meet the team
               <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
             </Link>
