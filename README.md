@@ -52,6 +52,7 @@ Copy `.env.example` to `.env.local` and fill in:
 | `RESEND_API_KEY` | API key from resend.com. |
 | `CONTACT_TO_EMAIL` | Inbox that receives form messages. |
 | `CONTACT_FROM_EMAIL` | Sender, on a domain verified in Resend, e.g. `Krio <website@krio.studio>`. For local tests: `Krio <onboarding@resend.dev>`. |
+| `NEXT_PUBLIC_SHOW_PLACEHOLDERS` | `1` shows the yellow `[PLACEHOLDER]` highlights on a deployment. **Currently on in Vercel (production and preview) during development.** Delete it in Vercel and redeploy before showing the site to clients. |
 
 Without the Resend variables the form shows a "not set up yet" error instead of sending.
 
