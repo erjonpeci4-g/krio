@@ -31,7 +31,7 @@ export function LiveClock({ tz }: { tz: string }) {
 
   return (
     <div>
-      <p className="font-display text-5xl font-semibold tabular-nums tracking-tight sm:text-6xl" aria-live="off">
+      <p className="font-display text-3xl font-semibold tabular-nums tracking-tight sm:text-6xl" aria-live="off">
         {now ? (
           <>
             {now.time.split("").map((ch, i) => (
@@ -39,13 +39,13 @@ export function LiveClock({ tz }: { tz: string }) {
                 {ch}
               </span>
             ))}
-            <span className="ml-2 text-xl font-medium text-muted">{now.period}</span>
+            <span className="ml-1.5 text-sm font-medium text-muted sm:ml-2 sm:text-xl">{now.period}</span>
           </>
         ) : (
           <span className="text-line-strong">--:--</span>
         )}
       </p>
-      <p className="mt-3 flex items-center gap-2 text-sm text-muted">
+      <p className="mt-2 flex items-center gap-2 text-xs text-muted sm:mt-3 sm:text-sm">
         <span
           className={`inline-block h-2 w-2 rounded-full ${working ? "live-dot bg-emerald-500" : "bg-line-strong"}`}
           aria-hidden="true"

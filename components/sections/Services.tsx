@@ -1,4 +1,4 @@
-import { Eyebrow, Section, SectionHeading } from "../ui";
+import { Section, SectionHeading } from "../ui";
 import { Reveal } from "../Reveal";
 import { ServiceTabs } from "./ServiceTabs";
 import { site } from "@/content/site";
@@ -9,12 +9,11 @@ export function Services() {
   return (
     <Section id="services" tone="alt" labelledBy="services-heading">
       <Reveal>
-        <Eyebrow>{services.heading}</Eyebrow>
-        <SectionHeading id="services-heading">{services.intro}</SectionHeading>
+        <SectionHeading id="services-heading">{services.heading}</SectionHeading>
       </Reveal>
-      <Reveal className="mt-10">
+      <div className="mt-8">
         <ServiceTabs />
-      </Reveal>
+      </div>
       <p className="mt-8 text-lg">
         {first}. <span className="text-muted">{rest.join(". ")}</span>
       </p>

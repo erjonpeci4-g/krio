@@ -13,7 +13,9 @@ export function Hero() {
     <section aria-labelledby="hero-heading" className="overflow-hidden bg-white">
       <div className="mx-auto grid w-full max-w-[1376px] items-center gap-10 px-4 pb-10 pt-10 sm:px-6 sm:pt-14 md:grid-cols-[1.15fr_1fr] md:pb-14 lg:px-12">
         <Stage>
-          <p className="m-rise mb-6 text-[11px] font-medium uppercase tracking-[0.2em] text-muted sm:text-xs">{hero.label}</p>
+          <p className="m-rise mb-6 text-[11px] font-medium uppercase tracking-[0.2em] text-muted sm:text-xs">{hero.label.split(" · ")[0]}
+            <span className="hidden sm:inline"> · {hero.label.split(" · ").slice(1).join(" · ")}</span>
+          </p>
           <h1
             id="hero-heading"
             className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-7xl"
@@ -26,7 +28,8 @@ export function Hero() {
             </span>
           </h1>
           <p className="m-rise mt-6 max-w-xl text-lg leading-relaxed text-muted" style={d(250)}>
-            {hero.subline}
+            <span className="sm:hidden">{hero.sublineShort}</span>
+            <span className="hidden sm:inline">{hero.subline}</span>
           </p>
           <div className="m-rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={d(350)}>
             <Link href={cta.href} className={buttonStyles.primary}>

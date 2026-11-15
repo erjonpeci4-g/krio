@@ -26,7 +26,17 @@ export function Reveal({ children, as: Tag = "div", className = "", delay = 0 }:
       { rootMargin: "0px 0px -8% 0px" },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    // Safety net: if it's already on screen (or the observer never fires), show it anyway.
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-visible");
+    const fallback = window.setTimeout(() => {
+      const b = el.getBoundingClientRect();
+      if (b.top < window.innerHeight) el.classList.add("is-visible");
+    }, 1500);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   return (

@@ -2,12 +2,11 @@ import Link from "next/link";
 import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { WithPlaceholders } from "./ui";
-import { isPlaceholder, servicePages, shown, site } from "@/content/site";
+import { isPlaceholder, shown, site } from "@/content/site";
 
 const heading = "mb-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-ink";
-const link = "text-muted transition-colors hover:text-ink";
 // Each column is boxed off by a line on its left (on wide screens) so it's clear what belongs together.
-const column = "text-sm lg:border-l lg:border-line lg:pl-8";
+const column = "shrink-0 border-l border-line pl-6 text-sm sm:pl-10";
 
 /** LinkedIn's "in" mark (Simple Icons, CC0). */
 function LinkedInIcon() {
@@ -26,7 +25,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-white">
-      <div className="mx-auto grid w-full max-w-[1376px] gap-10 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.2fr_1fr_1fr_1.1fr] lg:gap-8 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1376px] items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:px-12">
         <div>
           <Logo size={28} />
           <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{site.tagline}</p>
@@ -35,26 +34,6 @@ export function Footer() {
             {site.locations}
           </p>
         </div>
-
-        <nav aria-label="Services" className={column}>
-          <h2 className={heading}>Services</h2>
-          <ul className="space-y-2.5">
-            {servicePages.map((s) => (
-              <li key={s.slug}>
-                <Link className={link} href={`/services/${s.slug}`}>{s.title}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Company" className={column}>
-          <h2 className={heading}>Company</h2>
-          <ul className="space-y-2.5">
-            <li><Link className={link} href="/about">About</Link></li>
-            <li><Link className={link} href="/#team">Team</Link></li>
-            <li><Link className={link} href="/careers">Careers</Link></li>
-          </ul>
-        </nav>
 
         <div className={column}>
           <h2 className={heading}>Get in touch</h2>
