@@ -76,7 +76,7 @@ None is installed. There is a marked spot in `app/layout.tsx` (search for `ANALY
 
 | Placeholder | Where it lives | Shown on |
 |---|---|---|
-| `[hello@DOMAIN]` | `content/site.ts` → `contact.email` | Contact section, footer, privacy page |
+| `[hello@DOMAIN]` | `content/site.ts` → `contact.email` | Contact section and page, footer, privacy and careers pages |
 | `[US PHONE NUMBER]` | `content/site.ts` → `contact.phone` | Contact section, footer |
 | `[CALENDAR BOOKING LINK]` | `content/site.ts` → `contact.calendarUrl` | Contact section (becomes a button once set) |
 | `[LINKEDIN COMPANY PAGE URL]` | `content/site.ts` → `contact.linkedinUrl` | Footer |
@@ -84,9 +84,13 @@ None is installed. There is a marked spot in `app/layout.tsx` (search for `ANALY
 | `[CONFIRM: typical website build time, e.g. 1 to 2 weeks]` | `content/site.ts` → `process.steps[2].note` | How it works, step 3 |
 | `[SALES LEAD NAME]`, `[TEAM MEMBER NAME]` ×2, `[ROLE]` ×2, `[ONE-LINE BIO]` ×4 | `content/site.ts` → `team.members` | Team section |
 | `[CONFIRM: all prices with the owner before launch]` | `content/site.ts` → `pricing.note` | Pricing section |
-| `[CONFIRM: e.g. 50% to start, 50% at launch]` | `content/site.ts` → `faq.items[1]` | FAQ |
-| `[CONFIRM]` (code ownership) | `content/site.ts` → `faq.items[2]` | FAQ |
-| `[CONFIRM: typical start time]` | `content/site.ts` → `faq.items[5]` | FAQ |
+| `[CONFIRM: e.g. 50% to start, 50% at launch]` | `content/site.ts` → `terms.items` (Payments) | Working with us section |
+| `[CONFIRM]` (code ownership) | `content/site.ts` → `terms.items` (You own the code) | Working with us section |
+| `[CONFIRM: typical start time]` | `content/site.ts` → `terms.items` (Start time) | Working with us section |
+| `[LEGAL ENTITY NAME]` (contract) | `content/site.ts` → `terms.items` (Contract) | Working with us section |
+| `[CONFIRM: typical ... build time]` ×4 | `content/site.ts` → `servicePages[].timeline` | Each service page |
+| `[CONFIRM: open roles ...]` | `content/site.ts` → `careers.openRoles` | Careers page |
+| `[SALES LEAD NAME]`, `[CONFIRM: reply time ...]` | `content/site.ts` → `contactPage.firstContact` | Contact page |
 | `[DATE]` (last updated) | `app/privacy/page.tsx` | Privacy page |
 | `https://[DOMAIN]` | `.env.example` → `NEXT_PUBLIC_SITE_URL` | Not on the page; set it in Vercel |
 
@@ -101,3 +105,8 @@ None is installed. There is a marked spot in `app/layout.tsx` (search for `ANALY
 - **Placeholder team members** show a generic person icon instead of initials, so no fake initials appear.
 - **Privacy page** wording is a plain starting draft, not legal advice. Have it checked once the legal entity exists.
 - **Lighthouse** was not run during the build. Run it on the deployed site (Chrome DevTools → Lighthouse → Mobile) to confirm the 90+ target.
+- **Pages added after comparing with twinalps.com:** one page per service (`/services/websites`, `/apps`, `/ai-assistants`, `/automation`), `/about`, `/careers`, `/contact`, plus "Where we are" and "Working with us" sections on the home page. Their sample shortlist, day rates and engineer profiles were left out: they fit a staffing business, not fixed-price projects, and profiles must be real people.
+- **Service page copy** (what you get, who it's for, tools) was written for this site from the brief's services. The tool lists (`servicePages[].tools`) are sensible defaults; change them to what the team actually uses.
+- **Payments, code ownership and start time** moved from the FAQ into "Working with us", so they are not stated twice. The FAQ gained "Do I need to be technical?".
+- **"Book a call"** in the header and hero now opens `/contact`.
+- **Menus open on click**, not hover, so they work the same with a mouse, touch, and keyboard.

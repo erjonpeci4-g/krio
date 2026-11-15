@@ -1,4 +1,5 @@
-import { Code2, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Code2, Sparkles } from "lucide-react";
 import { Eyebrow, Section, SectionHeading } from "../ui";
 import { Reveal } from "../Reveal";
 import { site } from "@/content/site";
@@ -27,9 +28,20 @@ export function Services() {
               </div>
               <ul className="mt-6 divide-y divide-line">
                 {group.items.map((item) => (
-                  <li key={item.title} className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                    <span className="font-medium">{item.title}</span>
-                    <span className="text-muted">{item.text}</span>
+                  <li key={item.title}>
+                    <Link
+                      href={`/services/${item.page}`}
+                      className="group grid gap-1 py-4 sm:grid-cols-[11rem_1fr_auto] sm:gap-6"
+                    >
+                      <span className="font-medium group-hover:text-accent-ink">{item.title}</span>
+                      <span className="text-muted">{item.text}</span>
+                      <ArrowRight
+                        size={16}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                        className="hidden self-center text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent-ink sm:block"
+                      />
+                    </Link>
                   </li>
                 ))}
               </ul>

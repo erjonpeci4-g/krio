@@ -6,7 +6,25 @@
  * invented content (no fake clients, numbers, reviews or people).
  */
 
-export type ServiceItem = { title: string; text: string };
+export type ServiceItem = { title: string; text: string; /** slug of the service page it belongs to */ page: ServiceSlug };
+export type ServiceSlug = "websites" | "apps" | "ai-assistants" | "automation";
+export type ServicePage = {
+  slug: ServiceSlug;
+  title: string;
+  /** Short line used in menus and cards. */
+  short: string;
+  intro: string;
+  whatYouGet: { title: string; text: string }[];
+  goodFor: string;
+  tools: string[];
+  timeline: string;
+  price: string;
+  priceNote?: string;
+};
+export type NavLink = { label: string; href: string; description?: string };
+export type NavItem = NavLink | { label: string; children: NavLink[] };
+export type Term = { title: string; text: string };
+export type Location = { city: string; role: string; text: string; timezone: string };
 export type ServiceGroup = { title: string; icon: "code" | "sparkles"; items: ServiceItem[] };
 export type Demo = {
   slug: string;
@@ -29,6 +47,91 @@ export type FaqItem = { question: string; answer: string };
 
 /** True when a value is still an unfilled [PLACEHOLDER]. */
 export const isPlaceholder = (value: string | undefined) => !value || /^\[.*\]$/.test(value.trim());
+
+/** One page per service at /services/[slug]. Order here is the order in menus. */
+export const servicePages: ServicePage[] = [
+  {
+    slug: "websites",
+    title: "Websites",
+    short: "Fast, clear sites that turn visitors into customers.",
+    intro:
+      "Most visitors decide in a few seconds whether to call you. We build sites that load fast, read clearly on a phone, and make the next step obvious.",
+    whatYouGet: [
+      { title: "Custom design", text: "Made for your business, not a template with your logo on it." },
+      { title: "Mobile-ready", text: "Most of your visitors are on a phone. The site is built for that first." },
+      { title: "Forms that reach you", text: "Contact and quote requests land straight in your inbox." },
+      { title: "Online booking", text: "Optional. Customers pick a time without calling." },
+      { title: "Basic SEO setup", text: "Page titles, descriptions, sitemap, and a link to your Google Business profile." },
+      { title: "Hosting handled", text: "We put it live and keep it fast, safe, and up to date on a care plan." },
+    ],
+    goodFor:
+      "Clinics, law firms, contractors, salons, gyms, and any business whose website is missing, slow, or out of date.",
+    tools: ["Next.js", "React", "Tailwind CSS", "Vercel"],
+    timeline: "[CONFIRM: typical website build time, e.g. 1 to 2 weeks]",
+    price: "$3,000 to $6,000",
+  },
+  {
+    slug: "apps",
+    title: "Web and mobile apps",
+    short: "Portals, internal tools, and apps your team or customers log in to.",
+    intro:
+      "When spreadsheets, email threads, and off-the-shelf tools stop fitting how you work, we build the tool that does.",
+    whatYouGet: [
+      { title: "Customer portals", text: "One place for your clients to see invoices, files, and status." },
+      { title: "Internal tools", text: "Dashboards and admin systems that replace spreadsheets." },
+      { title: "Mobile apps", text: "iPhone and Android apps." },
+      { title: "Booking and scheduling", text: "Appointments, reminders, and calendars that run themselves." },
+      { title: "Logins and permissions", text: "Each person sees only what they should." },
+      { title: "Data dashboards", text: "Your numbers in one clear view." },
+    ],
+    goodFor:
+      "Businesses that run on spreadsheets, type the same data into several tools, or want to give clients a place to log in.",
+    tools: ["Next.js", "React", "React Native", "PostgreSQL"],
+    timeline: "[CONFIRM: typical app build time]",
+    price: "Quoted per project",
+    priceNote: "You get a fixed price after a short call.",
+  },
+  {
+    slug: "ai-assistants",
+    title: "AI assistants",
+    short: "Chat and voice agents that answer questions and book appointments.",
+    intro:
+      "An AI assistant trained on your business answers the questions your front desk hears every day, and books the appointment when the customer is ready. Day and night.",
+    whatYouGet: [
+      { title: "Chat on your website", text: "Answers questions about your services, prices, hours, and policies." },
+      { title: "Voice for phone calls", text: "Picks up when your team can't." },
+      { title: "Books appointments", text: "Connected to your calendar, so bookings land where you already look." },
+      { title: "Hands off to a person", text: "When a question needs a human, it passes the conversation to your team." },
+      { title: "Trained on your business", text: "Your services, your rules, your tone. Not generic answers." },
+      { title: "Tested before launch", text: "We check it against real questions from your business before it goes live." },
+    ],
+    goodFor:
+      "Businesses that miss calls after hours, or whose staff spend hours a day answering the same questions.",
+    tools: ["Claude and GPT models", "Your booking calendar", "Twilio for phone"],
+    timeline: "[CONFIRM: typical AI assistant build time]",
+    price: "$8,000 to $15,000",
+    priceNote: "As part of a website with booking and an AI assistant. Added to an existing site, it is quoted per project.",
+  },
+  {
+    slug: "automation",
+    title: "Automation and integrations",
+    short: "Repeated manual tasks handled automatically, and your tools working together.",
+    intro:
+      "If someone on your team copies data from one tool to another, sends the same reminder every day, or builds the same report every week, that work can usually run on its own.",
+    whatYouGet: [
+      { title: "Your tools connected", text: "Payments, calendar, accounting, and messaging working together." },
+      { title: "Reminders and follow-ups", text: "Sent on time, every time, without anyone remembering to." },
+      { title: "Reports on a schedule", text: "Built and sent automatically." },
+      { title: "AI inside your software", text: "Smart features added to software you already have, like summaries, sorting, and draft replies." },
+      { title: "Data dashboards", text: "Numbers from all your tools in one clear view." },
+    ],
+    goodFor: "Any team that loses hours each week to copy-paste, reminders, and manual reports.",
+    tools: ["n8n", "Zapier", "Custom code", "The APIs of tools you already use"],
+    timeline: "[CONFIRM: typical automation build time]",
+    price: "Quoted per project",
+    priceNote: "You get a fixed price after a short call.",
+  },
+];
 
 export const site = {
   name: "Krio",
@@ -55,14 +158,28 @@ export const site = {
   },
 
   nav: [
-    { label: "Services", href: "#services" },
-    { label: "Work", href: "#work" },
-    { label: "Process", href: "#process" },
-    { label: "Team", href: "#team" },
-    { label: "Pricing", href: "#pricing" },
-  ],
+    {
+      label: "Services",
+      children: [
+        ...servicePages.map((s) => ({ label: s.title, href: `/services/${s.slug}`, description: s.short })),
+        { label: "All services", href: "/#services" },
+      ],
+    },
+    { label: "Work", href: "/#work" },
+    { label: "Process", href: "/#process" },
+    { label: "Pricing", href: "/#pricing" },
+    {
+      label: "Company",
+      children: [
+        { label: "About", href: "/about", description: "Who we are and how we are set up." },
+        { label: "Team", href: "/#team", description: "The people who build it." },
+        { label: "Careers", href: "/careers", description: "Work with us in Pristina." },
+        { label: "Contact", href: "/contact", description: "Tell us what you need built." },
+      ],
+    },
+  ] satisfies NavItem[] as NavItem[],
 
-  cta: { label: "Book a call", href: "#contact" },
+  cta: { label: "Book a call", href: "/contact" },
 
   hero: {
     label: "SOFTWARE & AI STUDIO · PRISTINA → NEW JERSEY",
@@ -80,23 +197,23 @@ export const site = {
         title: "Software development",
         icon: "code",
         items: [
-          { title: "Websites", text: "Fast, clear sites that turn visitors into customers." },
-          { title: "Web apps", text: "Custom tools your team or your customers log in to." },
-          { title: "Mobile apps", text: "iPhone and Android apps." },
-          { title: "Booking and scheduling", text: "Appointments, reminders, and calendars that run themselves." },
-          { title: "Customer portals", text: "One place for your clients to see invoices, files, and status." },
-          { title: "Internal tools", text: "Dashboards and admin systems that replace spreadsheets." },
-          { title: "Integrations", text: "Your payments, calendar, accounting, and messaging tools working together." },
+          { title: "Websites", text: "Fast, clear sites that turn visitors into customers.", page: "websites" },
+          { title: "Web apps", text: "Custom tools your team or your customers log in to.", page: "apps" },
+          { title: "Mobile apps", text: "iPhone and Android apps.", page: "apps" },
+          { title: "Booking and scheduling", text: "Appointments, reminders, and calendars that run themselves.", page: "apps" },
+          { title: "Customer portals", text: "One place for your clients to see invoices, files, and status.", page: "apps" },
+          { title: "Internal tools", text: "Dashboards and admin systems that replace spreadsheets.", page: "apps" },
+          { title: "Integrations", text: "Your payments, calendar, accounting, and messaging tools working together.", page: "automation" },
         ],
       },
       {
         title: "AI development",
         icon: "sparkles",
         items: [
-          { title: "AI assistants", text: "Chat and voice agents that answer questions and book appointments, day and night." },
-          { title: "Workflow automation", text: "Repeated manual tasks handled automatically." },
-          { title: "AI inside your product", text: "Smart features added to software you already have." },
-          { title: "Data dashboards", text: "Your numbers in one clear view." },
+          { title: "AI assistants", text: "Chat and voice agents that answer questions and book appointments, day and night.", page: "ai-assistants" },
+          { title: "Workflow automation", text: "Repeated manual tasks handled automatically.", page: "automation" },
+          { title: "AI inside your product", text: "Smart features added to software you already have.", page: "automation" },
+          { title: "Data dashboards", text: "Your numbers in one clear view.", page: "apps" },
         ],
       },
     ] satisfies ServiceGroup[],
@@ -204,8 +321,10 @@ export const site = {
         question: "Where is your team?",
         answer: "Our engineers are in Pristina, Kosovo. Your point of contact is in New Jersey.",
       },
-      { question: "How do payments work?", answer: "[CONFIRM: e.g. 50% to start, 50% at launch]" },
-      { question: "Who owns the code?", answer: "You do, once the project is paid in full. [CONFIRM]" },
+      {
+        question: "Do I need to be technical?",
+        answer: "No. We explain every choice in plain words and handle the technical side.",
+      },
       {
         question: "Can you work with what we already have?",
         answer: "Yes. We can improve, connect to, or replace your current site or software.",
@@ -214,8 +333,81 @@ export const site = {
         question: "What happens after launch?",
         answer: "The care plan covers hosting, updates, and fixes. You can also take everything in-house.",
       },
-      { question: "How fast can you start?", answer: "[CONFIRM: typical start time]" },
     ] satisfies FaqItem[],
+  },
+
+  terms: {
+    heading: "Plain terms, in writing.",
+    line: "What working with us looks like, before you sign anything.",
+    items: [
+      { title: "Fixed price", text: "You get a fixed quote and a timeline in writing before we start. No hourly billing." },
+      { title: "Payments", text: "[CONFIRM: e.g. 50% to start, 50% at launch]" },
+      { title: "You own the code", text: "Once the project is paid in full, the code is yours. [CONFIRM]" },
+      { title: "Start time", text: "[CONFIRM: typical start time]" },
+      { title: "Contract", text: "A written agreement with [LEGAL ENTITY NAME]." },
+      { title: "Communication", text: "In English. Your contact is in New Jersey, on Eastern Time." },
+    ] satisfies Term[],
+  },
+
+  locationsSection: {
+    heading: "Two places, one team.",
+    places: [
+      {
+        city: "Pristina, Kosovo",
+        role: "Engineering",
+        text: "Where we design and build. Our developers work while you sleep, so feedback you send in the afternoon turns into progress by morning.",
+        timezone: "Central European Time, six hours ahead of New York",
+      },
+      {
+        city: "New Jersey, USA",
+        role: "Client contact",
+        text: "Your point of contact for calls, quotes, and questions. Local, in your time zone, and easy to reach.",
+        timezone: "Eastern Time",
+      },
+    ] satisfies Location[],
+  },
+
+  about: {
+    seoDescription: "Krio is a software and AI studio with engineers in Pristina, Kosovo and a client contact in New Jersey.",
+    heading: "A software and AI studio, from Pristina to New Jersey.",
+    lead: "We build custom software and AI systems for growing businesses. Websites, apps, AI assistants, and automation, built properly and priced up front.",
+    nameStory: {
+      title: "The name",
+      text: "Krio (said KREE-oh) comes from the Albanian word \"krijo\", which means \"create\". That is the job: we make things that work for your business.",
+    },
+    principles: {
+      title: "How we work",
+      items: [
+        { title: "Simplest fix first", text: "Tell us the problem. We recommend the smallest thing that solves it, not the biggest thing we could sell." },
+        { title: "Price before work", text: "A fixed quote in writing before we start. You know what you pay." },
+        { title: "Plain words", text: "No jargon. If we can't explain a choice simply, we shouldn't make it." },
+        { title: "Built to last", text: "After launch we keep it fast, safe, and up to date, or hand everything over to you." },
+      ],
+    },
+  },
+
+  careers: {
+    seoDescription: "Work with Krio. We build software and AI for US businesses from Pristina, Kosovo.",
+    heading: "Work with us.",
+    lead: "Our engineering team is in Pristina. We build websites, apps, and AI systems for US businesses.",
+    openRolesTitle: "Open roles",
+    openRoles: "[CONFIRM: open roles, or \"No open roles right now\"]",
+    applyTitle: "Want to work with us anyway?",
+    apply: "Send your CV and a link to your work to",
+  },
+
+  contactPage: {
+    seoDescription: "Tell Krio what you need built. Book a 30-minute call and get a clear answer on price and timing.",
+    firstContact: {
+      label: "Your first contact",
+      name: "[SALES LEAD NAME]",
+      role: "Client Partner, New Jersey",
+      reply: "[CONFIRM: reply time, e.g. we reply within one business day]",
+    },
+    whatToInclude: {
+      title: "What helps us answer fast",
+      items: ["What you want built, or the problem you want gone", "What you use today, if anything", "When you need it", "A rough budget, if you have one"],
+    },
   },
 
   contactSection: {
