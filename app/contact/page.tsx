@@ -19,13 +19,13 @@ export default function ContactPage() {
     <>
       <PageIntro eyebrow="Contact" title={contactSection.heading} lead={contactSection.line} />
       <Section tone="alt" labelledBy="form-heading">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid gap-10">
           <div>
             <h2 id="form-heading" className="sr-only">Send us a message</h2>
             <ContactForm />
           </div>
 
-          <aside className="space-y-6">
+          <aside className="grid gap-6 md:grid-cols-2">
             <div className="rounded-xl border border-line bg-white p-6">
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">{person.label}</p>
               <div className="mt-4 flex items-center gap-4">

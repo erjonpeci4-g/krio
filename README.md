@@ -110,3 +110,12 @@ None is installed. There is a marked spot in `app/layout.tsx` (search for `ANALY
 - **Payments, code ownership and start time** moved from the FAQ into "Working with us", so they are not stated twice. The FAQ gained "Do I need to be technical?".
 - **"Book a call"** in the header and hero now opens `/contact`.
 - **Menus open on click**, not hover, so they work the same with a mouse, touch, and keyboard.
+
+## Motion
+
+The site animates as you scroll, inspired by twinalps.com but built from Krio's own brand (the ring).
+
+- **Where it lives:** keyframes and the pause rules are in `app/globals.css` (section "Motion"). Hooks are in `lib/motion.ts`. `<Stage>` (`components/motion/Stage.tsx`) starts a scene when it scrolls into view. Inside it, elements with `m-rise`, `m-pop`, `m-grow-x`, `m-grow-y`, `m-draw`, `m-flash` or `m-strike` play once, delayed by `style={d(ms)}` from `lib/anim.ts`.
+- **Scenes:** typing hero headline and New Jersey → Pristina arc (`HeroVisual`), service tabs with animated mocks (`components/mocks/Mocks.tsx`), process story with a sample project, demo card previews, live Pristina / New Jersey clocks, "What changes" strike-throughs on service pages, and the contact form that writes its own message.
+- **Off switch:** the "Pause motion" button (saved in the visitor's browser) and the system "reduce motion" setting both jump every animation to its finished state.
+- **Sample data:** every mock is marked as sample or example (e.g. "Sample Clinic", `sample-clinic.example`). Replace with real work once it exists; never with invented clients.

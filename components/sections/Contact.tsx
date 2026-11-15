@@ -8,13 +8,15 @@ export function Contact() {
   const { contactSection, contact } = site;
   return (
     <Section id="contact" labelledBy="contact-heading">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <Reveal>
           <Eyebrow>Contact</Eyebrow>
           <SectionHeading id="contact-heading">{contactSection.heading}</SectionHeading>
-          <p className="mt-5 max-w-md text-lg text-muted">{contactSection.line}</p>
+          <p className="mt-5 max-w-xl text-lg text-muted">{contactSection.line}</p>
+        </Reveal>
 
-          <ul className="mt-10 space-y-4">
+        <Reveal delay={80}>
+          <ul className="space-y-4">
             <li className="flex items-center gap-3">
               <Mail size={20} strokeWidth={1.75} className="text-accent-ink" aria-hidden="true" />
               {isPlaceholder(contact.email) ? (
@@ -33,7 +35,7 @@ export function Contact() {
             </li>
           </ul>
 
-          <div className="mt-8">
+          <div className="mt-6">
             {isPlaceholder(contact.calendarUrl) ? (
               <p className="flex items-center gap-3 text-sm text-muted">
                 <CalendarDays size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -47,10 +49,10 @@ export function Contact() {
             )}
           </div>
         </Reveal>
+      </div>
 
-        <Reveal delay={80}>
-          <ContactForm />
-        </Reveal>
+      <div className="mt-12">
+        <ContactForm />
       </div>
     </Section>
   );
