@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight, CalendarCheck, LayoutDashboard, MessageSquare } from "lucide-react";
 import { Eyebrow, Section, SectionHeading } from "../ui";
 import { Reveal } from "../Reveal";
+import { Stage } from "../motion/Stage";
+import { BookingMock, ChatMock, PortalMock } from "../mocks/Mocks";
 import { site, type Demo } from "@/content/site";
 
 const icons: Record<string, typeof CalendarCheck> = {
@@ -10,21 +12,32 @@ const icons: Record<string, typeof CalendarCheck> = {
   "client-portal": LayoutDashboard,
 };
 
+const previews: Record<string, () => React.ReactElement> = {
+  "clinic-booking": () => <BookingMock />,
+  "ai-receptionist": () => <ChatMock compact />,
+  "client-portal": () => <PortalMock />,
+};
+
 function DemoCardBody({ demo }: { demo: Demo }) {
   const Icon = icons[demo.slug] ?? LayoutDashboard;
+  const Preview = previews[demo.slug];
   return (
     <>
-      <div className="flex items-start justify-between">
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-accent-soft text-accent-ink">
-          <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
-        </span>
+      <Stage className="relative h-56 overflow-hidden rounded-lg bg-alt p-4" aria-hidden="true">
+        <div className="origin-top scale-[0.92]">{Preview ? <Preview /> : null}</div>
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-alt to-transparent" />
+      </Stage>
+      <div className="mt-6 flex items-start justify-between gap-3">
+        <div className="inline-flex items-center gap-2">
+          <Icon size={18} strokeWidth={1.75} className="text-accent-ink" aria-hidden="true" />
+          <h3 className="text-xl font-semibold">{demo.title}</h3>
+        </div>
         <span className="rounded-md border border-line-strong px-2 py-0.5 text-xs font-medium uppercase tracking-wider text-ink">
           Demo
         </span>
       </div>
-      <h3 className="mt-8 text-xl font-semibold">{demo.title}</h3>
       <p className="mt-2 text-muted">{demo.text}</p>
-      <p className="mt-auto pt-8 text-sm font-medium">
+      <p className="mt-auto pt-6 text-sm font-medium">
         {demo.live ? (
           <span className="inline-flex items-center gap-1 text-accent-ink">
             Try the demo <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Code2, Sparkles } from "lucide-react";
 import { Eyebrow, Section, SectionHeading } from "../ui";
 import { Reveal } from "../Reveal";
+import { ServiceTabs } from "./ServiceTabs";
 import { site } from "@/content/site";
 
 const icons = { code: Code2, sparkles: Sparkles };
@@ -15,7 +16,12 @@ export function Services() {
         <SectionHeading id="services-heading">{services.intro}</SectionHeading>
       </Reveal>
 
-      <div className="mt-14 grid gap-6 lg:grid-cols-2">
+      <Reveal className="mt-14">
+        <ServiceTabs />
+      </Reveal>
+
+      <h3 className="mt-20 text-2xl font-semibold">Everything we build</h3>
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
         {services.groups.map((group, gi) => {
           const Icon = icons[group.icon];
           return (

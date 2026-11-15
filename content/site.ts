@@ -20,11 +20,13 @@ export type ServicePage = {
   timeline: string;
   price: string;
   priceNote?: string;
+  /** "Today" problems and what changes with Krio, shown side by side on the service page. */
+  compare: { today: string; krio: string }[];
 };
 export type NavLink = { label: string; href: string; description?: string };
 export type NavItem = NavLink | { label: string; children: NavLink[] };
 export type Term = { title: string; text: string };
-export type Location = { city: string; role: string; text: string; timezone: string };
+export type Location = { city: string; role: string; text: string; timezone: string; /** IANA time zone for the live clock */ tz: string };
 export type ServiceGroup = { title: string; icon: "code" | "sparkles"; items: ServiceItem[] };
 export type Demo = {
   slug: string;
@@ -69,6 +71,11 @@ export const servicePages: ServicePage[] = [
     tools: ["Next.js", "React", "Tailwind CSS", "Vercel"],
     timeline: "[CONFIRM: typical website build time, e.g. 1 to 2 weeks]",
     price: "$3,000 to $6,000",
+    compare: [
+      { today: "Visitors leave before they call.", krio: "A fast site that makes the next step obvious." },
+      { today: "The site breaks on a phone.", krio: "Built for phones first." },
+      { today: "Quote requests get lost in a shared inbox.", krio: "Every request lands where you will see it." },
+    ],
   },
   {
     slug: "apps",
@@ -90,6 +97,11 @@ export const servicePages: ServicePage[] = [
     timeline: "[CONFIRM: typical app build time]",
     price: "Quoted per project",
     priceNote: "You get a fixed price after a short call.",
+    compare: [
+      { today: "The business runs on spreadsheets.", krio: "One tool, built around how you work." },
+      { today: "The same data is typed into three places.", krio: "Enter it once. Everything else updates." },
+      { today: "Clients email to ask for status.", krio: "Clients log in and see it themselves." },
+    ],
   },
   {
     slug: "ai-assistants",
@@ -111,6 +123,11 @@ export const servicePages: ServicePage[] = [
     timeline: "[CONFIRM: typical AI assistant build time]",
     price: "$8,000 to $15,000",
     priceNote: "As part of a website with booking and an AI assistant. Added to an existing site, it is quoted per project.",
+    compare: [
+      { today: "Calls after 5 PM go to voicemail.", krio: "Questions get answered day and night." },
+      { today: "Staff answer the same questions all day.", krio: "The assistant handles the routine ones." },
+      { today: "Bookings depend on someone picking up.", krio: "Customers book while they are interested." },
+    ],
   },
   {
     slug: "automation",
@@ -130,6 +147,11 @@ export const servicePages: ServicePage[] = [
     timeline: "[CONFIRM: typical automation build time]",
     price: "Quoted per project",
     priceNote: "You get a fixed price after a short call.",
+    compare: [
+      { today: "Someone copies data between tools every day.", krio: "Your tools pass it along on their own." },
+      { today: "Reminders go out when someone remembers.", krio: "They go out on time, every time." },
+      { today: "Reports take an afternoon to build.", krio: "They arrive in your inbox, already done." },
+    ],
   },
 ];
 
@@ -184,6 +206,9 @@ export const site = {
   hero: {
     label: "SOFTWARE & AI STUDIO · PRISTINA → NEW JERSEY",
     headline: "Custom software and AI, built for your business.",
+    /** The first line of the headline types through these. The first one is the resting state. */
+    typed: ["Custom software and AI", "Websites", "Booking systems", "AI assistants", "Customer portals", "Automations"],
+    typedTail: "built for your business.",
     subline:
       "We design and build websites, apps, and AI systems that take work off your plate. Fixed quotes. Clear timelines. A team you can reach.",
     secondary: { label: "See what we build", href: "#services" },
@@ -351,18 +376,21 @@ export const site = {
 
   locationsSection: {
     heading: "Two places, one team.",
+    line: "Six hours apart. Feedback you send in the afternoon is waiting for our engineers when they start their day.",
     places: [
       {
         city: "Pristina, Kosovo",
         role: "Engineering",
         text: "Where we design and build. Our developers work while you sleep, so feedback you send in the afternoon turns into progress by morning.",
         timezone: "Central European Time, six hours ahead of New York",
+        tz: "Europe/Belgrade",
       },
       {
         city: "New Jersey, USA",
         role: "Client contact",
         text: "Your point of contact for calls, quotes, and questions. Local, in your time zone, and easy to reach.",
         timezone: "Eastern Time",
+        tz: "America/New_York",
       },
     ] satisfies Location[],
   },
@@ -414,6 +442,9 @@ export const site = {
     heading: "Tell us what you need built.",
     line: "Book a 30-minute call. You'll get a clear answer on price and timing. No pressure.",
     budgets: ["Under $5,000", "$5,000 to $10,000", "$10,000 to $25,000", "$25,000+", "Not sure yet"],
+    /** Chips in the contact form. Picking them writes the message preview. */
+    needs: ["Website", "Online booking", "AI assistant", "App or portal", "Automation", "Not sure yet"],
+    timings: ["As soon as possible", "In the next 1 to 3 months", "Just exploring"],
     success: "Thanks. We got your message and will get back to you soon.",
     error: "Something went wrong and your message was not sent. Please try again, or email us directly.",
   },

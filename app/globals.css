@@ -19,7 +19,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 7rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -46,21 +46,83 @@
   }
 }
 
-/* Soft fade-and-rise on scroll. Only hides content when JS is running and motion is allowed. */
+/* ---------- Motion ----------
+   Everything below is decoration. When the visitor prefers reduced motion, or presses
+   "Pause motion" (html[data-motion="paused"]), every animation jumps to its end state. */
+
+:root {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Soft fade-and-rise on scroll. Only hides content when JS runs and motion is on. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal {
+  html.js:not([data-motion="paused"]) .reveal {
     opacity: 0;
     transform: translateY(14px);
     transition: opacity 600ms ease, transform 600ms ease;
   }
-  .js .reveal.is-visible {
+  html.js:not([data-motion="paused"]) .reveal.is-visible {
     opacity: 1;
     transform: none;
   }
 }
 
+@keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes digit-in { from { opacity: 0; transform: translateY(-40%); } to { opacity: 1; transform: none; } }
+@keyframes flash { 0% { opacity: 0; } 12%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes strike { from { background-size: 0% 2px; } to { background-size: 100% 2px; } }
+@keyframes highlight { from { background-color: var(--color-accent-soft); } to { background-color: transparent; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(47 107 255 / 0.35); } 100% { box-shadow: 0 0 0 10px rgb(47 107 255 / 0); } }
+@keyframes dot-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-3px); opacity: 1; } }
+
+/* Staged animations: elements wait until their .stage gets .play (in view), then run with --d delay. */
+.stage.play .m-rise { animation: rise-in 600ms var(--ease) var(--d, 0ms) both; }
+.stage.play .m-pop { animation: pop-in 450ms var(--ease) var(--d, 0ms) both; }
+.stage.play .m-fade { animation: fade-in 500ms ease var(--d, 0ms) both; }
+.stage.play .m-grow-y { transform-origin: bottom; animation: grow-y 700ms var(--ease) var(--d, 0ms) both; }
+.stage.play .m-grow-x { transform-origin: left; animation: grow-x 900ms var(--ease) var(--d, 0ms) both; }
+.stage.play .m-draw { stroke-dasharray: 1; animation: draw 1400ms var(--ease) var(--d, 0ms) both; }
+.stage.play .m-flash { animation: flash var(--len, 900ms) linear var(--d, 0ms) both; }
+.stage.play .m-strike {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 100% 2px;
+  animation: strike 700ms var(--ease) var(--d, 0ms) both;
+}
+.js .stage:not(.play) :is(.m-rise, .m-pop, .m-fade, .m-flash) { opacity: 0; }
+.js .stage:not(.play) :is(.m-grow-y) { transform: scaleY(0); }
+.js .stage:not(.play) :is(.m-grow-x) { transform: scaleX(0); }
+.js .stage:not(.play) .m-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.m-strike { background-size: 0% 2px; }
+
+.caret { display: inline-block; width: 0.06em; height: 0.9em; margin-left: 0.06em; background: var(--color-accent); vertical-align: -0.05em; animation: blink 1s steps(1) infinite; }
+.digit { display: inline-block; animation: digit-in 450ms var(--ease) both; }
+.page-enter { animation: page-in 450ms var(--ease) both; }
+.flash-change { animation: highlight 900ms ease both; }
+.typing-dot { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: currentColor; animation: dot-bounce 1s infinite; }
+.live-dot { animation: pulse 1.6s ease-out infinite; }
+
+/* Motion off: run every animation straight to its end state. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
   }
+}
+html[data-motion="paused"] { scroll-behavior: auto; }
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
 }

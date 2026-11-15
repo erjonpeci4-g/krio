@@ -4,6 +4,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/siteUrl";
+import { motionBootScript } from "@/lib/anim";
+import { MotionControls } from "@/components/motion/MotionControls";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -38,8 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-US" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <head>
-        {/* Lets the scroll animations hide content only when JS is running. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Marks JS as running and applies a saved "Pause motion" choice before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
         {/*
           ANALYTICS: add a privacy-friendly analytics script here once the owner picks one
           (for example Plausible, Fathom, or Vercel Web Analytics). Nothing is loaded today.
@@ -55,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <MotionControls />
       </body>
     </html>
   );
