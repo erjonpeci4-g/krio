@@ -69,8 +69,16 @@ function Dropdown({ label, items }: { label: string; items: NavLink[] }) {
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const goTopOnArrival = useRef(false);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    // Arrived on home via the logo: always start at the very top.
+    if (pathname === "/" && goTopOnArrival.current) {
+      goTopOnArrival.current = false;
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    }
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -82,7 +90,22 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" aria-label="Krio home" className="shrink-0">
+        <Link
+          href="/"
+          aria-label="Krio home"
+          className="shrink-0"
+          onClick={(e) => {
+            // The logo always means "top of the home page", never a #section.
+            if (pathname === "/") {
+              e.preventDefault();
+              history.replaceState(null, "", "/");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              setOpen(false);
+            } else {
+              goTopOnArrival.current = true;
+            }
+          }}
+        >
           <Logo size={26} />
         </Link>
 
