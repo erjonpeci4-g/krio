@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #ffffff;
+  --color-alt: #f4f5f7;
+  --color-ink: #0b0d10;
+  --color-muted: #4b5563;
+  --color-line: #e3e6ea;
+  --color-line-strong: #cfd4da;
+  --color-accent: #2f6bff;
+  /* Darker shade of the accent for small text, so it passes 4.5:1 on light grey too. */
+  --color-accent-ink: #2457e6;
+  --color-accent-soft: #eaf0ff;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+}
+
+/* Soft fade-and-rise on scroll. Only hides content when JS is running and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
