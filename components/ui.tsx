@@ -27,7 +27,7 @@ export function Section({
       aria-labelledby={labelledBy}
       className={`${tone === "alt" ? "bg-alt" : "bg-page"} border-t border-line py-20 sm:py-28`}
     >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">{children}</div>
+      <div className="mx-auto w-full max-w-[1376px] px-4 sm:px-6 lg:px-12">{children}</div>
     </section>
   );
 }

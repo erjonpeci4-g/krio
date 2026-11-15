@@ -12,7 +12,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-white">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid w-full max-w-[1376px] gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:px-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <Logo size={30} />
           <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.28em] text-muted">{site.tagline}</p>
@@ -66,7 +66,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line">
-        <p className="mx-auto w-full max-w-6xl px-4 py-6 text-xs text-muted sm:px-6">
+        <p className="mx-auto w-full max-w-[1376px] px-4 py-6 text-xs text-muted sm:px-6 lg:px-12">
           © {year} <WithPlaceholders text={site.legalEntity} />. All rights reserved.
         </p>
       </div>

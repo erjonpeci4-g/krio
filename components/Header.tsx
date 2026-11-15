@@ -89,7 +89,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 w-full max-w-[1376px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-12">
         <Link
           href="/"
           aria-label="Krio home"
@@ -148,7 +148,7 @@ export function Header() {
           aria-label="Mobile"
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white md:hidden"
         >
-          <div className="mx-auto max-w-6xl px-4 py-2">
+          <div className="mx-auto max-w-[1376px] px-4 py-2">
             {site.nav.map((item) =>
               hasChildren(item) ? (
                 <div key={item.label} className="border-b border-line py-3">
