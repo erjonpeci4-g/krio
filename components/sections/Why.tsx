@@ -7,7 +7,7 @@ import { site } from "@/content/site";
 
 const icons = { moon: Moon, phone: Phone, receipt: ReceiptText };
 
-/** Why Krio, with the live Pristina / New Jersey clocks that prove the overnight point. */
+/** Why Krio, with the live Kosovo / Pennsylvania clocks that prove the overnight point. */
 export function Why({ tone = "page" }: { tone?: "page" | "alt" }) {
   const { why, locationsSection } = site;
   return (

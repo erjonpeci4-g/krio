@@ -41,7 +41,7 @@ export type TeamMember = {
   bio: string;
   /** Path under /public, e.g. "/team/erjon.jpg". Leave undefined to show initials. */
   photo?: string;
-  /** Where they work, e.g. "Pristina" or "New Jersey". */
+  /** Where they work, e.g. "Kosovo" or "Pennsylvania". */
   location?: string;
   /** A few skills or tools, shown as chips. */
   skills?: string[];
@@ -176,8 +176,8 @@ export const site = {
   meaning: "From the Albanian word \"krijo\", which means \"create\".",
   tagline: "SOFTWARE & AI STUDIO",
   description: "We build custom software and AI systems for growing businesses.",
-  locationLine: "Pristina to New Jersey",
-  locations: "Pristina · New Jersey",
+  locationLine: "Kosovo to Pennsylvania",
+  locations: "Kosovo · Pennsylvania",
   founder: "Erjon Peci",
   legalEntity: "[LEGAL ENTITY NAME]",
 
@@ -191,7 +191,7 @@ export const site = {
   seo: {
     title: "Krio · Custom software and AI for your business",
     description:
-      "Krio designs and builds websites, apps, and AI systems for growing US businesses. Fixed quotes, clear timelines, and a contact in New Jersey.",
+      "Krio designs and builds websites, apps, and AI systems for growing US businesses. Fixed quotes, clear timelines, and a sales team in Pennsylvania.",
   },
 
   nav: [
@@ -210,7 +210,7 @@ export const site = {
       children: [
         { label: "About", href: "/about", description: "Who we are and how we are set up." },
         { label: "Team", href: "/#team", description: "The people who build it." },
-        { label: "Careers", href: "/careers", description: "Work with us in Pristina." },
+        { label: "Careers", href: "/careers", description: "Work with us in Kosovo." },
         { label: "Contact", href: "/contact", description: "Tell us what you need built." },
       ],
     },
@@ -219,11 +219,16 @@ export const site = {
   cta: { label: "Book a call", href: "/contact" },
 
   hero: {
-    label: "SOFTWARE & AI STUDIO · PRISTINA → NEW JERSEY",
+    label: "SOFTWARE & AI STUDIO · KOSOVO → PENNSYLVANIA",
     headline: "Custom software and AI, built for your business.",
     /** The first line of the headline types through these. The first one is the resting state. */
     typed: ["Custom software and AI", "Websites", "Booking systems", "AI assistants", "Customer portals", "Automations"],
     typedTail: "built for your business.",
+    /** Labels on the hero globe. */
+    globe: {
+      from: { place: "Pennsylvania", label: "Sales team" },
+      to: { place: "Kosovo", label: "Your build team" },
+    },
     subline:
       "We design and build websites, apps, and AI systems that take work off your plate. Fixed quotes. Clear timelines. A team you can reach.",
     secondary: { label: "See what we build", href: "#services" },
@@ -283,7 +288,7 @@ export const site = {
         icon: "moon",
       },
       {
-        title: "A person in New Jersey.",
+        title: "A person in Pennsylvania.",
         text: "Your contact is local, in your time zone, and picks up the phone.",
         icon: "phone",
       },
@@ -297,7 +302,7 @@ export const site = {
     pickHint: "Pick someone to see what they do.",
     members: [
       { name: "Erjon Peci", role: "Founder and AI Developer", bio: "[ONE-LINE BIO]", location: "[LOCATION]", skills: ["[SKILL]"] },
-      { name: "[SALES LEAD NAME]", role: "Client Partner", location: "New Jersey", bio: "[ONE-LINE BIO]" },
+      { name: "[SALES LEAD NAME]", role: "Client Partner", location: "Pennsylvania", bio: "[ONE-LINE BIO]" },
       { name: "[TEAM MEMBER NAME]", role: "[ROLE]", bio: "[ONE-LINE BIO]" },
       { name: "[TEAM MEMBER NAME]", role: "[ROLE]", bio: "[ONE-LINE BIO]" },
     ] satisfies TeamMember[],
@@ -364,15 +369,15 @@ export const site = {
     line: "Six hours apart. Feedback you send in the afternoon is waiting for our engineers when they start their day.",
     places: [
       {
-        city: "Pristina, Kosovo",
-        role: "Engineering",
+        city: "Kosovo",
+        role: "Your build team",
         text: "Where we design and build. Our developers work while you sleep, so feedback you send in the afternoon turns into progress by morning.",
         timezone: "Central European Time, six hours ahead of New York",
         tz: "Europe/Belgrade",
       },
       {
-        city: "New Jersey, USA",
-        role: "Client contact",
+        city: "Pennsylvania, USA",
+        role: "Sales team",
         text: "Your point of contact for calls, quotes, and questions. Local, in your time zone, and easy to reach.",
         timezone: "Eastern Time",
         tz: "America/New_York",
@@ -381,8 +386,8 @@ export const site = {
   },
 
   about: {
-    seoDescription: "Krio is a software and AI studio with engineers in Pristina, Kosovo and a client contact in New Jersey.",
-    heading: "A software and AI studio, from Pristina to New Jersey.",
+    seoDescription: "Krio is a software and AI studio with engineers in Kosovo and a sales team in Pennsylvania.",
+    heading: "A software and AI studio, from Kosovo to Pennsylvania.",
     lead: "We build custom software and AI systems for growing businesses. Websites, apps, AI assistants, and automation, built properly and priced up front.",
     nameStory: {
       title: "The name",
@@ -400,9 +405,9 @@ export const site = {
   },
 
   careers: {
-    seoDescription: "Work with Krio. We build software and AI for US businesses from Pristina, Kosovo.",
+    seoDescription: "Work with Krio. We build software and AI for US businesses from Kosovo.",
     heading: "Work with us.",
-    lead: "Our engineering team is in Pristina. We build websites, apps, and AI systems for US businesses.",
+    lead: "Our engineering team is in Kosovo. We build websites, apps, and AI systems for US businesses.",
     openRolesTitle: "Open roles",
     openRoles: "[CONFIRM: open roles, or \"No open roles right now\"]",
     noOpenRoles: "No open roles are listed right now.",
@@ -415,7 +420,7 @@ export const site = {
     firstContact: {
       label: "Your first contact",
       name: "[SALES LEAD NAME]",
-      role: "Client Partner, New Jersey",
+      role: "Client Partner, Pennsylvania",
       reply: "[CONFIRM: reply time, e.g. we reply within one business day]",
     },
   },
