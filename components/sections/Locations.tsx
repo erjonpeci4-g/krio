@@ -14,7 +14,7 @@ export function Locations({ tone = "page" }: { tone?: "page" | "alt" }) {
         <p className="mt-5 max-w-2xl text-lg text-muted">{locationsSection.line}</p>
       </Reveal>
 
-      <div className="relative mt-14">
+      <div className="relative mt-8">
         <ul className="grid gap-6 md:grid-cols-2">
           {locationsSection.places.map((place, i) => (
             <Reveal as="li" key={place.city} delay={i * 80} className="rounded-xl border border-line bg-white p-6 sm:p-8">

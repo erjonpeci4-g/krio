@@ -11,7 +11,7 @@ export function Hero() {
   const { hero, cta } = site;
   return (
     <section aria-labelledby="hero-heading" className="overflow-hidden bg-white">
-      <div className="mx-auto grid w-full max-w-[1376px] items-center gap-12 px-4 pb-20 pt-14 sm:px-6 sm:pt-20 md:grid-cols-[1.15fr_1fr] md:pb-28 lg:px-12">
+      <div className="mx-auto grid w-full max-w-[1376px] items-center gap-10 px-4 pb-10 pt-10 sm:px-6 sm:pt-14 md:grid-cols-[1.15fr_1fr] md:pb-14 lg:px-12">
         <Stage>
           <p className="m-rise mb-6 text-[11px] font-medium uppercase tracking-[0.2em] text-muted sm:text-xs">{hero.label}</p>
           <h1
@@ -21,7 +21,7 @@ export function Hero() {
             <span className="sr-only">{hero.headline}</span>
             {/* Three lines reserved so the page below doesn't jump while the words change length. */}
             <span aria-hidden="true" className="block min-h-[3.06em]">
-              <TypeCycle words={hero.typed} />{" "}
+              <TypeCycle words={hero.typed} once />{" "}
               <span className="text-muted">{hero.typedTail}</span>
             </span>
           </h1>

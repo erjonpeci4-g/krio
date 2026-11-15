@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { Eyebrow, Section, SectionHeading, WithPlaceholders } from "../ui";
@@ -30,6 +30,8 @@ function Face({ member, size, className = "" }: { member: TeamMember; size: numb
         height={size}
         className={`h-full w-full object-cover ${className}`}
         sizes={`${size}px`}
+        quality={100}
+        unoptimized
       />
     );
   }
@@ -44,101 +46,116 @@ function Face({ member, size, className = "" }: { member: TeamMember; size: numb
   );
 }
 
+/** The full profile, shown in a pop-up when a person is clicked. */
+function Profile({ person }: { person: TeamMember }) {
+  return (
+    <Stage className="grid overflow-hidden sm:grid-cols-[minmax(0,16rem)_1fr]">
+      <div className="m-fade aspect-[4/3] sm:aspect-auto sm:min-h-80">
+        <Face member={person} size={480} />
+      </div>
+      <div className="flex flex-col p-6 sm:p-8">
+        <p className="m-rise text-sm font-medium text-accent-ink">
+          <WithPlaceholders text={person.role} />
+        </p>
+        <h3 className="m-rise mt-2 text-3xl font-semibold tracking-tight sm:text-4xl" style={d(60)}>
+          <WithPlaceholders text={person.name} />
+        </h3>
+        {shown(person.location) && (
+          <p className="m-rise mt-3 flex items-center gap-1.5 text-sm text-muted" style={d(120)}>
+            <MapPin size={15} strokeWidth={1.75} aria-hidden="true" />
+            <WithPlaceholders text={person.location!} />
+          </p>
+        )}
+        {shown(person.bio) && (
+          <p className="m-rise mt-5 text-lg text-muted" style={d(180)}>
+            <WithPlaceholders text={person.bio} />
+          </p>
+        )}
+        {person.skills && person.skills.some((s) => shown(s)) && (
+          <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+            {person.skills.filter((s) => shown(s)).map((skill, i) => (
+              <li key={skill} className="m-pop rounded-lg border border-line-strong px-3 py-1 text-sm" style={d(240 + i * 60)}>
+                <WithPlaceholders text={skill} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </Stage>
+  );
+}
+
 /**
- * Team section in the style of a profile explorer: one large card for the selected person,
- * and a row of faces to pick from. Only real people are shown on the live site.
+ * Team: one row of faces that scrolls sideways. Clicking a person opens their profile above the row.
+ * Founder and co-founder come first; everyone else is shuffled on each visit.
+ * Only real people are shown on the live site.
  */
 export function Team({ tone = "alt" }: { tone?: "page" | "alt" }) {
   const { team } = site;
   const members = team.members.filter((m) => shown(m.name));
-  const [active, setActive] = useState(0);
-  const person = members[Math.min(active, members.length - 1)];
-  if (!person) return null;
+  const [open, setOpen] = useState<TeamMember | null>(null);
+  const [ordered, setOrdered] = useState(members);
+
+  // Shuffle after load so the server and the browser render the same first frame.
+  useEffect(() => {
+    const [first, second, ...others] = team.members.filter((m) => shown(m.name));
+    // Pinned to the end of the row.
+    const last = others.filter((m) => m.name === "Leana Kerveshi");
+    const rest = others.filter((m) => m.name !== "Leana Kerveshi");
+    for (let i = rest.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rest[i], rest[j]] = [rest[j], rest[i]];
+    }
+    setOrdered([first, second, ...rest, ...last].filter(Boolean));
+  }, [team.members]);
+
+  if (members.length === 0) return null;
 
   return (
     <Section id="team" tone={tone} labelledBy="team-heading">
       <Reveal>
         <Eyebrow>Team</Eyebrow>
         <SectionHeading id="team-heading">{team.heading}</SectionHeading>
-        <p className="mt-5 max-w-2xl text-lg text-muted">
-          {team.line} {members.length > 1 && team.pickHint}
-        </p>
       </Reveal>
 
-      <div className={`mt-10 grid gap-6 ${members.length > 1 ? "lg:grid-cols-[1.6fr_1fr]" : "lg:max-w-4xl"}`}>
-        {/* Selected person. key replays the entrance when the selection changes. */}
-        <Stage
-          key={`${person.name}-${active}`}
-          className="grid overflow-hidden rounded-2xl border border-line bg-white sm:grid-cols-[minmax(0,15rem)_1fr]"
-          aria-live="polite"
-        >
-          <div className="m-fade aspect-[4/3] sm:aspect-auto sm:min-h-72">
-            <Face member={person} size={480} />
-          </div>
-          <div className="flex flex-col p-6 sm:p-8">
-            <p className="m-rise text-sm font-medium text-accent-ink">
-              <WithPlaceholders text={person.role} />
-            </p>
-            <h3 className="m-rise mt-2 text-3xl font-semibold tracking-tight sm:text-4xl" style={d(60)}>
-              <WithPlaceholders text={person.name} />
-            </h3>
-            {shown(person.location) && (
-              <p className="m-rise mt-3 flex items-center gap-1.5 text-sm text-muted" style={d(120)}>
-                <MapPin size={15} strokeWidth={1.75} aria-hidden="true" />
-                <WithPlaceholders text={person.location!} />
-              </p>
-            )}
-            {shown(person.bio) && (
-              <p className="m-rise mt-5 text-lg text-muted" style={d(180)}>
-                <WithPlaceholders text={person.bio} />
-              </p>
-            )}
-            {person.skills && person.skills.some((s) => shown(s)) && (
-              <ul className="mt-auto flex flex-wrap gap-2 pt-6">
-                {person.skills.filter((s) => shown(s)).map((skill, i) => (
-                  <li key={skill} className="m-pop rounded-lg border border-line-strong px-3 py-1 text-sm" style={d(240 + i * 60)}>
-                    <WithPlaceholders text={skill} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </Stage>
+      {/* The chosen person's profile opens here, above the faces, as part of the page. */}
+      {open && (
+        <div id="team-profile" className="mt-10 overflow-hidden rounded-2xl border border-line bg-white" aria-live="polite">
+          <Profile key={open.name} person={open} />
+        </div>
+      )}
 
-        {/* Picker, once there is more than one person. */}
-        {members.length > 1 && (
-        <Reveal delay={80} className="rounded-2xl border border-line bg-white p-6">
-          <p className="font-semibold">Choose a person</p>
-          <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-3">
-            {members.map((m, i) => {
-              const selected = m === person;
-              return (
-                <li key={`${m.name}-${i}`}>
-                  <button
-                    type="button"
-                    onClick={() => setActive(i)}
-                    aria-pressed={selected}
-                    className="group w-full text-left"
-                  >
-                    <span
-                      className={`block aspect-square overflow-hidden rounded-xl ring-offset-2 transition ${
-                        selected ? "ring-2 ring-accent" : "opacity-70 group-hover:opacity-100"
-                      }`}
-                    >
-                      <Face member={m} size={120} />
-                    </span>
-                    <span className={`mt-2 block truncate text-sm ${selected ? "font-semibold text-ink" : "text-muted"}`}>
-                      <WithPlaceholders text={isPlaceholder(m.name) ? m.name : m.name.split(" ")[0]} />
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mt-5 text-sm text-muted">Photos and profiles are of the real team only.</p>
-        </Reveal>
-        )}
-      </div>
+      <ul
+        aria-label="Team members"
+        className={`${open ? "mt-6" : "mt-10"} -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:-mx-12 lg:scroll-px-12 lg:px-12`}
+      >
+        {ordered.map((m) => {
+          const selected = m === open;
+          return (
+            <li key={m.name} className="w-44 shrink-0 snap-start sm:w-56">
+              <button
+                type="button"
+                onClick={() => setOpen(selected ? null : m)}
+                aria-expanded={selected}
+                aria-controls="team-profile"
+                className={`group w-full rounded-2xl border bg-white p-3 text-center transition-colors ${
+                  selected ? "border-accent ring-1 ring-accent" : "border-line hover:border-ink"
+                }`}
+              >
+                <span className="block aspect-square overflow-hidden rounded-xl">
+                  <Face member={m} size={480} className="transition-transform duration-500 group-hover:scale-[1.03]" />
+                </span>
+                <span className="mt-3 block font-semibold">
+                  <WithPlaceholders text={m.name} />
+                </span>
+                <span className="mt-0.5 block text-sm text-muted">
+                  <WithPlaceholders text={m.role} />
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </Section>
   );
 }

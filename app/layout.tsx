@@ -5,7 +5,6 @@ import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/siteUrl";
 import { motionBootScript } from "@/lib/anim";
-import { MotionControls } from "@/components/motion/MotionControls";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -57,7 +56,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <MotionControls />
       </body>
     </html>
   );

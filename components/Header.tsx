@@ -110,7 +110,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-[15px] text-muted">
+          <ul className="flex items-center gap-8 text-[15px] font-semibold text-ink/80">
             {site.nav.map((item) =>
               hasChildren(item) ? (
                 <Dropdown key={item.label} label={item.label} items={item.children} />

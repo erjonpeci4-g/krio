@@ -50,8 +50,8 @@ export async function POST(request: Request) {
   const message = str(body.message, 5000);
   const budget = str(body.budget, 60);
 
-  if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ error: "Please fill in your name, a valid email, and what you need." }, { status: 400 });
+  if (!name || !company || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ error: "Please fill in your name, a valid email, and your company." }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
   const rows: [string, string][] = [
     ["Name", name],
     ["Email", email],
-    ["Company", company || "-"],
+    ["Company", company],
     ["Budget", budget || "-"],
   ];
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${message}`;

@@ -61,7 +61,7 @@ export function Work() {
         <p className="mt-5 max-w-2xl text-lg text-muted">{work.line}</p>
       </Reveal>
 
-      <ul className="mt-14 grid gap-6 md:grid-cols-3">
+      <ul className="mt-8 grid gap-6 md:grid-cols-3">
         {work.demos.map((demo, i) => (
           <Reveal as="li" key={demo.slug} delay={i * 80}>
             {demo.live ? (
