@@ -24,7 +24,6 @@ export type ServicePage = {
 };
 export type NavLink = { label: string; href: string; description?: string };
 export type NavItem = NavLink | { label: string; children: NavLink[] };
-export type Term = { title: string; text: string };
 export type Location = { city: string; role: string; text: string; timezone: string; /** IANA time zone for the live clock */ tz: string };
 export type Demo = {
   slug: string;
@@ -47,7 +46,6 @@ export type TeamMember = {
   skills?: string[];
 };
 export type PricingPackage = { name: string; price: string; includes: string };
-export type FaqItem = { question: string; answer: string };
 
 /** True when a value is still an unfilled [PLACEHOLDER]. */
 export const isPlaceholder = (value: string | undefined) => !value || /^\[.*\]$/.test(value.trim());
@@ -84,7 +82,7 @@ export const servicePages: ServicePage[] = [
     goodFor:
       "Clinics, law firms, contractors, salons, gyms, and any business whose website is missing, slow, or out of date.",
     tools: ["Next.js", "React", "Tailwind CSS", "Vercel"],
-    timeline: "[CONFIRM: typical website build time, e.g. 1 to 2 weeks]",
+    timeline: "2 weeks to 1 month, depending on complexity",
     price: "$3,000 to $6,000",
     compare: [
       { today: "Visitors leave before they call.", krio: "A fast site that makes the next step obvious." },
@@ -179,13 +177,13 @@ export const site = {
   locationLine: "Kosovo to Pennsylvania",
   locations: "Kosovo · Pennsylvania",
   founder: "Erjon Peci",
-  legalEntity: "[LEGAL ENTITY NAME]",
+  legalEntity: "Krio",
 
   contact: {
-    email: "[hello@DOMAIN]",
+    email: "[sales@DOMAIN]",
     phone: "[US PHONE NUMBER]",
     calendarUrl: "[CALENDAR BOOKING LINK]",
-    linkedinUrl: "[LINKEDIN COMPANY PAGE URL]",
+    linkedinUrl: "https://www.linkedin.com/company/hellokrio",
   },
 
   seo: {
@@ -273,7 +271,7 @@ export const site = {
       {
         title: "Build",
         text: "We build it and show you progress as we go.",
-        note: "[CONFIRM: typical website build time, e.g. 1 to 2 weeks]",
+        note: "Most websites take 2 weeks to a month, depending on complexity.",
       },
       { title: "Launch and care", text: "We put it live, then keep it fast, safe, and up to date." },
     ] satisfies Step[],
@@ -298,13 +296,55 @@ export const site = {
 
   team: {
     heading: "The people who build it.",
-    line: "Real people, with real names.",
-    pickHint: "Pick someone to see what they do.",
     members: [
-      { name: "Erjon Peci", role: "Founder and AI Developer", bio: "[ONE-LINE BIO]", location: "[LOCATION]", skills: ["[SKILL]"] },
-      { name: "[SALES LEAD NAME]", role: "Client Partner", location: "Pennsylvania", bio: "[ONE-LINE BIO]" },
-      { name: "[TEAM MEMBER NAME]", role: "[ROLE]", bio: "[ONE-LINE BIO]" },
-      { name: "[TEAM MEMBER NAME]", role: "[ROLE]", bio: "[ONE-LINE BIO]" },
+      {
+        name: "Erjon Peci",
+        role: "Founder and AI Developer",
+        bio: "I started Krio so businesses could get software they rely on, from people they can actually reach. I'm part of every project, from the first call to launch.",
+        location: "Pristina, Kosovo",
+        skills: ["Websites", "Web apps", "AI assistants", "Automation"],
+        photo: "/team/erjon.jpg",
+      },
+      {
+        name: "Dion Jetullahu",
+        role: "Co-founder and Sales Lead",
+        bio: "I'm usually your first call at Krio. I listen to what you need, give you a straight answer on price and timing, and stay your contact until the job is done.",
+        location: "Pittsburgh, Pennsylvania",
+        skills: ["Planning your project", "Fixed quotes", "Your main contact"],
+        photo: "/team/sales-lead.webp",
+      },
+      {
+        name: "Florent Sahiti",
+        role: "AI Engineer",
+        bio: "I build the AI assistants and automations behind our projects, and I test them on real questions from your business before they go live.",
+        location: "Pristina, Kosovo",
+        skills: ["AI assistants", "Automation", "Data dashboards"],
+        photo: "/team/florent.jpg",
+      },
+      {
+        name: "Blenard Tahiraj",
+        role: "AI Engineer",
+        bio: "I turn the repetitive parts of your day into automations that just run, and I make sure your team finds them easy to use.",
+        location: "Pristina, Kosovo",
+        skills: ["Automation", "AI assistants", "Integrations"],
+        photo: "/team/blenard.jpg",
+      },
+      {
+        name: "Leana Kerveshi",
+        role: "Marketing Lead",
+        bio: "I help the people you want to reach actually find you, with words and visuals that sound like your business.",
+        location: "Pristina, Kosovo",
+        skills: ["Marketing", "Social media", "Website copy"],
+        photo: "/team/leana.jpg",
+      },
+      {
+        name: "Etrit Hasani",
+        role: "QA Engineer",
+        bio: "I test everything we build before you see it, so what reaches you works the first time.",
+        location: "Pristina, Kosovo",
+        skills: ["Testing", "Bug fixing", "Quality checks"],
+        photo: "/team/etrit.jpg",
+      },
     ] satisfies TeamMember[],
   },
 
@@ -334,34 +374,6 @@ export const site = {
       },
     ] satisfies PricingPackage[],
     note: "[CONFIRM: all prices with the owner before launch]",
-  },
-
-  faq: {
-    heading: "Questions",
-    items: [
-      {
-        question: "Do I need to be technical?",
-        answer: "No. We explain every choice in plain words and handle the technical side.",
-      },
-      {
-        question: "Can you work with what we already have?",
-        answer: "Yes. We can improve, connect to, or replace your current site or software.",
-      },
-      {
-        question: "What happens after launch?",
-        answer: "The care plan covers hosting, updates, and fixes. You can also take everything in-house.",
-      },
-    ] satisfies FaqItem[],
-  },
-
-  terms: {
-    heading: "The terms",
-    items: [
-      { title: "Payments", text: "[CONFIRM: e.g. 50% to start, 50% at launch]" },
-      { title: "You own the code", text: "Once the project is paid in full, the code is yours. [CONFIRM]" },
-      { title: "Start time", text: "[CONFIRM: typical start time]" },
-      { title: "Contract", text: "A written agreement with [LEGAL ENTITY NAME]." },
-    ] satisfies Term[],
   },
 
   locationsSection: {
@@ -419,9 +431,9 @@ export const site = {
     seoDescription: "Tell Krio what you need built. Book a 30-minute call and get a clear answer on price and timing.",
     firstContact: {
       label: "Your first contact",
-      name: "[SALES LEAD NAME]",
-      role: "Client Partner, Pennsylvania",
-      reply: "[CONFIRM: reply time, e.g. we reply within one business day]",
+      name: "Dion Jetullahu",
+      role: "Co-founder and Sales Lead, Pittsburgh",
+      reply: "We reply within one business day.",
     },
   },
 
