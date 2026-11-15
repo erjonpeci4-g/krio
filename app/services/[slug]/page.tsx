@@ -3,10 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { CtaBand, PageIntro } from "@/components/PageParts";
-import { Process } from "@/components/sections/Process";
 import { Reveal } from "@/components/Reveal";
 import { Section, WithPlaceholders, buttonStyles } from "@/components/ui";
-import { servicePages, site } from "@/content/site";
+import { servicePages, shown, site } from "@/content/site";
 import { OnThisPage } from "@/components/OnThisPage";
 import { Stage } from "@/components/motion/Stage";
 import { ServiceMock } from "@/components/mocks/ServiceMock";
@@ -59,12 +58,14 @@ export default async function ServicePage({ params }: Props) {
                 <dd className="mt-1 font-display text-2xl font-semibold">{service.price}</dd>
                 {service.priceNote && <dd className="mt-1 text-sm text-muted">{service.priceNote}</dd>}
               </div>
-              <div>
-                <dt className="text-sm text-muted">Typical timeline</dt>
-                <dd className="mt-1 text-sm">
-                  <WithPlaceholders text={service.timeline} />
-                </dd>
-              </div>
+              {shown(service.timeline) && (
+                <div>
+                  <dt className="text-sm text-muted">Typical timeline</dt>
+                  <dd className="mt-1 text-sm">
+                    <WithPlaceholders text={service.timeline} />
+                  </dd>
+                </div>
+              )}
               <Link href={site.cta.href} className={`${buttonStyles.primary} sm:col-span-2`}>
                 {site.cta.label}
               </Link>
@@ -80,8 +81,7 @@ export default async function ServicePage({ params }: Props) {
         items={[
           { id: "compare", label: "What changes" },
           { id: "get", label: "What you get" },
-          { id: "fit", label: "Who it's for" },
-          { id: "process", label: "How it works" },
+          { id: "how", label: "How it works" },
           { id: "other", label: "Other services" },
         ]}
       />
@@ -112,49 +112,54 @@ export default async function ServicePage({ params }: Props) {
         <Reveal>
           <h2 id="get-heading" className="text-3xl font-semibold sm:text-4xl">What you get</h2>
         </Reveal>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {service.whatYouGet.map((item, i) => (
-            <Reveal as="li" key={item.title} delay={(i % 3) * 80} className="rounded-xl border border-line bg-white p-6">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {service.whatYouGet.slice(0, 4).map((item, i) => (
+            <Reveal as="li" key={item.title} delay={i * 80} className="rounded-xl border border-line bg-white p-6">
               <Check size={20} strokeWidth={2} className="text-accent-ink" aria-hidden="true" />
-              <h3 className="mt-4 text-lg font-semibold">{item.title}</h3>
-              <p className="mt-1.5 text-muted">{item.text}</p>
+              <h3 className="mt-4 font-semibold">{item.title}</h3>
+              <p className="mt-1.5 text-sm text-muted">{item.text}</p>
             </Reveal>
           ))}
         </ul>
-      </Section>
-
-      <Section id="fit" labelledBy="fit-heading">
-        <div className="grid gap-12 md:grid-cols-2">
-          <Reveal>
-            <h2 id="fit-heading" className="text-2xl font-semibold sm:text-3xl">Who it&rsquo;s for</h2>
-            <p className="mt-4 text-lg text-muted">{service.goodFor}</p>
-          </Reveal>
-          <Reveal delay={80}>
-            <h2 className="text-2xl font-semibold sm:text-3xl">Tools we use</h2>
-            <ul className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-2">
+          <div>
+            <h3 className="font-semibold">Who it&rsquo;s for</h3>
+            <p className="mt-2 text-muted">{service.goodFor}</p>
+          </div>
+          <div>
+            <h3 className="font-semibold">Tools we use</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
               {service.tools.map((tool) => (
-                <li key={tool} className="rounded-lg border border-line-strong px-3 py-1.5 text-sm">{tool}</li>
+                <li key={tool} className="rounded-lg border border-line-strong bg-white px-3 py-1.5 text-sm">{tool}</li>
               ))}
             </ul>
-            <p className="mt-4 text-sm text-muted">We pick tools for your project, not the other way around.</p>
-          </Reveal>
+          </div>
         </div>
       </Section>
 
-      <Process />
+      <Section id="how" labelledBy="how-heading">
+        <h2 id="how-heading" className="text-3xl font-semibold sm:text-4xl">How it works</h2>
+        <Stage as="ol" className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {site.process.steps.map((step, i) => (
+            <li key={step.title} className="m-rise bg-white p-5" style={d(i * 120)}>
+              <span className="font-display text-sm font-medium text-accent-ink">0{i + 1}</span>
+              <p className="mt-2 font-semibold">{step.title}</p>
+              <p className="mt-1 text-sm text-muted">{step.text}</p>
+            </li>
+          ))}
+        </Stage>
 
-      <Section id="other" labelledBy="other-heading">
-        <h2 id="other-heading" className="text-2xl font-semibold sm:text-3xl">Other services</h2>
-        <ul className="mt-8 grid gap-6 md:grid-cols-3">
+        <h2 id="other" className="mt-16 text-2xl font-semibold">Other services</h2>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {others.map((s) => (
             <li key={s.slug}>
               <Link
                 href={`/services/${s.slug}`}
-                className="group flex h-full flex-col rounded-xl border border-line p-6 transition-colors hover:border-ink"
+                className="group flex h-full flex-col rounded-xl border border-line p-5 transition-colors hover:border-ink"
               >
-                <span className="text-lg font-semibold">{s.title}</span>
-                <span className="mt-1.5 text-muted">{s.short}</span>
-                <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium text-accent-ink">
+                <span className="font-semibold">{s.title}</span>
+                <span className="mt-1 text-sm text-muted">{s.short}</span>
+                <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-accent-ink">
                   Learn more
                   <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
                 </span>

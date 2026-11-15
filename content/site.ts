@@ -6,7 +6,6 @@
  * invented content (no fake clients, numbers, reviews or people).
  */
 
-export type ServiceItem = { title: string; text: string; /** slug of the service page it belongs to */ page: ServiceSlug };
 export type ServiceSlug = "websites" | "apps" | "ai-assistants" | "automation";
 export type ServicePage = {
   slug: ServiceSlug;
@@ -27,7 +26,6 @@ export type NavLink = { label: string; href: string; description?: string };
 export type NavItem = NavLink | { label: string; children: NavLink[] };
 export type Term = { title: string; text: string };
 export type Location = { city: string; role: string; text: string; timezone: string; /** IANA time zone for the live clock */ tz: string };
-export type ServiceGroup = { title: string; icon: "code" | "sparkles"; items: ServiceItem[] };
 export type Demo = {
   slug: string;
   title: string;
@@ -49,6 +47,19 @@ export type FaqItem = { question: string; answer: string };
 
 /** True when a value is still an unfilled [PLACEHOLDER]. */
 export const isPlaceholder = (value: string | undefined) => !value || /^\[.*\]$/.test(value.trim());
+
+/**
+ * Placeholders show (highlighted) while developing, and are hidden on the live site so clients
+ * never see "[CONFIRM: ...]". Set NEXT_PUBLIC_SHOW_PLACEHOLDERS=1 to show them in a deployment.
+ */
+export const showPlaceholders =
+  process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "1";
+
+/** True when the text contains any [PLACEHOLDER]. */
+export const hasPlaceholder = (value: string | undefined) => !!value && /\[[^\]]+\]/.test(value);
+
+/** Whether to render this text at all: real text always, placeholder text only while developing. */
+export const shown = (value: string | undefined) => !!value && (showPlaceholders || !hasPlaceholder(value));
 
 /** One page per service at /services/[slug]. Order here is the order in menus. */
 export const servicePages: ServicePage[] = [
@@ -194,7 +205,7 @@ export const site = {
       label: "Company",
       children: [
         { label: "About", href: "/about", description: "Who we are and how we are set up." },
-        { label: "Team", href: "/#team", description: "The people who build it." },
+        { label: "Team", href: "/about#team", description: "The people who build it." },
         { label: "Careers", href: "/careers", description: "Work with us in Pristina." },
         { label: "Contact", href: "/contact", description: "Tell us what you need built." },
       ],
@@ -217,31 +228,6 @@ export const site = {
   services: {
     heading: "What we build",
     intro: "Two things, done properly.",
-    groups: [
-      {
-        title: "Software development",
-        icon: "code",
-        items: [
-          { title: "Websites", text: "Fast, clear sites that turn visitors into customers.", page: "websites" },
-          { title: "Web apps", text: "Custom tools your team or your customers log in to.", page: "apps" },
-          { title: "Mobile apps", text: "iPhone and Android apps.", page: "apps" },
-          { title: "Booking and scheduling", text: "Appointments, reminders, and calendars that run themselves.", page: "apps" },
-          { title: "Customer portals", text: "One place for your clients to see invoices, files, and status.", page: "apps" },
-          { title: "Internal tools", text: "Dashboards and admin systems that replace spreadsheets.", page: "apps" },
-          { title: "Integrations", text: "Your payments, calendar, accounting, and messaging tools working together.", page: "automation" },
-        ],
-      },
-      {
-        title: "AI development",
-        icon: "sparkles",
-        items: [
-          { title: "AI assistants", text: "Chat and voice agents that answer questions and book appointments, day and night.", page: "ai-assistants" },
-          { title: "Workflow automation", text: "Repeated manual tasks handled automatically.", page: "automation" },
-          { title: "AI inside your product", text: "Smart features added to software you already have.", page: "automation" },
-          { title: "Data dashboards", text: "Your numbers in one clear view.", page: "apps" },
-        ],
-      },
-    ] satisfies ServiceGroup[],
     closing: "Not sure which one you need? Tell us the problem. We'll tell you the simplest fix.",
   },
 
@@ -343,10 +329,6 @@ export const site = {
     heading: "Questions",
     items: [
       {
-        question: "Where is your team?",
-        answer: "Our engineers are in Pristina, Kosovo. Your point of contact is in New Jersey.",
-      },
-      {
         question: "Do I need to be technical?",
         answer: "No. We explain every choice in plain words and handle the technical side.",
       },
@@ -362,15 +344,12 @@ export const site = {
   },
 
   terms: {
-    heading: "Plain terms, in writing.",
-    line: "What working with us looks like, before you sign anything.",
+    heading: "The terms",
     items: [
-      { title: "Fixed price", text: "You get a fixed quote and a timeline in writing before we start. No hourly billing." },
       { title: "Payments", text: "[CONFIRM: e.g. 50% to start, 50% at launch]" },
       { title: "You own the code", text: "Once the project is paid in full, the code is yours. [CONFIRM]" },
       { title: "Start time", text: "[CONFIRM: typical start time]" },
       { title: "Contract", text: "A written agreement with [LEGAL ENTITY NAME]." },
-      { title: "Communication", text: "In English. Your contact is in New Jersey, on Eastern Time." },
     ] satisfies Term[],
   },
 
@@ -420,6 +399,7 @@ export const site = {
     lead: "Our engineering team is in Pristina. We build websites, apps, and AI systems for US businesses.",
     openRolesTitle: "Open roles",
     openRoles: "[CONFIRM: open roles, or \"No open roles right now\"]",
+    noOpenRoles: "No open roles are listed right now.",
     applyTitle: "Want to work with us anyway?",
     apply: "Send your CV and a link to your work to",
   },
@@ -431,10 +411,6 @@ export const site = {
       name: "[SALES LEAD NAME]",
       role: "Client Partner, New Jersey",
       reply: "[CONFIRM: reply time, e.g. we reply within one business day]",
-    },
-    whatToInclude: {
-      title: "What helps us answer fast",
-      items: ["What you want built, or the problem you want gone", "What you use today, if anything", "When you need it", "A rough budget, if you have one"],
     },
   },
 

@@ -5,7 +5,7 @@ import { Check, FileSignature, Globe, Phone } from "lucide-react";
 import { Eyebrow, Section, SectionHeading, WithPlaceholders } from "../ui";
 import { useInView, useMotionAllowed } from "@/lib/motion";
 import { d } from "@/lib/anim";
-import { site } from "@/content/site";
+import { shown, site } from "@/content/site";
 
 const STEP_MS = 2200;
 
@@ -173,7 +173,7 @@ export function Process() {
                       <span className={`mt-1 block text-muted transition-opacity duration-300 ${active ? "opacity-100" : "opacity-70"}`}>
                         {step.text}
                       </span>
-                      {step.note && (
+                      {step.note && shown(step.note) && (
                         <span className="mt-2 block text-sm text-muted">
                           <WithPlaceholders text={step.note} />
                         </span>

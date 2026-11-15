@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { WithPlaceholders } from "@/components/ui";
-import { site } from "@/content/site";
+import { showPlaceholders, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -13,15 +13,17 @@ export default function PrivacyPage() {
     <article className="mx-auto w-full max-w-3xl px-4 py-20 sm:px-6 sm:py-28">
       <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-muted">Legal</p>
       <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">Privacy policy</h1>
-      <p className="mt-4 text-sm text-muted">
+      {showPlaceholders && (
+        <p className="mt-4 text-sm text-muted">
         Last updated: <WithPlaceholders text="[DATE]" />
       </p>
+      )}
 
       <div className="mt-12 space-y-10 text-[17px] leading-relaxed">
         <section>
           <h2 className="text-2xl font-semibold">Who we are</h2>
           <p className="mt-3 text-muted">
-            This website is run by <WithPlaceholders text={site.legalEntity} /> (&ldquo;Krio&rdquo;, &ldquo;we&rdquo;). This page
+            This website is run by <WithPlaceholders text={site.legalEntity} fallback="Krio" /> (&ldquo;Krio&rdquo;, &ldquo;we&rdquo;). This page
             explains what we collect through this site and what we do with it.
           </p>
         </section>
@@ -59,14 +61,14 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-2xl font-semibold">Ask us to delete your data</h2>
           <p className="mt-3 text-muted">
-            Email <WithPlaceholders text={site.contact.email} /> and ask us to delete what you sent. We will confirm once
+            Email <WithPlaceholders text={site.contact.email} fallback="us through the contact page" /> and ask us to delete what you sent. We will confirm once
             it is done.
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-semibold">Changes</h2>
-          <p className="mt-3 text-muted">If we change this policy, we will update the date at the top of this page.</p>
+          <p className="mt-3 text-muted">If we change this policy, we will update this page.</p>
         </section>
       </div>
     </article>

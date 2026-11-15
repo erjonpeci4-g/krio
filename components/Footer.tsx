@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { WithPlaceholders } from "./ui";
-import { isPlaceholder, servicePages, site } from "@/content/site";
+import { isPlaceholder, servicePages, shown, site } from "@/content/site";
 
 const heading = "mb-3 font-sans text-xs font-medium uppercase tracking-[0.18em] text-muted";
 const link = "hover:text-accent-ink";
@@ -34,7 +34,7 @@ export function Footer() {
           <h2 className={heading}>Company</h2>
           <ul className="space-y-2">
             <li><Link className={link} href="/about">About</Link></li>
-            <li><Link className={link} href="/#team">Team</Link></li>
+            <li><Link className={link} href="/about#team">Team</Link></li>
             <li><Link className={link} href="/careers">Careers</Link></li>
             <li><Link className={link} href="/contact">Contact</Link></li>
             <li><Link className={link} href="/privacy">Privacy policy</Link></li>
@@ -44,22 +44,31 @@ export function Footer() {
         <div className="text-sm">
           <h2 className={heading}>Contact</h2>
           <ul className="space-y-2">
+            {shown(email) && (
+              <li>
+                {isPlaceholder(email) ? <WithPlaceholders text={email} /> : <a className={link} href={`mailto:${email}`}>{email}</a>}
+              </li>
+            )}
+            {shown(phone) && (
+              <li>
+                {isPlaceholder(phone) ? (
+                  <WithPlaceholders text={phone} />
+                ) : (
+                  <a className={link} href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
+                )}
+              </li>
+            )}
+            {shown(linkedinUrl) && (
+              <li>
+                {isPlaceholder(linkedinUrl) ? (
+                  <>LinkedIn <WithPlaceholders text={linkedinUrl} /></>
+                ) : (
+                  <a className={link} href={linkedinUrl} rel="noopener noreferrer" target="_blank">LinkedIn</a>
+                )}
+              </li>
+            )}
             <li>
-              {isPlaceholder(email) ? <WithPlaceholders text={email} /> : <a className={link} href={`mailto:${email}`}>{email}</a>}
-            </li>
-            <li>
-              {isPlaceholder(phone) ? (
-                <WithPlaceholders text={phone} />
-              ) : (
-                <a className={link} href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
-              )}
-            </li>
-            <li>
-              {isPlaceholder(linkedinUrl) ? (
-                <>LinkedIn <WithPlaceholders text={linkedinUrl} /></>
-              ) : (
-                <a className={link} href={linkedinUrl} rel="noopener noreferrer" target="_blank">LinkedIn</a>
-              )}
+              <Link className={link} href="/contact">Send a message</Link>
             </li>
           </ul>
         </div>
@@ -67,7 +76,7 @@ export function Footer() {
 
       <div className="border-t border-line">
         <p className="mx-auto w-full max-w-[1376px] px-4 py-6 text-xs text-muted sm:px-6 lg:px-12">
-          © {year} <WithPlaceholders text={site.legalEntity} />. All rights reserved.
+          © {year} <WithPlaceholders text={site.legalEntity} fallback={site.name} />. All rights reserved.
         </p>
       </div>
     </footer>
