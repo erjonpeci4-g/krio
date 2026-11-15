@@ -1,6 +1,6 @@
 # Krio website
 
-Marketing site for Krio, a software and AI studio (Pristina to New Jersey).
+Marketing site for Krio, a software and AI studio (Kosovo to Pennsylvania).
 Next.js (App Router) + TypeScript + Tailwind CSS. Static except for the contact form, which emails through Resend.
 
 ## Run locally
@@ -52,6 +52,7 @@ Copy `.env.example` to `.env.local` and fill in:
 | `RESEND_API_KEY` | API key from resend.com. |
 | `CONTACT_TO_EMAIL` | Inbox that receives form messages. |
 | `CONTACT_FROM_EMAIL` | Sender, on a domain verified in Resend, e.g. `Krio <website@krio.studio>`. For local tests: `Krio <onboarding@resend.dev>`. |
+| `NEXT_PUBLIC_SHOW_PLACEHOLDERS` | `1` shows the yellow `[PLACEHOLDER]` highlights on a deployment. **Currently on in Vercel (production and preview) during development.** Delete it in Vercel and redeploy before showing the site to clients. |
 
 Without the Resend variables the form shows a "not set up yet" error instead of sending.
 
@@ -116,7 +117,13 @@ None is installed. There is a marked spot in `app/layout.tsx` (search for `ANALY
 The site animates as you scroll, inspired by twinalps.com but built from Krio's own brand (the ring).
 
 - **Where it lives:** keyframes and the pause rules are in `app/globals.css` (section "Motion"). Hooks are in `lib/motion.ts`. `<Stage>` (`components/motion/Stage.tsx`) starts a scene when it scrolls into view. Inside it, elements with `m-rise`, `m-pop`, `m-grow-x`, `m-grow-y`, `m-draw`, `m-flash` or `m-strike` play once, delayed by `style={d(ms)}` from `lib/anim.ts`.
-- **Scenes:** typing hero headline and New Jersey → Pristina arc (`HeroVisual`), service tabs with animated mocks (`components/mocks/Mocks.tsx`), process story with a sample project, demo card previews, live Pristina / New Jersey clocks, "What changes" strike-throughs on service pages, and the contact form that writes its own message.
+- **Scenes:** typing hero headline and the hero globe (`HeroGlobe`: plays Pennsylvania → Kosovo once per visit with a close-up on Kosovo, then settles into a view with both places and a travelling dot), service tabs with animated mocks (`components/mocks/Mocks.tsx`), process story with a sample project, demo card previews, live Pristina / New Jersey clocks, "What changes" strike-throughs on service pages, and the contact form that writes its own message.
 - **Off switch:** the "Pause motion" button (saved in the visitor's browser) and the system "reduce motion" setting both jump every animation to its finished state.
 - **Sample data:** every mock is marked as sample or example (e.g. "Sample Clinic", `sample-clinic.example`). Replace with real work once it exists; never with invented clients.
 - **Compact home page (7 sections):** Hero, What we build (tabs), Work, How it works, Why Krio (with the live clocks), Pricing (with terms and questions), Contact. The duplicate services list, the separate "Where we are", "Working with us" and FAQ sections were merged in; the team lives on the About page until real profiles exist. Service pages are four sections: What changes, What you get (with who it's for and tools), How it works (a one-line strip) with other services, and the closing call to action.
+
+## Map data and flags
+
+- `public/geo/globe.json` is built by `scripts/build-geo.mjs` from Natural Earth data (public domain) via the `world-atlas` and `us-atlas` packages. Instructions are at the top of the script.
+- `public/flags/us.svg` and `public/flags/xk.svg` come from [flag-icons](https://github.com/lipis/flag-icons) (MIT licence).
+- Globe labels ("Sales team", "Your build team") are in `content/site.ts` → `hero.globe`.

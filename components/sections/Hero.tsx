@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonStyles } from "../ui";
-import { HeroVisual } from "../HeroVisual";
+import { HeroGlobe } from "../HeroGlobe";
 import { Stage } from "../motion/Stage";
 import { TypeCycle } from "../motion/TypeCycle";
 import { d } from "@/lib/anim";
@@ -42,7 +42,7 @@ export function Hero() {
           </div>
         </Stage>
         <div className="flex justify-center md:justify-end">
-          <HeroVisual />
+          <HeroGlobe />
         </div>
       </div>
     </section>
