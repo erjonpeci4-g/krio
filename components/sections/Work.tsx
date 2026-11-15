@@ -61,9 +61,9 @@ export function Work() {
         <p className="mt-5 max-w-2xl text-lg text-muted">{work.line}</p>
       </Reveal>
 
-      <ul className="mt-8 grid gap-6 md:grid-cols-3">
+      <ul className="mt-8 -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 md:grid-cols-3 md:gap-6">
         {work.demos.map((demo, i) => (
-          <Reveal as="li" key={demo.slug} delay={i * 80}>
+          <li key={demo.slug} className="w-[82%] shrink-0 snap-start md:w-auto">
             {demo.live ? (
               <Link href={`/demos/${demo.slug}`} className={`${card} transition-colors hover:border-ink`}>
                 <DemoCardBody demo={demo} />
@@ -73,7 +73,7 @@ export function Work() {
                 <DemoCardBody demo={demo} />
               </div>
             )}
-          </Reveal>
+          </li>
         ))}
       </ul>
     </Section>

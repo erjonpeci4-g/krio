@@ -194,6 +194,20 @@ export function ContactForm() {
           </div>
         </div>
 
+        {/* On phones the message preview is hidden, so the error and Send button live here. */}
+        <div className="lg:hidden">
+          {status === "error" && (
+            <p role="alert" className="mb-4 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">
+              <CircleAlert size={18} strokeWidth={1.75} className="mt-px shrink-0" aria-hidden="true" />
+              {errorText}
+            </p>
+          )}
+          <button type="submit" disabled={status === "sending"} className={`${buttonStyles.primary} w-full disabled:opacity-60`}>
+            <Send size={16} strokeWidth={2} aria-hidden="true" />
+            {status === "sending" ? "Sending…" : "Send"}
+          </button>
+        </div>
+
         {/* Honeypot: hidden from people, bots tend to fill it. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           <label htmlFor="cf-website">Website</label>
@@ -201,7 +215,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="lg:sticky lg:top-24 lg:self-start">
+      <div className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
         <div className="rounded-xl border border-line bg-white shadow-[0_20px_50px_-30px_rgba(11,13,16,0.35)]">
           <div className="flex items-center justify-between border-b border-line px-5 py-3">
             <p className="text-sm font-semibold">Your message</p>

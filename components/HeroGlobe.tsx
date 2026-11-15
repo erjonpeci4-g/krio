@@ -218,7 +218,7 @@ export function HeroGlobe() {
       ref={wrap}
       role="img"
       aria-label={`Globe: a line from ${from.place}, USA (${from.label.toLowerCase()}) to ${to.place} (${to.label.toLowerCase()}).`}
-      className="relative aspect-square w-full max-w-[320px] sm:max-w-[400px] md:max-w-[500px]"
+      className="relative aspect-square w-full max-w-[260px] sm:max-w-[400px] md:max-w-[500px]"
     >
       <svg viewBox={`0 0 ${S} ${S}`} className="absolute inset-0 h-full w-full overflow-hidden rounded-full" aria-hidden="true">
         <circle cx={S / 2} cy={S / 2} r={R} fill={COLORS.water} />

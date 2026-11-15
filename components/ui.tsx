@@ -26,7 +26,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`${tone === "alt" ? "bg-alt" : "bg-page"} border-t border-line py-10 sm:py-14`}
+      className={`${tone === "alt" ? "bg-alt" : "bg-page"} border-t border-line py-8 sm:py-14`}
     >
       <div className="mx-auto w-full max-w-[1376px] px-4 sm:px-6 lg:px-12">{children}</div>
     </section>
@@ -41,7 +41,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 
 export function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-5xl">
+    <h2 id={id} className="max-w-3xl text-[1.7rem] font-semibold leading-[1.1] sm:text-5xl">
       {children}
     </h2>
   );

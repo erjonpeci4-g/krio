@@ -77,13 +77,13 @@ export const servicePages: ServicePage[] = [
       { title: "Forms that reach you", text: "Contact and quote requests land straight in your inbox." },
       { title: "Online booking", text: "Optional. Customers pick a time without calling." },
       { title: "Basic SEO setup", text: "Page titles, descriptions, sitemap, and a link to your Google Business profile." },
-      { title: "Hosting handled", text: "We put it live and keep it fast, safe, and up to date on a care plan." },
+      { title: "Hosting handled", text: "We put it live. With a care plan, we also look after hosting and updates." },
     ],
     goodFor:
       "Clinics, law firms, contractors, salons, gyms, and any business whose website is missing, slow, or out of date.",
     tools: ["Next.js", "React", "Tailwind CSS", "Vercel"],
-    timeline: "2 weeks to 1 month, depending on complexity",
-    price: "$3,000 to $6,000",
+    timeline: "Usually 2 weeks to a month, depending on scope",
+    price: "From $3,000",
     compare: [
       { today: "Visitors leave before they call.", krio: "A fast site that makes the next step obvious." },
       { today: "The site breaks on a phone.", krio: "Built for phones first." },
@@ -108,8 +108,8 @@ export const servicePages: ServicePage[] = [
       "Businesses that run on spreadsheets, type the same data into several tools, or want to give clients a place to log in.",
     tools: ["Next.js", "React", "React Native", "PostgreSQL"],
     timeline: "[CONFIRM: typical app build time]",
-    price: "Quoted per project",
-    priceNote: "You get a fixed price after a short call.",
+    price: "Quoted for your project",
+    priceNote: "You get a written quote after a short call.",
     compare: [
       { today: "The business runs on spreadsheets.", krio: "One tool, built around how you work." },
       { today: "The same data is typed into three places.", krio: "Enter it once. Everything else updates." },
@@ -124,18 +124,18 @@ export const servicePages: ServicePage[] = [
       "An AI assistant trained on your business answers the questions your front desk hears every day, and books the appointment when the customer is ready. Day and night.",
     whatYouGet: [
       { title: "Chat on your website", text: "Answers questions about your services, prices, hours, and policies." },
-      { title: "Voice for phone calls", text: "Picks up when your team can't." },
+      { title: "Voice for phone calls", text: "Optional. Answers when your team can't." },
       { title: "Books appointments", text: "Connected to your calendar, so bookings land where you already look." },
       { title: "Hands off to a person", text: "When a question needs a human, it passes the conversation to your team." },
-      { title: "Trained on your business", text: "Your services, your rules, your tone. Not generic answers." },
+      { title: "Set up for your business", text: "Your services, your rules, your tone. Not generic answers." },
       { title: "Tested before launch", text: "We check it against real questions from your business before it goes live." },
     ],
     goodFor:
       "Businesses that miss calls after hours, or whose staff spend hours a day answering the same questions.",
     tools: ["Claude and GPT models", "Your booking calendar", "Twilio for phone"],
     timeline: "[CONFIRM: typical AI assistant build time]",
-    price: "$8,000 to $15,000",
-    priceNote: "As part of a website with booking and an AI assistant. Added to an existing site, it is quoted per project.",
+    price: "From $8,000",
+    priceNote: "As part of a website with booking. Added to an existing site, it is quoted for your project. AI usage costs depend on volume and are listed in your quote.",
     compare: [
       { today: "Calls after 5 PM go to voicemail.", krio: "Questions get answered day and night." },
       { today: "Staff answer the same questions all day.", krio: "The assistant handles the routine ones." },
@@ -150,7 +150,7 @@ export const servicePages: ServicePage[] = [
       "If someone on your team copies data from one tool to another, sends the same reminder every day, or builds the same report every week, that work can usually run on its own.",
     whatYouGet: [
       { title: "Your tools connected", text: "Payments, calendar, accounting, and messaging working together." },
-      { title: "Reminders and follow-ups", text: "Sent on time, every time, without anyone remembering to." },
+      { title: "Reminders and follow-ups", text: "Sent automatically, without anyone having to remember." },
       { title: "Reports on a schedule", text: "Built and sent automatically." },
       { title: "AI inside your software", text: "Smart features added to software you already have, like summaries, sorting, and draft replies." },
       { title: "Data dashboards", text: "Numbers from all your tools in one clear view." },
@@ -158,11 +158,11 @@ export const servicePages: ServicePage[] = [
     goodFor: "Any team that loses hours each week to copy-paste, reminders, and manual reports.",
     tools: ["n8n", "Zapier", "Custom code", "The APIs of tools you already use"],
     timeline: "[CONFIRM: typical automation build time]",
-    price: "Quoted per project",
-    priceNote: "You get a fixed price after a short call.",
+    price: "Quoted for your project",
+    priceNote: "You get a written quote after a short call.",
     compare: [
       { today: "Someone copies data between tools every day.", krio: "Your tools pass it along on their own." },
-      { today: "Reminders go out when someone remembers.", krio: "They go out on time, every time." },
+      { today: "Reminders go out when someone remembers.", krio: "They go out on schedule, automatically." },
       { today: "Reports take an afternoon to build.", krio: "They arrive in your inbox, already done." },
     ],
   },
@@ -189,7 +189,7 @@ export const site = {
   seo: {
     title: "Krio · Custom software and AI for your business",
     description:
-      "Krio designs and builds websites, apps, and AI systems for growing US businesses. Fixed quotes, clear timelines, and a sales team in Pennsylvania.",
+      "Krio designs and builds websites, apps, and AI systems for growing US businesses. Clear quotes, realistic timelines, and a sales team in Pennsylvania.",
   },
 
   nav: [
@@ -208,7 +208,6 @@ export const site = {
       children: [
         { label: "About", href: "/about", description: "Who we are and how we are set up." },
         { label: "Team", href: "/#team", description: "The people who build it." },
-        { label: "Careers", href: "/careers", description: "Work with us in Kosovo." },
         { label: "Contact", href: "/contact", description: "Tell us what you need built." },
       ],
     },
@@ -227,14 +226,14 @@ export const site = {
       from: { place: "Pennsylvania", label: "Sales team" },
       to: { place: "Kosovo", label: "Your build team" },
     },
+    sublineShort: "Websites, apps and AI that take work off your plate.",
     subline:
-      "We design and build websites, apps, and AI systems that take work off your plate. Fixed quotes. Clear timelines. A team you can reach.",
+      "We design and build websites, apps, and AI systems that take work off your plate. Clear quotes. Realistic timelines. A team you can reach.",
     secondary: { label: "See what we build", href: "#services" },
   },
 
   services: {
     heading: "What we build",
-    intro: "Two things, done properly.",
     closing: "Not sure which one you need? Tell us the problem. We'll tell you the simplest fix.",
   },
 
@@ -267,13 +266,13 @@ export const site = {
     heading: "From first call to launch in four steps.",
     steps: [
       { title: "Call", text: "A 30-minute call. You tell us the problem and what a good result looks like." },
-      { title: "Quote", text: "A fixed price and a timeline in writing. No hourly surprises." },
+      { title: "Quote", text: "A written quote with the price and timeline for the agreed scope." },
       {
         title: "Build",
         text: "We build it and show you progress as we go.",
-        note: "Most websites take 2 weeks to a month, depending on complexity.",
+        note: "Most websites take around 2 weeks to a month. Your quote has the real timeline.",
       },
-      { title: "Launch and care", text: "We put it live, then keep it fast, safe, and up to date." },
+      { title: "Launch and care", text: "We put it live and, if you choose a care plan, keep looking after it." },
     ] satisfies Step[],
   },
 
@@ -286,11 +285,10 @@ export const site = {
         icon: "moon",
       },
       {
-        title: "A person in Pennsylvania.",
-        text: "Your contact is local, in your time zone, and picks up the phone.",
+        title: "A sales team in Pennsylvania.",
+        text: "Your contact is local, in your time zone, and easy to reach by phone.",
         icon: "phone",
       },
-      { title: "Fixed quotes.", text: "You know the price before we start.", icon: "receipt" },
     ] satisfies Reason[],
   },
 
@@ -300,7 +298,7 @@ export const site = {
       {
         name: "Erjon Peci",
         role: "Founder and AI Developer",
-        bio: "I started Krio so businesses could get software they rely on, from people they can actually reach. I'm part of every project, from the first call to launch.",
+        bio: "I started Krio so businesses could get software they rely on, from people they can actually reach. I'm involved in our projects from the first call to launch.",
         location: "Pristina, Kosovo",
         skills: ["Websites", "Web apps", "AI assistants", "Automation"],
         photo: "/team/erjon.jpg",
@@ -308,7 +306,7 @@ export const site = {
       {
         name: "Dion Jetullahu",
         role: "Co-founder and Sales Lead",
-        bio: "I'm usually your first call at Krio. I listen to what you need, give you a straight answer on price and timing, and stay your contact until the job is done.",
+        bio: "I meet clients in person in Pennsylvania. I listen to what you need, give you a straight answer on price and timing, and stay your contact until the job is done.",
         location: "Pittsburgh, Pennsylvania",
         skills: ["Planning your project", "Fixed quotes", "Your main contact"],
         photo: "/team/sales-lead.webp",
@@ -340,7 +338,7 @@ export const site = {
       {
         name: "Etrit Hasani",
         role: "QA Engineer",
-        bio: "I test everything we build before you see it, so what reaches you works the first time.",
+        bio: "I test everything we build before you see it, so problems are caught before they reach you.",
         location: "Pristina, Kosovo",
         skills: ["Testing", "Bug fixing", "Quality checks"],
         photo: "/team/etrit.jpg",
@@ -349,31 +347,32 @@ export const site = {
   },
 
   pricing: {
-    heading: "Clear starting prices.",
-    line: "Every project gets a fixed quote after a short call. These ranges show where most projects land.",
+    heading: "Pricing that fits your project.",
+    line: "Start with a free call. You get a written quote for the agreed scope before any work begins.",
+    reassurance: ["Free first call", "Fixed price for the agreed scope", "You approve the quote before we start"],
     packages: [
       {
-        name: "Website",
-        price: "$3,000 to $6,000",
-        includes: "Custom design, mobile-ready, contact forms, basic SEO setup",
+        name: "Starter website",
+        price: "From $3,000",
+        includes: "Custom design, mobile-ready, contact forms.",
       },
       {
-        name: "Website + booking + AI assistant",
-        price: "$8,000 to $15,000",
-        includes: "Everything in Website, plus online booking and an AI assistant trained on your business",
+        name: "Website that books clients",
+        price: "From $8,000",
+        includes: "Starter website plus online booking and an AI assistant.",
       },
       {
-        name: "Custom platform",
-        price: "Quoted per project",
-        includes: "Web apps, portals, mobile apps, integrations, AI systems",
+        name: "Custom software",
+        price: "Quoted for your project",
+        includes: "Apps, portals, and integrations.",
       },
       {
-        name: "Care plan",
-        price: "$150 to $500 per month",
-        includes: "Hosting, updates, fixes, and small changes",
+        name: "Care & support",
+        price: "From $150/month",
+        includes: "Hosting, updates, and small fixes.",
       },
     ] satisfies PricingPackage[],
-    note: "[CONFIRM: all prices with the owner before launch]",
+    note: "Prices are starting points and can change. Your written quote is what counts.",
   },
 
   locationsSection: {
@@ -383,7 +382,7 @@ export const site = {
       {
         city: "Kosovo",
         role: "Your build team",
-        text: "Where we design and build. Our developers work while you sleep, so feedback you send in the afternoon turns into progress by morning.",
+        text: "Where we design and build. Because of the time difference, feedback you send in the afternoon can be worked on while you sleep.",
         timezone: "Central European Time, six hours ahead of New York",
         tz: "Europe/Belgrade",
       },
@@ -409,30 +408,19 @@ export const site = {
       title: "How we work",
       items: [
         { title: "Simplest fix first", text: "Tell us the problem. We recommend the smallest thing that solves it, not the biggest thing we could sell." },
-        { title: "Price before work", text: "A fixed quote in writing before we start. You know what you pay." },
+        { title: "Price before work", text: "A written quote before we start, so you know the cost up front." },
         { title: "Plain words", text: "No jargon. If we can't explain a choice simply, we shouldn't make it." },
-        { title: "Built to last", text: "After launch we keep it fast, safe, and up to date, or hand everything over to you." },
+        { title: "Built to last", text: "After launch we can look after it on a care plan, or hand everything over to you." },
       ],
     },
-  },
-
-  careers: {
-    seoDescription: "Work with Krio. We build software and AI for US businesses from Kosovo.",
-    heading: "Work with us.",
-    lead: "Our engineering team is in Kosovo. We build websites, apps, and AI systems for US businesses.",
-    openRolesTitle: "Open roles",
-    openRoles: "[CONFIRM: open roles, or \"No open roles right now\"]",
-    noOpenRoles: "No open roles are listed right now.",
-    applyTitle: "Want to work with us anyway?",
-    apply: "Send your CV and a link to your work to",
   },
 
   contactPage: {
     seoDescription: "Tell Krio what you need built. Book a 30-minute call and get a clear answer on price and timing.",
     firstContact: {
       label: "Your first contact",
-      name: "Dion Jetullahu",
-      role: "Co-founder and Sales Lead, Pittsburgh",
+      name: "Leana Kerveshi",
+      role: "Marketing Lead",
       reply: "We reply within one business day.",
     },
   },

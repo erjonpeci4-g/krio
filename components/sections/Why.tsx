@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowRight, MapPin, Moon, Phone, ReceiptText } from "lucide-react";
+import { MapPin, Moon, Phone, ReceiptText } from "lucide-react";
 import { Eyebrow, Section, SectionHeading } from "../ui";
 import { Reveal } from "../Reveal";
 import { LiveClock } from "../motion/LiveClock";
@@ -18,7 +17,7 @@ export function Why({ tone = "page" }: { tone?: "page" | "alt" }) {
             <Eyebrow>Why Krio</Eyebrow>
             <SectionHeading id="why-heading">{why.heading}</SectionHeading>
           </Reveal>
-          <ul className="mt-10 space-y-6">
+          <ul className="mt-8 space-y-6">
             {why.reasons.map((reason, i) => {
               const Icon = icons[reason.icon];
               return (
@@ -34,24 +33,18 @@ export function Why({ tone = "page" }: { tone?: "page" | "alt" }) {
               );
             })}
           </ul>
-          <Reveal delay={240}>
-            <Link href="#team" className="group mt-8 inline-flex items-center gap-1.5 font-medium text-accent-ink">
-              Meet the team
-              <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </Reveal>
         </div>
 
         <Reveal delay={120} className="self-center">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-1">
             {locationsSection.places.map((place) => (
-              <li key={place.city} className="rounded-xl border border-line bg-white p-6">
+              <li key={place.city} className="rounded-xl border border-line bg-white p-4 sm:p-6">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="flex items-center gap-2 font-semibold">
+                  <p className="flex items-center gap-1.5 text-sm font-semibold sm:gap-2 sm:text-base">
                     <MapPin size={16} strokeWidth={1.75} className="text-muted" aria-hidden="true" />
                     {place.city}
                   </p>
-                  <span className="rounded-md bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-ink">{place.role}</span>
+                  <span className="hidden rounded-md bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-ink sm:inline">{place.role}</span>
                 </div>
                 <div className="mt-4">
                   <LiveClock tz={place.tz} />
@@ -59,7 +52,6 @@ export function Why({ tone = "page" }: { tone?: "page" | "alt" }) {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-muted">{locationsSection.line}</p>
         </Reveal>
       </div>
     </Section>
