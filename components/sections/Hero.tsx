@@ -33,7 +33,7 @@ export function Hero() {
   const { hero, cta } = site;
   return (
     <section aria-labelledby="hero-heading" className="overflow-hidden bg-white">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 sm:pt-20 md:grid-cols-[1.15fr_1fr] md:pb-28">
+      <div className="mx-auto grid w-full max-w-[1376px] items-center gap-12 px-4 pb-20 pt-14 sm:px-6 lg:px-12 sm:pt-20 md:grid-cols-[1.15fr_1fr] md:pb-28">
         <div>
           <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.2em] text-muted sm:text-xs">{hero.label}</p>
           <h1
