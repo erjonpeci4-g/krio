@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Mail } from "lucide-react";
 import { PageIntro } from "@/components/PageParts";
 import { Section, WithPlaceholders } from "@/components/ui";
-import { isPlaceholder, site } from "@/content/site";
+import Link from "next/link";
+import { isPlaceholder, shown, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -20,7 +21,7 @@ export default function CareersPage() {
           <div className="rounded-xl border border-line bg-white p-6 sm:p-8">
             <h2 id="roles-heading" className="text-2xl font-semibold">{careers.openRolesTitle}</h2>
             <p className="mt-3 text-muted">
-              <WithPlaceholders text={careers.openRoles} />
+              {shown(careers.openRoles) ? <WithPlaceholders text={careers.openRoles} /> : careers.noOpenRoles}
             </p>
           </div>
           <div className="rounded-xl border border-line bg-white p-6 sm:p-8">
@@ -28,7 +29,9 @@ export default function CareersPage() {
             <p className="mt-3 text-muted">{careers.apply}</p>
             <p className="mt-4 flex items-center gap-2 font-medium">
               <Mail size={18} strokeWidth={1.75} className="text-accent-ink" aria-hidden="true" />
-              {isPlaceholder(contact.email) ? (
+              {!shown(contact.email) ? (
+                <Link href="/contact" className="hover:text-accent-ink">Send us a message</Link>
+              ) : isPlaceholder(contact.email) ? (
                 <WithPlaceholders text={contact.email} />
               ) : (
                 <a href={`mailto:${contact.email}?subject=Application`} className="hover:text-accent-ink">{contact.email}</a>

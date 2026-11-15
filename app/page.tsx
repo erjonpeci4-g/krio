@@ -3,12 +3,8 @@ import { Services } from "@/components/sections/Services";
 import { Work } from "@/components/sections/Work";
 import { Process } from "@/components/sections/Process";
 import { Why } from "@/components/sections/Why";
-import { Team } from "@/components/sections/Team";
 import { Pricing } from "@/components/sections/Pricing";
-import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
-import { Locations } from "@/components/sections/Locations";
-import { Terms } from "@/components/sections/Terms";
 import { isPlaceholder, site } from "@/content/site";
 import { siteUrl } from "@/lib/siteUrl";
 
@@ -40,11 +36,7 @@ export default function Home() {
       <Work />
       <Process />
       <Why />
-      <Locations tone="alt" />
-      <Team tone="page" />
       <Pricing tone="alt" />
-      <Terms tone="page" />
-      <Faq />
       <Contact />
     </>
   );

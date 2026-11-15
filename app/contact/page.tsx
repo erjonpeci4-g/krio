@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { CalendarDays, Check, Mail, Phone, User } from "lucide-react";
+import { User } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { ContactLinks } from "@/components/ContactLinks";
 import { PageIntro } from "@/components/PageParts";
-import { Section, WithPlaceholders, buttonStyles } from "@/components/ui";
-import { isPlaceholder, site } from "@/content/site";
+import { Section, WithPlaceholders } from "@/components/ui";
+import { shown, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,80 +13,37 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const { contactSection, contactPage, contact } = site;
+  const { contactSection, contactPage } = site;
   const person = contactPage.firstContact;
 
   return (
     <>
-      <PageIntro eyebrow="Contact" title={contactSection.heading} lead={contactSection.line} />
-      <Section tone="alt" labelledBy="form-heading">
-        <div className="grid gap-10">
-          <div>
-            <h2 id="form-heading" className="sr-only">Send us a message</h2>
-            <ContactForm />
-          </div>
-
-          <aside className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-line bg-white p-6">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">{person.label}</p>
-              <div className="mt-4 flex items-center gap-4">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-alt text-muted" aria-hidden="true">
-                  <User size={20} strokeWidth={1.75} />
-                </span>
-                <div>
-                  <p className="font-semibold"><WithPlaceholders text={person.name} /></p>
-                  <p className="text-sm text-muted">{person.role}</p>
-                </div>
-              </div>
-              <p className="mt-4 text-sm text-muted"><WithPlaceholders text={person.reply} /></p>
-
-              <ul className="mt-6 space-y-3 border-t border-line pt-6 text-sm">
-                <li className="flex items-center gap-3">
-                  <Mail size={18} strokeWidth={1.75} className="text-accent-ink" aria-hidden="true" />
-                  {isPlaceholder(contact.email) ? (
-                    <WithPlaceholders text={contact.email} />
-                  ) : (
-                    <a href={`mailto:${contact.email}`} className="hover:text-accent-ink">{contact.email}</a>
-                  )}
-                </li>
-                <li className="flex items-center gap-3">
-                  <Phone size={18} strokeWidth={1.75} className="text-accent-ink" aria-hidden="true" />
-                  {isPlaceholder(contact.phone) ? (
-                    <WithPlaceholders text={contact.phone} />
-                  ) : (
-                    <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} className="hover:text-accent-ink">{contact.phone}</a>
-                  )}
-                </li>
-              </ul>
-
-              <div className="mt-6">
-                {isPlaceholder(contact.calendarUrl) ? (
-                  <p className="flex items-center gap-3 text-sm text-muted">
-                    <CalendarDays size={18} strokeWidth={1.75} aria-hidden="true" />
-                    <WithPlaceholders text={contact.calendarUrl} />
+      <PageIntro eyebrow="Contact" title={contactSection.heading} lead={contactSection.line}>
+        <div className="mt-10 flex flex-wrap items-start gap-x-16 gap-y-8">
+          {shown(person.name) && (
+            <div className="flex items-center gap-4">
+              <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-alt text-muted" aria-hidden="true">
+                <User size={20} strokeWidth={1.75} />
+              </span>
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted">{person.label}</p>
+                <p className="mt-1 font-semibold">
+                  <WithPlaceholders text={person.name} />, <span className="font-normal text-muted">{person.role}</span>
+                </p>
+                {shown(person.reply) && (
+                  <p className="text-sm text-muted">
+                    <WithPlaceholders text={person.reply} />
                   </p>
-                ) : (
-                  <a href={contact.calendarUrl} target="_blank" rel="noopener noreferrer" className={`${buttonStyles.secondary} w-full`}>
-                    <CalendarDays size={18} strokeWidth={1.75} aria-hidden="true" />
-                    Pick a time on our calendar
-                  </a>
                 )}
               </div>
             </div>
-
-            <div className="rounded-xl border border-line bg-white p-6">
-              <h3 className="font-semibold">{contactPage.whatToInclude.title}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-muted">
-                {contactPage.whatToInclude.items.map((item) => (
-                  <li key={item} className="flex gap-2.5">
-                    <Check size={16} strokeWidth={2} className="mt-0.5 shrink-0 text-accent-ink" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
+          )}
+          <ContactLinks />
         </div>
+      </PageIntro>
+      <Section tone="alt" labelledBy="form-heading">
+        <h2 id="form-heading" className="sr-only">Send us a message</h2>
+        <ContactForm />
       </Section>
     </>
   );

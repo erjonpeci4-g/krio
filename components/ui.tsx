@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { showPlaceholders } from "@/content/site";
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors whitespace-nowrap";
@@ -25,7 +26,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`${tone === "alt" ? "bg-alt" : "bg-page"} border-t border-line py-20 sm:py-28`}
+      className={`${tone === "alt" ? "bg-alt" : "bg-page"} border-t border-line py-16 sm:py-24`}
     >
       <div className="mx-auto w-full max-w-[1376px] px-4 sm:px-6 lg:px-12">{children}</div>
     </section>
@@ -53,13 +54,24 @@ export function Placeholder({ children }: { children: ReactNode }) {
   );
 }
 
-/** Renders text, wrapping any [BRACKETED] parts in a Placeholder highlight. */
-export function WithPlaceholders({ text }: { text: string }) {
+/**
+ * Renders text, wrapping any [BRACKETED] parts in a Placeholder highlight while developing.
+ * On the live site those parts are replaced by `fallback` (empty by default).
+ */
+export function WithPlaceholders({ text, fallback = "" }: { text: string; fallback?: string }) {
   const parts = text.split(/(\[[^\]]+\])/g).filter(Boolean);
   return (
     <>
       {parts.map((part, i) =>
-        part.startsWith("[") && part.endsWith("]") ? <Placeholder key={i}>{part}</Placeholder> : part,
+        part.startsWith("[") && part.endsWith("]") ? (
+          showPlaceholders ? (
+            <Placeholder key={i}>{part}</Placeholder>
+          ) : (
+            fallback
+          )
+        ) : (
+          part
+        ),
       )}
     </>
   );

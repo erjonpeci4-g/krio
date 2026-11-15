@@ -2,7 +2,7 @@ import Image from "next/image";
 import { User } from "lucide-react";
 import { Eyebrow, Section, SectionHeading, WithPlaceholders } from "../ui";
 import { Reveal } from "../Reveal";
-import { isPlaceholder, site, type TeamMember } from "@/content/site";
+import { isPlaceholder, shown, site, type TeamMember } from "@/content/site";
 
 function initials(name: string) {
   return name
@@ -45,7 +45,7 @@ export function Team({ tone = "alt" }: { tone?: "page" | "alt" }) {
       </Reveal>
 
       <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {team.members.map((member, i) => (
+        {team.members.filter((m) => shown(m.name)).map((member, i) => (
           <Reveal as="li" key={`${member.name}-${i}`} delay={(i % 4) * 80} className="rounded-xl border border-line bg-white p-6">
             <Avatar member={member} />
             <h3 className="mt-5 text-lg font-semibold">
@@ -54,9 +54,11 @@ export function Team({ tone = "alt" }: { tone?: "page" | "alt" }) {
             <p className="mt-1 text-sm font-medium text-accent-ink">
               <WithPlaceholders text={member.role} />
             </p>
+            {shown(member.bio) && (
             <p className="mt-3 text-sm text-muted">
               <WithPlaceholders text={member.bio} />
             </p>
+            )}
           </Reveal>
         ))}
       </ul>

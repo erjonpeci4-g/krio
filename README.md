@@ -38,7 +38,7 @@ Rules:
 
 All copy, services, demos, team, pricing, FAQ and contact details live in **`content/site.ts`**. Change text there; you don't need to touch components.
 
-- Anything in `[SQUARE BRACKETS]` is a placeholder. On the page it shows with a yellow highlight so it is easy to spot.
+- Anything in `[SQUARE BRACKETS]` is a placeholder. While developing (`npm run dev`) it shows with a yellow highlight. On the live site anything still holding a placeholder is hidden, so clients never see it. To check placeholders on a deployment, set `NEXT_PUBLIC_SHOW_PLACEHOLDERS=1`.
 - Team photos: put the file in `public/team/` and set `photo: "/team/name.jpg"` on that person. Without a photo, the card shows initials.
 - Demos: when a demo page exists, set `live: true` on it. The card then links to `/demos/<slug>`. (The demo pages themselves are phase 2 and not built yet.)
 
@@ -84,10 +84,10 @@ None is installed. There is a marked spot in `app/layout.tsx` (search for `ANALY
 | `[CONFIRM: typical website build time, e.g. 1 to 2 weeks]` | `content/site.ts` → `process.steps[2].note` | How it works, step 3 |
 | `[SALES LEAD NAME]`, `[TEAM MEMBER NAME]` ×2, `[ROLE]` ×2, `[ONE-LINE BIO]` ×4 | `content/site.ts` → `team.members` | Team section |
 | `[CONFIRM: all prices with the owner before launch]` | `content/site.ts` → `pricing.note` | Pricing section |
-| `[CONFIRM: e.g. 50% to start, 50% at launch]` | `content/site.ts` → `terms.items` (Payments) | Working with us section |
-| `[CONFIRM]` (code ownership) | `content/site.ts` → `terms.items` (You own the code) | Working with us section |
-| `[CONFIRM: typical start time]` | `content/site.ts` → `terms.items` (Start time) | Working with us section |
-| `[LEGAL ENTITY NAME]` (contract) | `content/site.ts` → `terms.items` (Contract) | Working with us section |
+| `[CONFIRM: e.g. 50% to start, 50% at launch]` | `content/site.ts` → `terms.items` (Payments) | Pricing section, "The terms" |
+| `[CONFIRM]` (code ownership) | `content/site.ts` → `terms.items` (You own the code) | Pricing section, "The terms" |
+| `[CONFIRM: typical start time]` | `content/site.ts` → `terms.items` (Start time) | Pricing section, "The terms" |
+| `[LEGAL ENTITY NAME]` (contract) | `content/site.ts` → `terms.items` (Contract) | Pricing section, "The terms" |
 | `[CONFIRM: typical ... build time]` ×4 | `content/site.ts` → `servicePages[].timeline` | Each service page |
 | `[CONFIRM: open roles ...]` | `content/site.ts` → `careers.openRoles` | Careers page |
 | `[SALES LEAD NAME]`, `[CONFIRM: reply time ...]` | `content/site.ts` → `contactPage.firstContact` | Contact page |
@@ -119,3 +119,4 @@ The site animates as you scroll, inspired by twinalps.com but built from Krio's 
 - **Scenes:** typing hero headline and New Jersey → Pristina arc (`HeroVisual`), service tabs with animated mocks (`components/mocks/Mocks.tsx`), process story with a sample project, demo card previews, live Pristina / New Jersey clocks, "What changes" strike-throughs on service pages, and the contact form that writes its own message.
 - **Off switch:** the "Pause motion" button (saved in the visitor's browser) and the system "reduce motion" setting both jump every animation to its finished state.
 - **Sample data:** every mock is marked as sample or example (e.g. "Sample Clinic", `sample-clinic.example`). Replace with real work once it exists; never with invented clients.
+- **Compact home page (7 sections):** Hero, What we build (tabs), Work, How it works, Why Krio (with the live clocks), Pricing (with terms and questions), Contact. The duplicate services list, the separate "Where we are", "Working with us" and FAQ sections were merged in; the team lives on the About page until real profiles exist. Service pages are four sections: What changes, What you get (with who it's for and tools), How it works (a one-line strip) with other services, and the closing call to action.
