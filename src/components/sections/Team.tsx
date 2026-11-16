@@ -94,7 +94,7 @@ function Profile({ person }: { person: TeamMember }) {
 
 /**
  * Team: one row of faces that scrolls sideways. Clicking a person opens their profile above the row.
- * Founder and co-founder come first; everyone else is shuffled on each visit.
+ * The first two listed come first, Leana last; everyone else is shuffled on each visit.
  * Only real people are shown on the live site.
  */
 export function Team({ tone = "alt" }: { tone?: "page" | "alt" }) {

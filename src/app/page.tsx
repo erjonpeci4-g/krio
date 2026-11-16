@@ -20,7 +20,6 @@ function OrganizationJsonLd() {
     url,
     logo: `${url}/icon-512.png`,
     description: site.description,
-    founder: { "@type": "Person", name: site.founder },
   };
   if (!isPlaceholder(site.contact.email)) data.email = site.contact.email;
   if (!isPlaceholder(site.contact.linkedinUrl)) data.sameAs = [site.contact.linkedinUrl];

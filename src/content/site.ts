@@ -15,7 +15,6 @@ export const site = {
   tagline: "SOFTWARE & AI STUDIO",
   description: "We build custom software and AI systems for growing businesses.",
   locations: "Pittsburgh, Pennsylvania · Engineering in Kosovo",
-  founder: "Erjon Peci",
   legalEntity: "Krio",
 
   contact: {
