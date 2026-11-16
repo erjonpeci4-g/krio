@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, ChevronDown, Plus } from "lucide-react";
 import { Stage } from "@/components/motion/Stage";
-import { ServiceMock } from "@/components/visuals/ServiceMock";
-import { servicePages } from "@/content";
+import { servicePages, site } from "@/content";
 import { d } from "@/lib/anim";
 
-/** The four services as drop-downs. One opens at a time; its small animated scene plays when it opens. */
+/** The four services as drop-downs. Opening one shows what's included, a link to Pricing and a link to its page. */
 export function ServiceAccordion() {
   const [open, setOpen] = useState<string | null>(null);
 
@@ -42,46 +41,50 @@ export function ServiceAccordion() {
             </button>
 
             {isOpen && (
-              <Stage
-                id={`service-${service.slug}`}
-                className="grid gap-8 px-5 pb-8 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center"
-              >
-                <div>
-                  <p className="m-rise text-muted">{service.intro}</p>
-                  <ul className="mt-5 space-y-2.5">
-                    {service.whatYouGet.slice(0, 4).map((item, i) => (
-                      <li key={item.title} className="m-rise flex gap-2.5" style={d(80 + i * 70)}>
-                        <Check
-                          size={18}
-                          strokeWidth={2}
-                          className="text-accent-ink mt-0.5 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          <span className="font-medium">{item.title}.</span>{" "}
-                          <span className="text-muted">{item.text}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="m-rise mt-6 flex flex-wrap items-center gap-x-6 gap-y-3" style={d(380)}>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="group/l text-accent-ink inline-flex items-center gap-1.5 font-medium"
+              <Stage id={`service-${service.slug}`} className="px-5 pb-6 sm:px-8">
+                {/* What's included, as short tags. Details live on the service page. */}
+                <ul className="flex flex-wrap gap-2">
+                  {service.whatYouGet.slice(0, 4).map((item, i) => (
+                    <li
+                      key={item.title}
+                      className="m-pop border-line inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm"
+                      style={d(i * 60)}
                     >
-                      Explore {service.title.toLowerCase()}
-                      <ArrowRight
-                        size={16}
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                        className="transition-transform group-hover/l:translate-x-0.5"
-                      />
-                    </Link>
-                    <span className="text-muted text-sm">{service.price}</span>
-                  </div>
-                </div>
-                <div className="bg-alt rounded-xl p-4 sm:p-6" aria-hidden="true">
-                  <ServiceMock slug={service.slug} />
+                      <Check size={14} strokeWidth={2.25} className="text-accent-ink" aria-hidden="true" />
+                      {item.title}
+                    </li>
+                  ))}
+                  <li
+                    className="m-pop text-accent-ink border-accent/40 bg-accent-soft inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium"
+                    style={d(service.whatYouGet.slice(0, 4).length * 60)}
+                  >
+                    <Plus size={14} strokeWidth={2.25} aria-hidden="true" />
+                    {site.andMore.tag}
+                  </li>
+                </ul>
+                <div
+                  className="m-rise border-line mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4"
+                  style={d(260)}
+                >
+                  <a
+                    href="#pricing"
+                    className="text-muted hover:text-ink inline-flex items-center gap-1 text-sm font-medium"
+                  >
+                    See pricing
+                    <ArrowDown size={14} strokeWidth={2} aria-hidden="true" />
+                  </a>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="group/l text-accent-ink inline-flex items-center gap-1.5 font-medium"
+                  >
+                    See how it works
+                    <ArrowRight
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      className="transition-transform group-hover/l:translate-x-0.5"
+                    />
+                  </Link>
                 </div>
               </Stage>
             )}

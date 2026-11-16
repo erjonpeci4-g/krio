@@ -274,6 +274,326 @@
   animation: pulse 1.6s ease-out infinite;
 }
 
+/* "How it works" scenes: simple looping illustrations (4.2s). Base state is the finished picture. */
+.scene * {
+  transform-box: fill-box;
+}
+@keyframes sc-pop-0 {
+  0%,
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  6%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sc-grow-0 {
+  0%,
+  0% {
+    transform: scaleX(0);
+  }
+  10%,
+  92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.sc-pop-0 {
+  transform-origin: center bottom;
+  animation: sc-pop-0 4.2s var(--ease) infinite;
+}
+.sc-grow-0 {
+  transform-origin: left center;
+  animation: sc-grow-0 4.2s var(--ease) infinite;
+}
+@keyframes sc-pop-1 {
+  0%,
+  15% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  21%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sc-grow-1 {
+  0%,
+  15% {
+    transform: scaleX(0);
+  }
+  25%,
+  92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.sc-pop-1 {
+  transform-origin: center bottom;
+  animation: sc-pop-1 4.2s var(--ease) infinite;
+}
+.sc-grow-1 {
+  transform-origin: left center;
+  animation: sc-grow-1 4.2s var(--ease) infinite;
+}
+@keyframes sc-pop-2 {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  36%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sc-grow-2 {
+  0%,
+  30% {
+    transform: scaleX(0);
+  }
+  40%,
+  92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.sc-pop-2 {
+  transform-origin: center bottom;
+  animation: sc-pop-2 4.2s var(--ease) infinite;
+}
+.sc-grow-2 {
+  transform-origin: left center;
+  animation: sc-grow-2 4.2s var(--ease) infinite;
+}
+@keyframes sc-pop-3 {
+  0%,
+  45% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  51%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sc-grow-3 {
+  0%,
+  45% {
+    transform: scaleX(0);
+  }
+  55%,
+  92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.sc-pop-3 {
+  transform-origin: center bottom;
+  animation: sc-pop-3 4.2s var(--ease) infinite;
+}
+.sc-grow-3 {
+  transform-origin: left center;
+  animation: sc-grow-3 4.2s var(--ease) infinite;
+}
+@keyframes sc-pop-4 {
+  0%,
+  60% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  66%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sc-grow-4 {
+  0%,
+  60% {
+    transform: scaleX(0);
+  }
+  70%,
+  92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.sc-pop-4 {
+  transform-origin: center bottom;
+  animation: sc-pop-4 4.2s var(--ease) infinite;
+}
+.sc-grow-4 {
+  transform-origin: left center;
+  animation: sc-grow-4 4.2s var(--ease) infinite;
+}
+@keyframes sc-pop-5 {
+  0%,
+  75% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  81%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sc-grow-5 {
+  0%,
+  75% {
+    transform: scaleX(0);
+  }
+  85%,
+  92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  98%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.sc-pop-5 {
+  transform-origin: center bottom;
+  animation: sc-pop-5 4.2s var(--ease) infinite;
+}
+.sc-grow-5 {
+  transform-origin: left center;
+  animation: sc-grow-5 4.2s var(--ease) infinite;
+}
+@keyframes sc-type {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.sc-type {
+  animation: sc-type 0.35s ease-in-out infinite;
+}
+@keyframes sc-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.sc-blink {
+  animation: sc-blink 1s steps(1) infinite;
+}
+@keyframes sc-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.sc-steam {
+  animation: sc-steam 2.4s ease-out infinite;
+}
+@keyframes sc-rocket {
+  0%,
+  8% {
+    transform: translateY(150px);
+  }
+  45% {
+    transform: translateY(-40px);
+  }
+  60%,
+  100% {
+    transform: translateY(-260px);
+  }
+}
+.sc-rocket {
+  animation: sc-rocket 4.2s cubic-bezier(0.5, 0, 0.6, 1) infinite;
+}
+@keyframes sc-flame {
+  50% {
+    transform: scaleY(1.35);
+  }
+}
+.sc-flame {
+  transform-origin: center top;
+  animation: sc-flame 0.2s ease-in-out infinite;
+}
+@keyframes sc-ring {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+.sc-ring {
+  transform-origin: center;
+  animation: sc-ring 1.8s ease-out infinite;
+}
+
 /* Motion off: run every animation straight to its end state. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -286,5 +606,9 @@
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0s !important;
+  }
+  .scene,
+  .scene * {
+    animation: none !important;
   }
 }

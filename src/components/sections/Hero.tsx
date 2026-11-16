@@ -15,7 +15,7 @@ export function Hero() {
         <Stage>
           <p className="m-rise text-muted mb-6 text-[11px] font-medium tracking-[0.2em] uppercase sm:text-xs">
             {hero.label.split(" · ")[0]}
-            <span className="hidden sm:inline"> · {hero.label.split(" · ").slice(1).join(" · ")}</span>
+            <span> · {hero.label.split(" · ").slice(1).join(" · ")}</span>
           </p>
           <h1
             id="hero-heading"
