@@ -14,7 +14,7 @@ export const site = {
   name: "Krio",
   tagline: "SOFTWARE & AI STUDIO",
   description: "We build custom software and AI systems for growing businesses.",
-  locations: "Pittsburgh, Pennsylvania · Engineering in Kosovo",
+  locations: "Pittsburgh, Pennsylvania",
   legalEntity: "Krio",
 
   contact: {
