@@ -33,7 +33,6 @@ export type Demo = {
   live: boolean;
 };
 export type Step = { title: string; text: string; note?: string };
-export type Reason = { title: string; text: string; icon: "moon" | "phone" | "receipt" };
 export type TeamMember = {
   name: string;
   role: string;
@@ -45,4 +44,15 @@ export type TeamMember = {
   /** A few skills or tools, shown as chips. */
   skills?: string[];
 };
-export type PricingPackage = { name: string; price: string; includes: string };
+/** One way of working with Krio, shown as a card in the Pricing section. */
+export type PricingPackage = {
+  name: string;
+  /** What it is for, in one line. */
+  for: string;
+  /** "From $X" shows a "From" label above the amount; anything else is shown as written. */
+  price: string;
+  /** How it works, in one line. */
+  how: string;
+  /** Short list shown when this option is selected. */
+  details: string[];
+};

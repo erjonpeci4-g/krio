@@ -1,62 +1,106 @@
-import { Eyebrow, Section, SectionHeading, WithPlaceholders } from "@/components/ui";
-import { Reveal } from "@/components/motion/Reveal";
-import { Stage } from "@/components/motion/Stage";
-import { d } from "@/lib/anim";
-import { site } from "@/content";
-import { shown } from "@/lib/placeholders";
+"use client";
 
-/**
- * The four steps in one row (a column on phones). A blue line fills from step 1 to step 4
- * as the row scrolls into view, and each number pops in when the line reaches it.
- */
+import { useEffect, useRef, useState } from "react";
+import { Eyebrow, Section, SectionHeading } from "@/components/ui";
+import { BuildScene, LaunchScene, QuoteScene, TalkScene } from "@/components/visuals/ProcessScenes";
+import { useInView, useMotionAllowed } from "@/hooks/use-motion";
+import { site } from "@/content";
+
+/** Each scene loops in 4.2s; autoplay moves on after one loop. */
+const STEP_MS = 4200;
+const SCENES = [TalkScene, QuoteScene, BuildScene, LaunchScene];
+
+/** "How it works": four steps, each shown as one simple animation with its line of text below. */
 export function Process() {
   const { process } = site;
-  const STEP = 350;
+  const steps = process.steps;
+  const last = steps.length - 1;
+
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, "0px 0px -20% 0px");
+  const motion = useMotionAllowed();
+
+  const [step, setStep] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const playing = auto && inView && motion;
+
+  useEffect(() => {
+    if (!playing) return;
+    const t = window.setTimeout(() => setStep((s) => (s === last ? 0 : s + 1)), STEP_MS);
+    return () => window.clearTimeout(t);
+  }, [playing, step, last]);
+
+  const pick = (i: number) => {
+    setAuto(false);
+    setStep(i);
+  };
+
+  const Scene = SCENES[step];
 
   return (
     <Section id="process" tone="alt" labelledBy="process-heading">
-      <Reveal>
-        <Eyebrow>How it works</Eyebrow>
-        <SectionHeading id="process-heading">{process.heading}</SectionHeading>
-      </Reveal>
+      <Eyebrow>How it works</Eyebrow>
+      <SectionHeading id="process-heading">{process.heading}</SectionHeading>
 
-      <Stage as="ol" className="relative mt-8 grid gap-6 md:mt-10 md:grid-cols-4">
-        {/* Track and fill: across the top on wide screens, down the left on phones. */}
-        <span
-          aria-hidden="true"
-          className="bg-line-strong absolute top-4 bottom-4 left-4 w-px md:top-4 md:right-[calc(25%-1rem)] md:bottom-auto md:left-4 md:h-px md:w-auto"
-        />
-        <span
-          aria-hidden="true"
-          className="m-grow-y bg-accent absolute top-4 bottom-4 left-4 w-px md:hidden"
-          style={d(150, { animationDuration: "1200ms", transformOrigin: "top" })}
-        />
-        <span
-          aria-hidden="true"
-          className="m-grow-x bg-accent absolute top-4 right-[calc(25%-1rem)] left-4 hidden h-px md:block"
-          style={d(150, { animationDuration: "1200ms" })}
-        />
+      <div ref={ref} className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-12">
+        {/* Steps: a row of tabs on phones, a list on wide screens */}
+        <ol className="grid grid-cols-4 gap-2 lg:block lg:space-y-2">
+          {steps.map((s, i) => {
+            const active = i === step;
+            return (
+              <li key={s.title}>
+                <button
+                  type="button"
+                  onClick={() => pick(i)}
+                  aria-current={active ? "step" : undefined}
+                  className={`flex w-full flex-col items-center gap-1.5 rounded-xl p-2 text-center transition-colors lg:flex-row lg:gap-4 lg:p-4 lg:text-left ${
+                    active ? "lg:bg-white lg:shadow-sm" : "hover:lg:bg-white/60"
+                  }`}
+                >
+                  <span
+                    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-colors ${
+                      active ? "bg-accent text-white" : "text-muted border-line-strong border-2 bg-white"
+                    }`}
+                  >
+                    {i + 1}
+                  </span>
+                  <span className={`text-xs font-semibold lg:text-xl ${active ? "text-ink" : "text-ink/60"}`}>
+                    {s.title}
+                  </span>
+                  {/* Time left on this step while it plays by itself */}
+                  {active && playing && (
+                    <span
+                      aria-hidden="true"
+                      className="bg-line ml-auto hidden h-1 w-12 overflow-hidden rounded lg:block"
+                    >
+                      <span
+                        key={step}
+                        className="bg-accent block h-full origin-left"
+                        style={{ animation: `grow-x ${STEP_MS}ms linear both` }}
+                      />
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
 
-        {process.steps.map((step, i) => (
-          <li key={step.title} className="relative pl-12 md:pt-12 md:pl-0">
-            <span
-              className="m-pop border-accent text-accent-ink absolute top-0 left-0 inline-flex h-8 w-8 items-center justify-center rounded-full border-2 bg-white text-sm font-semibold"
-              style={d(150 + i * STEP)}
-            >
-              {i + 1}
-            </span>
-            <div className="m-rise" style={d(250 + i * STEP)}>
-              <h3 className="text-lg font-semibold">{step.title}</h3>
-              <p className="text-muted mt-1">{step.text}</p>
-              {step.note && shown(step.note) && (
-                <p className="text-muted mt-2 hidden text-sm md:block">
-                  <WithPlaceholders text={step.note} />
-                </p>
-              )}
+        {/* The scene, then its line of text */}
+        <div className="border-line overflow-hidden rounded-2xl border bg-white">
+          <div className="bg-alt/50 px-4 pt-5 sm:px-10 sm:pt-8">
+            <div key={step} className="page-enter mx-auto max-w-md">
+              <Scene />
             </div>
-          </li>
-        ))}
-      </Stage>
+          </div>
+          <div className="border-line border-t px-5 py-4 sm:px-8 sm:py-5" aria-live="polite">
+            <p className="font-display text-lg font-semibold">
+              {step + 1}. {steps[step].title}
+            </p>
+            <p className="text-muted mt-1">{steps[step].text}</p>
+          </div>
+        </div>
+      </div>
     </Section>
   );
 }

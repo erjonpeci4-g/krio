@@ -8,13 +8,13 @@
 
 import { servicePages } from "./services";
 import { teamMembers } from "./team";
-import type { Demo, Location, NavItem, PricingPackage, Reason, Step } from "./types";
+import type { Demo, Location, NavItem, PricingPackage, Step } from "./types";
 
 export const site = {
   name: "Krio",
   tagline: "SOFTWARE & AI STUDIO",
   description: "We build custom software and AI systems for growing businesses.",
-  locations: "Kosovo · Pennsylvania",
+  locations: "Pittsburgh, Pennsylvania · Engineering in Kosovo",
   founder: "Erjon Peci",
   legalEntity: "Krio",
 
@@ -28,7 +28,7 @@ export const site = {
   seo: {
     title: "Krio · Custom software and AI for your business",
     description:
-      "Krio designs and builds websites, apps, and AI systems for growing US businesses. Clear quotes, realistic timelines, and a sales team in Pennsylvania.",
+      "Krio is a Pennsylvania-based software and AI studio building websites, apps, and AI systems for growing US businesses, with its engineering team in Kosovo.",
   },
 
   nav: [
@@ -52,10 +52,10 @@ export const site = {
     },
   ] satisfies NavItem[] as NavItem[],
 
-  cta: { label: "Book a call", href: "/contact" },
+  cta: { label: "Get a quote", href: "/contact" },
 
   hero: {
-    label: "SOFTWARE & AI STUDIO · KOSOVO → PENNSYLVANIA",
+    label: "SOFTWARE & AI STUDIO · PITTSBURGH, PA",
     headline: "Custom software and AI, built for your business.",
     /** The first line of the headline types through these. The first one is the resting state. */
     typed: [
@@ -76,6 +76,13 @@ export const site = {
     subline:
       "We design and build websites, apps, and AI systems that take work off your plate. Clear quotes. Realistic timelines. A team you can reach.",
     secondary: { label: "See what we build", href: "#services" },
+  },
+
+  /** Shown wherever a list of features or options appears, so nobody feels left out of it. */
+  andMore: {
+    tag: "And more",
+    title: "Something else?",
+    text: "We build around what you need. Tell us and we'll tell you how.",
   },
 
   services: {
@@ -109,9 +116,12 @@ export const site = {
   },
 
   process: {
-    heading: "From first call to launch in four steps.",
+    heading: "From first message to launch in four steps.",
     steps: [
-      { title: "Call", text: "A 30-minute call. You tell us the problem and what a good result looks like." },
+      {
+        title: "Talk",
+        text: "By message, email or a short call. You tell us the problem and what a good result looks like.",
+      },
       { title: "Quote", text: "A written quote with the price and timeline for the agreed scope." },
       {
         title: "Build",
@@ -124,18 +134,7 @@ export const site = {
 
   why: {
     heading: "A senior team, on your clock.",
-    reasons: [
-      {
-        title: "Work moves overnight.",
-        text: "Our engineers are six hours ahead of the US East Coast. You send feedback in the afternoon and wake up to progress.",
-        icon: "moon",
-      },
-      {
-        title: "A sales team in Pennsylvania.",
-        text: "Your contact is local, in your time zone, and easy to reach by phone.",
-        icon: "phone",
-      },
-    ] satisfies Reason[],
+    line: "Six hours apart. While you sleep, we build.",
   },
 
   team: {
@@ -145,30 +144,47 @@ export const site = {
 
   pricing: {
     heading: "Pricing that fits your project.",
-    line: "Start with a free call. You get a written quote for the agreed scope before any work begins.",
-    reassurance: ["Free first call", "Fixed price for the agreed scope", "You approve the quote before we start"],
+    line: "Tell us what you need. You get a written quote for the agreed scope before any work begins.",
+    reassurance: ["Free quote", "Fixed price for the agreed scope", "You approve the quote before we start"],
     packages: [
       {
-        name: "Starter website",
+        name: "Project",
+        for: "A website, app, AI assistant or automation, built and launched.",
         price: "From $3,000",
-        includes: "Custom design, mobile-ready, contact forms.",
+        how: "Fixed price for the agreed scope.",
+        details: [
+          "Free quote, by message or call",
+          "Written quote with price and timeline",
+          "Progress shared as we build",
+          "Launch and handover",
+        ],
       },
       {
-        name: "Website that books clients",
-        price: "From $8,000",
-        includes: "Starter website plus online booking and an AI assistant.",
-      },
-      {
-        name: "Custom software",
-        price: "Quoted for your project",
-        includes: "Apps, portals, and integrations.",
-      },
-      {
-        name: "Care & support",
+        name: "Care plan",
+        for: "Keeping it running after launch.",
         price: "From $150/month",
-        includes: "Hosting, updates, and small fixes.",
+        how: "Hosting, updates, and small fixes.",
+        details: [
+          "Hosting and security updates",
+          "Small fixes and changes",
+          "Help when something breaks",
+          "Bigger changes quoted separately",
+        ],
+      },
+      {
+        name: "Dedicated team",
+        for: "Ongoing development, every month.",
+        price: "Quoted monthly",
+        how: "A set number of hours or people each month.",
+        details: [
+          "Your own developers in Kosovo",
+          "Work moves while you sleep",
+          "Same contact in Pennsylvania",
+          "Grow or shrink the team as you need",
+        ],
       },
     ] satisfies PricingPackage[],
+    scope: "Every project gets its own quote: websites, apps, AI assistants, automation, and more.",
     note: "Prices are starting points and can change. Your written quote is what counts.",
   },
 
@@ -177,25 +193,25 @@ export const site = {
     line: "Six hours apart. Feedback you send in the afternoon is waiting for our engineers when they start their day.",
     places: [
       {
-        city: "Kosovo",
-        role: "Your build team",
-        text: "Where we design and build. Because of the time difference, feedback you send in the afternoon can be worked on while you sleep.",
-        timezone: "Central European Time, six hours ahead of New York",
-        tz: "Europe/Belgrade",
-      },
-      {
         city: "Pennsylvania, USA",
         role: "Sales team",
         text: "Your point of contact for calls, quotes, and questions. Local, in your time zone, and easy to reach.",
         timezone: "Eastern Time",
         tz: "America/New_York",
       },
+      {
+        city: "Kosovo",
+        role: "Your build team",
+        text: "Where we design and build. Because of the time difference, feedback you send in the afternoon can be worked on while you sleep.",
+        timezone: "Central European Time, six hours ahead of New York",
+        tz: "Europe/Belgrade",
+      },
     ] satisfies Location[],
   },
 
   about: {
-    seoDescription: "Krio is a software and AI studio with engineers in Kosovo and a sales team in Pennsylvania.",
-    heading: "A software and AI studio, from Kosovo to Pennsylvania.",
+    seoDescription: "Krio is a Pennsylvania-based software and AI studio, with its engineering team in Kosovo.",
+    heading: "A Pennsylvania software and AI studio, with engineers in Kosovo.",
     lead: "We build custom software and AI systems for growing businesses. Websites, apps, AI assistants, and automation, built properly and priced up front.",
     nameStory: {
       title: "The name",
@@ -219,7 +235,8 @@ export const site = {
   },
 
   contactPage: {
-    seoDescription: "Tell Krio what you need built. Book a 30-minute call and get a clear answer on price and timing.",
+    seoDescription:
+      "Tell Krio what you need built and get a clear answer on price and timing, by message or a quick call.",
     firstContact: {
       label: "Your first contact",
       name: "Leana Kerveshi",
@@ -230,10 +247,18 @@ export const site = {
 
   contactSection: {
     heading: "Tell us what you need built.",
-    line: "Book a 30-minute call. You'll get a clear answer on price and timing. No pressure.",
+    line: "Send us a message or book a quick call. You'll get a clear answer on price and timing. No pressure.",
     budgets: ["Under $5,000", "$5,000 to $10,000", "$10,000 to $25,000", "$25,000+", "Not sure yet"],
     /** Chips in the contact form. Picking them writes the message preview. */
-    needs: ["Website", "Online booking", "AI assistant", "App or portal", "Automation", "Not sure yet"],
+    needs: [
+      "Website",
+      "Online booking",
+      "AI assistant",
+      "App or portal",
+      "Automation",
+      "Something else",
+      "Not sure yet",
+    ],
     timings: ["As soon as possible", "In the next 1 to 3 months", "Just exploring"],
     success: "Thanks. We got your message and will get back to you soon.",
     error: "Something went wrong and your message was not sent. Please try again, or email us directly.",

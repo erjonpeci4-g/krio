@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Plus } from "lucide-react";
 import { CtaBand, PageIntro } from "@/components/layout/PageParts";
 import { Reveal } from "@/components/motion/Reveal";
 import { Section, WithPlaceholders, buttonStyles } from "@/components/ui";
@@ -126,7 +126,7 @@ export default async function ServicePage({ params }: Props) {
             What you get
           </h2>
         </Reveal>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {service.whatYouGet.slice(0, 4).map((item, i) => (
             <Reveal as="li" key={item.title} delay={i * 80} className="border-line rounded-xl border bg-white p-6">
               <Check size={20} strokeWidth={2} className="text-accent-ink" aria-hidden="true" />
@@ -134,6 +134,16 @@ export default async function ServicePage({ params }: Props) {
               <p className="text-muted mt-1.5 text-sm">{item.text}</p>
             </Reveal>
           ))}
+          <li>
+            <Link
+              href={site.cta.href}
+              className="border-accent/40 bg-accent-soft hover:border-accent flex h-full flex-col rounded-xl border p-6 transition-colors"
+            >
+              <Plus size={20} strokeWidth={2} className="text-accent-ink" aria-hidden="true" />
+              <span className="mt-4 font-semibold">{site.andMore.title}</span>
+              <span className="text-muted mt-1.5 text-sm">{site.andMore.text}</span>
+            </Link>
+          </li>
         </ul>
         <div className="border-line mt-10 grid gap-8 border-t pt-8 md:grid-cols-2">
           <div>

@@ -79,9 +79,9 @@ export const servicePages: ServicePage[] = [
     goodFor: "Businesses that miss calls after hours, or whose staff spend hours a day answering the same questions.",
     tools: ["Claude and GPT models", "Your booking calendar", "Twilio for phone"],
     timeline: "[CONFIRM: typical AI assistant build time]",
-    price: "From $8,000",
+    price: "Quoted for your project",
     priceNote:
-      "As part of a website with booking. Added to an existing site, it is quoted for your project. AI usage costs depend on volume and are listed in your quote.",
+      "You get a written quote after a short call. AI usage costs depend on volume and are listed in your quote.",
     compare: [
       { today: "Calls after 5 PM go to voicemail.", krio: "Questions get answered day and night." },
       { today: "Staff answer the same questions all day.", krio: "The assistant handles the routine ones." },
