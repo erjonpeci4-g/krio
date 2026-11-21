@@ -18,20 +18,6 @@ export type ServicePage = {
 };
 export type NavLink = { label: string; href: string; description?: string };
 export type NavItem = NavLink | { label: string; children: NavLink[] };
-export type Location = {
-  city: string;
-  role: string;
-  text: string;
-  timezone: string;
-  /** IANA time zone for the live clock */ tz: string;
-};
-export type Demo = {
-  slug: string;
-  title: string;
-  text: string;
-  /** Set to true once /demos/[slug] exists. Until then the card shows "Coming soon". */
-  live: boolean;
-};
 export type Step = { title: string; text: string; note?: string };
 export type TeamMember = {
   name: string;

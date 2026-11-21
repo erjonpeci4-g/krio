@@ -20,8 +20,8 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageIntro eyebrow="Contact" title={contactSection.heading} lead={contactSection.line}>
-        <div className="mt-10 flex flex-wrap items-start gap-x-16 gap-y-8">
+      <PageIntro title={contactSection.heading} lead={contactSection.line}>
+        <div className="mt-6 flex flex-wrap items-start gap-x-16 gap-y-8">
           {shown(person.name) && (
             <div className="flex items-center gap-4">
               {photo ? (
@@ -42,7 +42,7 @@ export default function ContactPage() {
                 </span>
               )}
               <div>
-                <p className="text-muted text-xs font-medium tracking-[0.18em] uppercase">{person.label}</p>
+                <p className="text-muted text-sm">{person.label}</p>
                 <p className="mt-1 font-semibold">
                   <WithPlaceholders text={person.name} />, <span className="text-muted font-normal">{person.role}</span>
                 </p>

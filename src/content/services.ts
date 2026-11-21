@@ -5,7 +5,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "websites",
     title: "Websites",
-    short: "Fast, clear sites that turn visitors into customers.",
+    short: "Fast sites that turn visitors into customers.",
     intro:
       "Most visitors decide in a few seconds whether to call you. We build sites that load fast, read clearly on a phone, and make the next step obvious.",
     whatYouGet: [
@@ -33,7 +33,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "apps",
     title: "Web and mobile apps",
-    short: "Portals, internal tools, and apps your team or customers log in to.",
+    short: "Portals and tools your team or clients log in to.",
     intro:
       "When spreadsheets, email threads, and off-the-shelf tools stop fitting how you work, we build the tool that does.",
     whatYouGet: [
@@ -49,7 +49,6 @@ export const servicePages: ServicePage[] = [
     tools: ["Next.js", "React", "React Native", "PostgreSQL"],
     timeline: "[CONFIRM: typical app build time]",
     price: "Quoted for your project",
-    priceNote: "You get a written quote after a short call.",
     compare: [
       { today: "The business runs on spreadsheets.", krio: "One tool, built around how you work." },
       { today: "The same data is typed into three places.", krio: "Enter it once. Everything else updates." },
@@ -59,7 +58,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "ai-assistants",
     title: "AI assistants",
-    short: "Chat and voice agents that answer questions and book appointments.",
+    short: "Chat and voice agents that answer and book.",
     intro:
       "An AI assistant trained on your business answers the questions your front desk hears every day, and books the appointment when the customer is ready. Day and night.",
     whatYouGet: [
@@ -80,8 +79,7 @@ export const servicePages: ServicePage[] = [
     tools: ["Claude and GPT models", "Your booking calendar", "Twilio for phone"],
     timeline: "[CONFIRM: typical AI assistant build time]",
     price: "Quoted for your project",
-    priceNote:
-      "You get a written quote after a short call. AI usage costs depend on volume and are listed in your quote.",
+    priceNote: "Plus AI usage, listed in your quote.",
     compare: [
       { today: "Calls after 5 PM go to voicemail.", krio: "Questions get answered day and night." },
       { today: "Staff answer the same questions all day.", krio: "The assistant handles the routine ones." },
@@ -91,7 +89,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "automation",
     title: "Automation and integrations",
-    short: "Repeated manual tasks handled automatically, and your tools working together.",
+    short: "Repetitive work, done automatically.",
     intro:
       "If someone on your team copies data from one tool to another, sends the same reminder every day, or builds the same report every week, that work can usually run on its own.",
     whatYouGet: [
@@ -108,7 +106,6 @@ export const servicePages: ServicePage[] = [
     tools: ["n8n", "Zapier", "Custom code", "The APIs of tools you already use"],
     timeline: "[CONFIRM: typical automation build time]",
     price: "Quoted for your project",
-    priceNote: "You get a written quote after a short call.",
     compare: [
       { today: "Someone copies data between tools every day.", krio: "Your tools pass it along on their own." },
       { today: "Reminders go out when someone remembers.", krio: "They go out on schedule, automatically." },

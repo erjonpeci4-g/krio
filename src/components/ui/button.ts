@@ -4,5 +4,5 @@ const base = "inline-flex items-center justify-center gap-2 rounded-lg font-medi
 export const buttonStyles = {
   primary: `${base} bg-accent px-5 py-3 text-[15px] text-white hover:bg-accent-ink`,
   primarySmall: `${base} bg-accent px-4 py-2 text-sm text-white hover:bg-accent-ink`,
-  secondary: `${base} border border-line-strong bg-white px-5 py-3 text-[15px] text-ink hover:border-ink`,
+  secondary: `${base} border border-line-strong bg-page px-5 py-3 text-[15px] text-ink hover:border-ink`,
 };

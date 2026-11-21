@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { MapPin } from "lucide-react";
-import { Eyebrow, Section, SectionHeading, WithPlaceholders } from "@/components/ui";
+import { Section, SectionHeading, WithPlaceholders } from "@/components/ui";
 import { Reveal } from "@/components/motion/Reveal";
 import { Stage } from "@/components/motion/Stage";
 import { d } from "@/lib/anim";
@@ -63,7 +62,6 @@ function Profile({ person }: { person: TeamMember }) {
         </h3>
         {shown(person.location) && (
           <p className="m-rise text-muted mt-3 flex items-center gap-1.5 text-sm" style={d(120)}>
-            <MapPin size={15} strokeWidth={1.75} aria-hidden="true" />
             <WithPlaceholders text={person.location!} />
           </p>
         )}
@@ -122,7 +120,6 @@ export function Team({ tone = "alt" }: { tone?: "page" | "alt" }) {
   return (
     <Section id="team" tone={tone} labelledBy="team-heading">
       <Reveal>
-        <Eyebrow>Team</Eyebrow>
         <SectionHeading id="team-heading">{team.heading}</SectionHeading>
       </Reveal>
 
@@ -130,7 +127,7 @@ export function Team({ tone = "alt" }: { tone?: "page" | "alt" }) {
       {open && (
         <div
           id="team-profile"
-          className="border-line mt-10 overflow-hidden rounded-2xl border bg-white"
+          className="border-line bg-page mt-6 overflow-hidden rounded-2xl border"
           aria-live="polite"
         >
           <Profile key={open.name} person={open} />
@@ -139,7 +136,7 @@ export function Team({ tone = "alt" }: { tone?: "page" | "alt" }) {
 
       <ul
         aria-label="Team members"
-        className={`${open ? "mt-6" : "mt-10"} -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:-mx-12 lg:scroll-px-12 lg:px-12`}
+        className={`${open ? "mt-5" : "mt-6"} -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:-mx-12 lg:scroll-px-12 lg:px-12`}
       >
         {ordered.map((m) => {
           const selected = m === open;
@@ -150,14 +147,16 @@ export function Team({ tone = "alt" }: { tone?: "page" | "alt" }) {
                 onClick={() => setOpen(selected ? null : m)}
                 aria-expanded={selected}
                 aria-controls="team-profile"
-                className={`group w-full rounded-2xl border bg-white p-3 text-center transition-colors ${
-                  selected ? "border-accent ring-accent ring-1" : "border-line hover:border-ink"
-                }`}
+                className="group w-full text-left"
               >
-                <span className="block aspect-square overflow-hidden rounded-xl">
+                <span
+                  className={`block aspect-square overflow-hidden rounded-xl transition-shadow ${
+                    selected ? "ring-accent ring-2 ring-offset-2" : ""
+                  }`}
+                >
                   <Face member={m} size={480} className="transition-transform duration-500 group-hover:scale-[1.03]" />
                 </span>
-                <span className="mt-3 block font-semibold">
+                <span className={`mt-3 block font-semibold ${selected ? "text-accent-ink" : ""}`}>
                   <WithPlaceholders text={m.name} />
                 </span>
                 <span className="text-muted mt-0.5 block text-sm">

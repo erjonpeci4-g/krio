@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
+import { Mail, MessageSquare, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { WithPlaceholders } from "@/components/ui";
 import { site } from "@/content";
 import { isPlaceholder, shown } from "@/lib/placeholders";
 
-const heading = "mb-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-ink";
+const heading = "mb-4 font-sans text-sm font-semibold text-ink";
 // Each column is boxed off by a line on its left (on wide screens) so it's clear what belongs together.
 const column = "shrink-0 border-l border-line pl-6 text-sm sm:pl-10";
 
@@ -25,15 +25,12 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-line border-t bg-white">
+    <footer className="border-line bg-page border-t">
       <div className="mx-auto flex w-full max-w-[1376px] items-start justify-between gap-6 px-4 py-10 sm:px-6 lg:px-12">
         <div>
           <Logo size={28} />
-          <p className="text-muted mt-2 text-[11px] font-medium tracking-[0.16em] uppercase">{site.tagline}</p>
-          <p className="text-muted mt-4 flex items-center gap-1.5 text-sm">
-            <MapPin size={14} strokeWidth={1.75} aria-hidden="true" />
-            {site.locations}
-          </p>
+          <p className="text-muted mt-2 text-sm">{site.tagline}</p>
+          <p className="text-muted mt-4 flex items-center gap-1.5 text-sm">{site.locations}</p>
         </div>
 
         <div className={column}>

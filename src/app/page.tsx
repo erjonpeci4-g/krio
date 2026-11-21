@@ -1,6 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
-import { Work } from "@/components/sections/Work";
 import { Process } from "@/components/sections/Process";
 import { Why } from "@/components/sections/Why";
 import { Pricing } from "@/components/sections/Pricing";
@@ -32,7 +31,6 @@ export default function Home() {
       <OrganizationJsonLd />
       <Hero />
       <Services />
-      <Work />
       <Process />
       <Why />
       <Team tone="alt" />

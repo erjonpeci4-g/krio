@@ -16,16 +16,11 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`${tone === "alt" ? "bg-alt" : "bg-page"} border-line border-t py-8 sm:py-14`}
+      className={`${tone === "alt" ? "bg-alt" : "bg-page"} border-line border-t py-7 sm:py-10`}
     >
       <div className="mx-auto w-full max-w-[1376px] px-4 sm:px-6 lg:px-12">{children}</div>
     </section>
   );
-}
-
-/** Small uppercase label above a section heading. */
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-muted mb-4 text-xs font-medium tracking-[0.18em] uppercase">{children}</p>;
 }
 
 /** The big heading of a section. */

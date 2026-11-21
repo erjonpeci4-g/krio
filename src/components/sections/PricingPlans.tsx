@@ -2,102 +2,11 @@
 
 import { useState, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, LifeBuoy, Package, Users } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { buttonStyles } from "@/components/ui";
 import { Stage } from "@/components/motion/Stage";
 import { d } from "@/lib/anim";
 import { site } from "@/content";
-
-const ICONS = [Package, LifeBuoy, Users];
-
-/** Hours-per-month presets for the Dedicated team option. Only a guide; nothing here is priced. */
-const TEAM_HOURS = [20, 40, 80, 160];
-const teamFit = (hours: number) =>
-  hours <= 20
-    ? "Small improvements and fixes, a few days a month."
-    : hours <= 40
-      ? "A steady stream of updates and new features."
-      : hours <= 80
-        ? "About one developer, half of their month on your product."
-        : "About one full-time developer on your product.";
-
-/** "Project" option: pick what you need, see what one quote would cover. */
-function ProjectPicker() {
-  const options = site.contactSection.needs.filter((n) => n !== "Not sure yet");
-  const [picked, setPicked] = useState<string[]>(["Website"]);
-  const toggle = (o: string) => setPicked((cur) => (cur.includes(o) ? cur.filter((x) => x !== o) : [...cur, o]));
-  const onlyWebsite = picked.length === 1 && picked[0] === "Website";
-
-  return (
-    <div>
-      <p className="text-sm font-semibold">What do you need?</p>
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {options.map((o) => {
-          const on = picked.includes(o);
-          return (
-            <button
-              key={o}
-              type="button"
-              aria-pressed={on}
-              onClick={() => toggle(o)}
-              className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
-                on ? "border-ink bg-ink text-white" : "border-line-strong text-ink hover:border-ink bg-white"
-              }`}
-            >
-              {o}
-            </button>
-          );
-        })}
-      </div>
-      <div className="bg-alt mt-5 rounded-lg p-4" aria-live="polite">
-        <p className="text-muted text-xs font-medium tracking-[0.14em] uppercase">Your project</p>
-        <p className="mt-1 font-semibold">{picked.length ? picked.join(" + ") : "Pick at least one"}</p>
-        <p className="text-muted mt-1 text-sm">
-          {picked.length === 0
-            ? "Choose what you need above."
-            : onlyWebsite
-              ? "Starts from $3,000. One fixed price, quoted for you."
-              : "One fixed quote that covers all of it."}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-/** "Dedicated team" option: slide hours per month and see what that usually means. */
-function TeamSizer() {
-  const [i, setI] = useState(1);
-  const hours = TEAM_HOURS[i];
-  return (
-    <div>
-      <label htmlFor="team-hours" className="text-sm font-semibold">
-        How much help each month?
-      </label>
-      <p className="font-display mt-2 text-3xl font-semibold tabular-nums">
-        {hours} <span className="text-muted text-base font-medium">hours / month</span>
-      </p>
-      <input
-        id="team-hours"
-        type="range"
-        min={0}
-        max={TEAM_HOURS.length - 1}
-        step={1}
-        value={i}
-        onChange={(e) => setI(Number(e.target.value))}
-        aria-valuetext={`${hours} hours a month`}
-        className="accent-accent mt-3 h-2 w-full cursor-pointer"
-      />
-      <div className="text-muted mt-1 flex justify-between text-[11px]">
-        {TEAM_HOURS.map((h) => (
-          <span key={h}>{h}h</span>
-        ))}
-      </div>
-      <p className="bg-alt mt-5 rounded-lg p-4 text-sm" aria-live="polite">
-        {teamFit(hours)} <span className="text-muted">Quoted monthly.</span>
-      </p>
-    </div>
-  );
-}
 
 /** Three ways to work with Krio as tabs; the selected one opens with its details and a small interactive piece. */
 export function PricingPlans() {
@@ -116,11 +25,10 @@ export function PricingPlans() {
   };
 
   return (
-    <div className="border-line overflow-hidden rounded-2xl border bg-white">
+    <div className="border-line bg-page overflow-hidden rounded-2xl border">
       {/* Tabs: name and price, so all three are comparable at a glance */}
       <div role="tablist" aria-label="Ways to work with us" className="grid grid-cols-3" onKeyDown={onKey}>
         {pricing.packages.map((p, i) => {
-          const Icon = ICONS[i] ?? Package;
           const on = i === active;
           return (
             <button
@@ -135,7 +43,6 @@ export function PricingPlans() {
                 i > 0 ? "border-l" : ""
               } ${on ? "bg-accent-soft border-b-accent border-b-2" : "hover:bg-alt"}`}
             >
-              <Icon size={18} strokeWidth={1.75} className={on ? "text-accent-ink" : "text-muted"} aria-hidden="true" />
               <span className="font-display text-base font-semibold sm:text-xl">{p.name}</span>
               <span className="text-muted text-xs sm:text-sm">{p.price}</span>
             </button>
@@ -149,36 +56,27 @@ export function PricingPlans() {
         id="plan-panel"
         role="tabpanel"
         aria-labelledby={`plan-tab-${active}`}
-        className="grid gap-5 p-5 sm:gap-8 sm:p-8 lg:grid-cols-[1fr_1fr]"
+        className="flex flex-col gap-5 p-5 sm:p-8 md:flex-row md:items-center md:justify-between"
       >
         <div>
-          <p className="m-rise text-lg">{plan.for}</p>
-          <ul className="mt-5 hidden space-y-2.5 sm:block">
+          <p className="m-rise text-lg font-semibold">{plan.for}</p>
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
             {plan.details.map((item, i) => (
-              <li key={item} className="m-rise flex items-center gap-2.5" style={d(60 + i * 60)}>
-                <Check size={18} strokeWidth={2.25} className="text-accent-ink shrink-0" aria-hidden="true" />
+              <li key={item} className="m-rise flex items-center gap-2" style={d(60 + i * 60)}>
+                <Check size={17} strokeWidth={2.25} className="text-accent-ink shrink-0" aria-hidden="true" />
                 {item}
               </li>
             ))}
           </ul>
-          <Link href={cta.href} className={`${buttonStyles.primary} m-rise mt-5 sm:mt-7`} style={d(320)}>
-            Get a quote
-            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-          </Link>
         </div>
-        <div className="m-rise" style={d(150)}>
-          {active === 0 && <ProjectPicker />}
-          {active === 1 && (
-            <div className="bg-alt rounded-lg p-5">
-              <p className="text-muted text-xs font-medium tracking-[0.14em] uppercase">From</p>
-              <p className="font-display text-3xl font-semibold">{plan.price.replace(/^From /, "")}</p>
-              <p className="text-muted mt-2 text-sm">
-                Added after launch to keep your site or app running. What is included is agreed in your plan.
-              </p>
-            </div>
-          )}
-          {active === 2 && <TeamSizer />}
-        </div>
+        <Link
+          href={cta.href}
+          className={`${buttonStyles.primary} m-rise shrink-0 self-start md:self-auto`}
+          style={d(240)}
+        >
+          Get a quote
+          <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+        </Link>
       </Stage>
     </div>
   );

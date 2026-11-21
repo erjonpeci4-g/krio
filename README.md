@@ -47,7 +47,7 @@ krio/
 │  ├─ components/
 │  │  ├─ ui/                  Building blocks: Section, SectionHeading, Eyebrow, buttonStyles, Placeholder
 │  │  ├─ layout/              Header, Footer, page intro + closing band, "On this page" bar
-│  │  ├─ sections/            Page sections: Hero, Services, Work, Process, Why, Team, Pricing, Contact, Locations
+│  │  ├─ sections/            Page sections: Hero, Services, Process, Why, Team, Pricing, Contact
 │  │  ├─ contact/             ContactForm (message composer) and ContactLinks
 │  │  ├─ visuals/             HeroGlobe and the small animated service mocks
 │  │  ├─ motion/              Reveal, Stage, TypeCycle, LiveClock
@@ -73,7 +73,6 @@ Imports use the `@/` alias for `src/` (for example `@/components/ui`, `@/content
 - **Text:** everything a visitor reads is in `src/content/`. Components only lay it out.
 - **Team:** `src/content/team.ts`. Each person has `name`, `role`, `bio`, `location`, `skills` and `photo`. Photos go in `public/team/` (square, at least 480px). The first two (founders) always come first, Leana always last, everyone else is shuffled on each visit.
 - **Services:** `src/content/services.ts`. Each entry becomes `/services/<slug>` and a row in "What we build".
-- **Demos:** `site.work.demos`. Set `live: true` once a demo page exists; until then the card says "Coming soon".
 
 ### Placeholders
 
@@ -126,5 +125,5 @@ Vercel project: `krio` (team `erjonpeci4-3908s-projects`). Environment variables
 
 ## Ground rules for the copy
 
-- No invented clients, logos, testimonials, numbers or people. Demos are labelled as demos, sample data as samples.
+- No invented clients, logos, testimonials, numbers or people. Show only real work; sample data is labelled as a sample.
 - Don't over-promise: prices are "from" amounts, AI usage costs depend on volume, and the written quote is what counts.

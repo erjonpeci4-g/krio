@@ -8,7 +8,7 @@ import { site } from "@/content";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "mt-1.5 block w-full rounded-lg border border-line-strong bg-white px-3 py-2.5 text-base text-ink placeholder:text-gray-500 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25";
+  "mt-1.5 block w-full rounded-lg border border-line-strong bg-page px-3 py-2.5 text-base text-ink placeholder:text-gray-500 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25";
 const label = "block text-sm font-medium text-ink";
 
 function Chips({
@@ -43,7 +43,7 @@ function Chips({
               aria-pressed={on}
               onClick={() => onToggle(option)}
               className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
-                on ? "border-ink bg-ink text-white" : "border-line-strong text-ink hover:border-ink bg-white"
+                on ? "border-ink bg-ink text-white" : "border-line-strong text-ink hover:border-ink bg-page"
               }`}
             >
               {option}
@@ -150,7 +150,7 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="border-line flex items-start gap-3 rounded-xl border bg-white p-6">
+      <div role="status" className="border-line bg-page flex items-start gap-3 rounded-xl border p-6">
         <CircleCheck size={22} strokeWidth={1.75} className="text-accent-ink mt-0.5 shrink-0" aria-hidden="true" />
         <div>
           <p className="font-medium">Message sent</p>
@@ -162,7 +162,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="relative grid gap-6 lg:grid-cols-[1.15fr_1fr]">
-      <div className="border-line space-y-5 rounded-xl border bg-white p-5 sm:p-6">
+      <div className="border-line bg-page space-y-5 rounded-xl border p-5 sm:p-6">
         <Chips
           legend="What do you need?"
           hint="pick any"
@@ -280,7 +280,7 @@ export function ContactForm() {
       </div>
 
       <div className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
-        <div className="border-line rounded-xl border bg-white shadow-[0_20px_50px_-30px_rgba(11,13,16,0.35)]">
+        <div className="border-line bg-page rounded-xl border shadow-[0_20px_50px_-30px_rgba(11,13,16,0.35)]">
           <div className="border-line flex items-center justify-between border-b px-5 py-3">
             <p className="text-sm font-semibold">Your message</p>
             <p className="text-muted text-xs">Writes itself, or edit it</p>
