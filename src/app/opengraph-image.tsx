@@ -10,11 +10,11 @@ export const contentType = "image/png";
 export default async function OpengraphImage() {
   const [grotesk, inter] = await Promise.all([
     loadGoogleFont("Space Grotesk", 700, "kri"),
-    loadGoogleFont("Inter", 500, site.tagline),
+    loadGoogleFont("IBM Plex Sans", 500, site.tagline),
   ]);
   const fonts = [
     ...(grotesk ? [{ name: "Space Grotesk", data: grotesk, weight: 700 as const }] : []),
-    ...(inter ? [{ name: "Inter", data: inter, weight: 500 as const }] : []),
+    ...(inter ? [{ name: "IBM Plex Sans", data: inter, weight: 500 as const }] : []),
   ];
   const fontSize = 190;
 
@@ -57,7 +57,7 @@ export default async function OpengraphImage() {
       <div
         style={{
           marginTop: 48,
-          fontFamily: "Inter",
+          fontFamily: "IBM Plex Sans",
           fontWeight: 500,
           fontSize: 30,
           letterSpacing: "0.32em",

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Check, ChevronDown, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
 import { Stage } from "@/components/motion/Stage";
 import { servicePages, site } from "@/content";
 import { d } from "@/lib/anim";
@@ -12,7 +12,7 @@ export function ServiceAccordion() {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <ul className="divide-line border-line divide-y overflow-hidden rounded-2xl border bg-white">
+    <ul className="divide-line border-ink/80 divide-y border-y">
       {servicePages.map((service) => {
         const isOpen = open === service.slug;
         return (
@@ -22,7 +22,7 @@ export function ServiceAccordion() {
               onClick={() => setOpen(isOpen ? null : service.slug)}
               aria-expanded={isOpen}
               aria-controls={`service-${service.slug}`}
-              className="group flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-8 sm:py-6"
+              className="group flex w-full items-center justify-between gap-4 py-4 text-left sm:py-5"
             >
               <span className="min-w-0">
                 <span className="font-display block text-xl font-semibold sm:text-2xl">{service.title}</span>
@@ -41,7 +41,7 @@ export function ServiceAccordion() {
             </button>
 
             {isOpen && (
-              <Stage id={`service-${service.slug}`} className="px-5 pb-6 sm:px-8">
+              <Stage id={`service-${service.slug}`} className="pb-6">
                 {/* What's included, as short tags. Details live on the service page. */}
                 <ul className="flex flex-wrap gap-2">
                   {service.whatYouGet.slice(0, 4).map((item, i) => (
@@ -50,7 +50,6 @@ export function ServiceAccordion() {
                       className="m-pop border-line inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm"
                       style={d(i * 60)}
                     >
-                      <Check size={14} strokeWidth={2.25} className="text-accent-ink" aria-hidden="true" />
                       {item.title}
                     </li>
                   ))}
@@ -58,8 +57,7 @@ export function ServiceAccordion() {
                     className="m-pop text-accent-ink border-accent/40 bg-accent-soft inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium"
                     style={d(service.whatYouGet.slice(0, 4).length * 60)}
                   >
-                    <Plus size={14} strokeWidth={2.25} aria-hidden="true" />
-                    {site.andMore.tag}
+                    + {site.andMore.tag}
                   </li>
                 </ul>
                 <div

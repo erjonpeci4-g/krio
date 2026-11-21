@@ -47,7 +47,7 @@ function Dropdown({ label, items }: { label: string; items: NavLink[] }) {
       </button>
       {open && (
         <div id={id} className="absolute top-full left-1/2 z-10 -translate-x-1/2">
-          <ul className="border-line w-80 rounded-xl border bg-white p-2 shadow-[0_12px_32px_-12px_rgba(11,13,16,0.18)]">
+          <ul className="border-line bg-page w-80 rounded-xl border p-2 shadow-[0_12px_32px_-12px_rgba(11,13,16,0.18)]">
             {items.map((link) => (
               <li key={link.href}>
                 <Link
@@ -88,7 +88,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="border-line sticky top-0 z-50 border-b bg-white">
+    <header className="border-line bg-page sticky top-0 z-50 border-b">
       <div className="mx-auto flex h-16 w-full max-w-[1376px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-12">
         <Link
           href="/"
@@ -146,13 +146,13 @@ export function Header() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="border-line max-h-[calc(100dvh-4rem)] overflow-y-auto border-t bg-white md:hidden"
+          className="border-line bg-page max-h-[calc(100dvh-4rem)] overflow-y-auto border-t md:hidden"
         >
           <div className="mx-auto max-w-[1376px] px-4 py-2">
             {site.nav.map((item) =>
               hasChildren(item) ? (
                 <div key={item.label} className="border-line border-b py-3">
-                  <p className="text-muted pb-1 text-xs font-medium tracking-[0.18em] uppercase">{item.label}</p>
+                  <p className="text-muted pb-1 text-sm">{item.label}</p>
                   <ul>
                     {item.children.map((link) => (
                       <li key={link.href}>

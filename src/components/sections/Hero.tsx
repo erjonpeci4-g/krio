@@ -10,13 +10,10 @@ import { site } from "@/content";
 export function Hero() {
   const { hero, cta } = site;
   return (
-    <section aria-labelledby="hero-heading" className="overflow-hidden bg-white">
-      <div className="mx-auto grid w-full max-w-[1376px] items-center gap-10 px-4 pt-10 pb-10 sm:px-6 sm:pt-14 md:grid-cols-[1.15fr_1fr] md:pb-14 lg:px-12">
+    <section aria-labelledby="hero-heading" className="bg-page overflow-hidden">
+      <div className="mx-auto grid w-full max-w-[1376px] items-center gap-8 px-4 pt-8 pb-8 sm:px-6 sm:pt-10 md:grid-cols-[1.15fr_1fr] md:pb-10 lg:px-12">
         <Stage>
-          <p className="m-rise text-muted mb-6 text-[11px] font-medium tracking-[0.2em] uppercase sm:text-xs">
-            {hero.label.split(" · ")[0]}
-            <span> · {hero.label.split(" · ").slice(1).join(" · ")}</span>
-          </p>
+          <p className="m-rise text-muted mb-6 text-sm sm:text-base">{hero.label}</p>
           <h1
             id="hero-heading"
             className="text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.035em] sm:text-6xl lg:text-7xl"
@@ -27,11 +24,7 @@ export function Hero() {
               <TypeCycle words={hero.typed} once /> <span className="text-muted">{hero.typedTail}</span>
             </span>
           </h1>
-          <p className="m-rise text-muted mt-6 max-w-xl text-lg leading-relaxed" style={d(250)}>
-            <span className="sm:hidden">{hero.sublineShort}</span>
-            <span className="hidden sm:inline">{hero.subline}</span>
-          </p>
-          <div className="m-rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={d(350)}>
+          <div className="m-rise mt-7 flex flex-wrap items-center gap-x-6 gap-y-4" style={d(350)}>
             <Link href={cta.href} className={buttonStyles.primary}>
               {cta.label}
             </Link>

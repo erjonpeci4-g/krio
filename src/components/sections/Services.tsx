@@ -11,10 +11,10 @@ export function Services() {
       <Reveal>
         <SectionHeading id="services-heading">{services.heading}</SectionHeading>
       </Reveal>
-      <div className="mt-8">
+      <div className="mt-6">
         <ServiceAccordion />
       </div>
-      <p className="mt-8 text-lg">
+      <p className="mt-6 text-lg">
         {first}. <span className="text-muted">{rest.join(". ")}</span>
       </p>
     </Section>

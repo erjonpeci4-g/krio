@@ -10,15 +10,15 @@ export function PageIntro({
   lead,
   children,
 }: {
-  eyebrow: ReactNode;
+  eyebrow?: ReactNode;
   title: string;
   lead?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className="bg-white">
-      <div className="mx-auto w-full max-w-[1376px] px-4 pt-10 pb-10 sm:px-6 sm:pt-14 sm:pb-12 lg:px-12">
-        <div className="text-muted mb-5 text-xs font-medium tracking-[0.18em] uppercase">{eyebrow}</div>
+    <section className="bg-page">
+      <div className="mx-auto w-full max-w-[1376px] px-4 pt-8 pb-8 sm:px-6 sm:pt-10 sm:pb-10 lg:px-12">
+        {eyebrow && <div className="text-muted mb-5 text-sm">{eyebrow}</div>}
         <h1 className="max-w-4xl text-4xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl">{title}</h1>
         {lead && <p className="text-muted mt-6 max-w-2xl text-lg leading-relaxed">{lead}</p>}
         {children}
@@ -37,7 +37,7 @@ export function CtaBand({
 }) {
   return (
     <section className="border-line bg-alt border-t">
-      <div className="mx-auto flex w-full max-w-[1376px] flex-col items-start justify-between gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-center lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1376px] flex-col items-start justify-between gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center lg:px-12">
         <div>
           <h2 className="max-w-2xl text-3xl leading-tight font-semibold sm:text-4xl">{title}</h2>
           <p className="text-muted mt-3 max-w-xl text-lg">{line}</p>

@@ -94,7 +94,7 @@ export function DayTimeline() {
   const moved = pa !== live;
 
   return (
-    <div className="border-line rounded-2xl border bg-white p-5 sm:p-7">
+    <div className="border-line bg-page rounded-2xl border p-5 sm:p-7">
       <ul className="space-y-5">
         {ROWS.map((row) => {
           const local = wrap(pa + row.shift);

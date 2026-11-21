@@ -8,11 +8,11 @@
 
 import { servicePages } from "./services";
 import { teamMembers } from "./team";
-import type { Demo, Location, NavItem, PricingPackage, Step } from "./types";
+import type { NavItem, PricingPackage, Step } from "./types";
 
 export const site = {
   name: "Krio",
-  tagline: "SOFTWARE & AI STUDIO",
+  tagline: "Software & AI studio",
   description: "We build custom software and AI systems for growing businesses.",
   locations: "Pittsburgh, Pennsylvania",
   legalEntity: "Krio",
@@ -34,19 +34,18 @@ export const site = {
     {
       label: "Services",
       children: [
-        ...servicePages.map((s) => ({ label: s.title, href: `/services/${s.slug}`, description: s.short })),
+        ...servicePages.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
         { label: "All services", href: "/#services" },
       ],
     },
-    { label: "Work", href: "/#work" },
     { label: "Process", href: "/#process" },
     { label: "Pricing", href: "/#pricing" },
     {
       label: "Company",
       children: [
-        { label: "About", href: "/about", description: "Who we are and how we are set up." },
-        { label: "Team", href: "/#team", description: "The people who build it." },
-        { label: "Contact", href: "/contact", description: "Tell us what you need built." },
+        { label: "About", href: "/about" },
+        { label: "Team", href: "/#team" },
+        { label: "Contact", href: "/contact" },
       ],
     },
   ] satisfies NavItem[] as NavItem[],
@@ -54,7 +53,7 @@ export const site = {
   cta: { label: "Get a quote", href: "/contact" },
 
   hero: {
-    label: "SOFTWARE & AI STUDIO · PITTSBURGH, PA",
+    label: "Software & AI studio in Pittsburgh, PA",
     headline: "Custom software and AI, built for your business.",
     /** The first line of the headline types through these. The first one is the resting state. */
     typed: [
@@ -71,9 +70,6 @@ export const site = {
       from: { place: "Pennsylvania", label: "Sales team" },
       to: { place: "Kosovo", label: "Your build team" },
     },
-    sublineShort: "Websites, apps and AI that take work off your plate.",
-    subline:
-      "We design and build websites, apps, and AI systems that take work off your plate. Clear quotes. Realistic timelines. A team you can reach.",
     secondary: { label: "See what we build", href: "#services" },
   },
 
@@ -87,31 +83,6 @@ export const site = {
   services: {
     heading: "What we build",
     closing: "Not sure which one you need? Tell us the problem. We'll tell you the simplest fix.",
-  },
-
-  work: {
-    heading: "See it working.",
-    line: "These are demo builds. They show what we can make for you. Click through and try them.",
-    demos: [
-      {
-        slug: "clinic-booking",
-        title: "Clinic booking system",
-        text: "Patients pick a time, get reminders, and reschedule on their own.",
-        live: true,
-      },
-      {
-        slug: "ai-receptionist",
-        title: "AI receptionist",
-        text: "Answers common questions and books appointments by chat.",
-        live: true,
-      },
-      {
-        slug: "client-portal",
-        title: "Client portal",
-        text: "Customers log in to see project status, files, and invoices.",
-        live: true,
-      },
-    ] satisfies Demo[],
   },
 
   process: {
@@ -143,94 +114,38 @@ export const site = {
 
   pricing: {
     heading: "Pricing that fits your project.",
-    line: "Tell us what you need. You get a written quote for the agreed scope before any work begins.",
-    reassurance: ["Free quote", "Fixed price for the agreed scope", "You approve the quote before we start"],
+    line: "A written quote before any work starts.",
     packages: [
       {
         name: "Project",
-        for: "A website, app, AI assistant or automation, built and launched.",
+        for: "Built and launched for you.",
         price: "From $3,000",
         how: "Fixed price for the agreed scope.",
-        details: [
-          "Free quote, by message or call",
-          "Written quote with price and timeline",
-          "Progress shared as we build",
-          "Launch and handover",
-        ],
+        details: ["Free quote", "Fixed price, in writing", "Launch and handover"],
       },
       {
         name: "Care plan",
-        for: "Keeping it running after launch.",
+        for: "Kept running after launch.",
         price: "From $150/month",
         how: "Hosting, updates, and small fixes.",
-        details: [
-          "Hosting and security updates",
-          "Small fixes and changes",
-          "Help when something breaks",
-          "Bigger changes quoted separately",
-        ],
+        details: ["Hosting and updates", "Small fixes", "Help when something breaks"],
       },
       {
         name: "Dedicated team",
-        for: "Ongoing development, every month.",
+        for: "Your own developers, every month.",
         price: "Quoted monthly",
-        how: "A set number of hours or people each month.",
-        details: [
-          "Your own developers in Kosovo",
-          "Work moves while you sleep",
-          "Same contact in Pennsylvania",
-          "Grow or shrink the team as you need",
-        ],
+        how: "A set number of hours each month.",
+        details: ["Hours set each month", "One contact in Pittsburgh", "Scale up or down"],
       },
     ] satisfies PricingPackage[],
-    scope: "Every project gets its own quote: websites, apps, AI assistants, automation, and more.",
-    note: "Prices are starting points and can change. Your written quote is what counts.",
-  },
-
-  locationsSection: {
-    heading: "Two places, one team.",
-    line: "Six hours apart. Feedback you send in the afternoon is waiting for our engineers when they start their day.",
-    places: [
-      {
-        city: "Pennsylvania, USA",
-        role: "Sales team",
-        text: "Your point of contact for calls, quotes, and questions. Local, in your time zone, and easy to reach.",
-        timezone: "Eastern Time",
-        tz: "America/New_York",
-      },
-      {
-        city: "Kosovo",
-        role: "Your build team",
-        text: "Where we design and build. Because of the time difference, feedback you send in the afternoon can be worked on while you sleep.",
-        timezone: "Central European Time, six hours ahead of New York",
-        tz: "Europe/Belgrade",
-      },
-    ] satisfies Location[],
+    note: "Prices are starting points. Your written quote is what counts.",
   },
 
   about: {
-    seoDescription: "Krio is a Pennsylvania-based software and AI studio, with its engineering team in Kosovo.",
-    heading: "A Pennsylvania software and AI studio, with engineers in Kosovo.",
-    lead: "We build custom software and AI systems for growing businesses. Websites, apps, AI assistants, and automation, built properly and priced up front.",
-    nameStory: {
-      title: "The name",
-      text: 'Krio (said KREE-oh) comes from the Albanian word "krijo", which means "create". That is the job: we make things that work for your business.',
-    },
-    principles: {
-      title: "How we work",
-      items: [
-        {
-          title: "Simplest fix first",
-          text: "Tell us the problem. We recommend the smallest thing that solves it, not the biggest thing we could sell.",
-        },
-        { title: "Price before work", text: "A written quote before we start, so you know the cost up front." },
-        { title: "Plain words", text: "No jargon. If we can't explain a choice simply, we shouldn't make it." },
-        {
-          title: "Built to last",
-          text: "After launch we can look after it on a care plan, or hand everything over to you.",
-        },
-      ],
-    },
+    seoDescription: "Krio is a software and AI studio in Pittsburgh, Pennsylvania.",
+    heading: "We build software that works for your business.",
+    lead: "Websites, apps, AI assistants and automation for growing businesses. Based in Pittsburgh, PA.",
+    name: 'Krio (KREE-oh) comes from the Albanian word "krijo": to create.',
   },
 
   contactPage: {
