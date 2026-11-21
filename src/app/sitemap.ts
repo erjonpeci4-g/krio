@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site-url";
-import { servicePages } from "@/content";
+import { servicePages, site } from "@/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = siteUrl();
@@ -11,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    ...site.work.demos
+      .filter((d) => d.live)
+      .map((d) => ({ url: `${url}/demos/${d.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${url}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${url}/contact`, changeFrequency: "yearly", priority: 0.7 },
     { url: `${url}/privacy`, changeFrequency: "yearly", priority: 0.3 },
