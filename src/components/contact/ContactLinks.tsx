@@ -5,7 +5,7 @@ import { isPlaceholder, shown } from "@/lib/placeholders";
 
 /** Email, phone and calendar link. Unfilled ones are hidden on the live site. */
 export function ContactLinks() {
-  const { email, phone, calendarUrl } = site.contact;
+  const { salesEmail: email, phone, calendarUrl } = site.contact;
   const icon = "shrink-0 text-accent-ink";
   return (
     <div>
