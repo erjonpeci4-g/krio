@@ -5,6 +5,7 @@ import { Why } from "@/components/sections/Why";
 import { Pricing } from "@/components/sections/Pricing";
 import { Team } from "@/components/sections/Team";
 import { Contact } from "@/components/sections/Contact";
+import { PageFrame } from "@/components/layout/PageFrame";
 import { site } from "@/content";
 import { isPlaceholder } from "@/lib/placeholders";
 import { siteUrl } from "@/lib/site-url";
@@ -29,12 +30,15 @@ export default function Home() {
   return (
     <>
       <OrganizationJsonLd />
-      <Hero />
-      <Services />
-      <Process />
-      <Why />
-      <Team tone="alt" />
-      <Pricing />
+      {/* Everything up to Pricing sits in one frame; Contact stays outside it. */}
+      <PageFrame>
+        <Hero />
+        <Services />
+        <Process />
+        <Why />
+        <Team tone="alt" />
+        <Pricing />
+      </PageFrame>
       <Contact tone="alt" />
     </>
   );

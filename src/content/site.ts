@@ -53,7 +53,7 @@ export const site = {
   cta: { label: "Get a quote", href: "/contact" },
 
   hero: {
-    label: "Software & AI studio in Pittsburgh, PA",
+    label: "Software & AI studio",
     headline: "Custom software and AI, built for your business.",
     /** The first line of the headline types through these. The first one is the resting state. */
     typed: [
