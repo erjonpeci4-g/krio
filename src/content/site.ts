@@ -21,7 +21,7 @@ export const site = {
     email: "hello@krio.studio",
     salesEmail: "sales@krio.studio",
     phone: "[US PHONE NUMBER]",
-    calendarUrl: "[CALENDAR BOOKING LINK]",
+    calendarUrl: "https://calendly.com/krio-studio/30min",
     linkedinUrl: "https://www.linkedin.com/company/hellokrio",
   },
 
