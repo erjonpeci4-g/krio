@@ -287,7 +287,7 @@ export function ContactForm() {
           </div>
           <div className="px-5">
             <Line k="to" label="To">
-              Krio
+              Krio <span className="text-muted">&lt;{site.contact.salesEmail}&gt;</span>
             </Line>
             <Line k={`${name}|${email}`} label="From">
               {name || email ? (
