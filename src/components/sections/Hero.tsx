@@ -11,7 +11,7 @@ export function Hero() {
   const { hero, cta } = site;
   return (
     <section aria-labelledby="hero-heading" className="bg-page overflow-hidden">
-      <div className="mx-auto grid w-full max-w-[1376px] items-center gap-8 px-4 pt-8 pb-8 sm:px-6 sm:pt-10 md:grid-cols-[1.15fr_1fr] md:pb-10 lg:px-12">
+      <div className="grid items-center gap-8 px-5 py-8 sm:px-10 sm:py-12 md:grid-cols-[1.15fr_1fr]">
         <Stage>
           <p className="m-rise text-muted mb-6 text-sm sm:text-base">{hero.label}</p>
           <h1

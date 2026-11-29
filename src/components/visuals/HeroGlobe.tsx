@@ -29,14 +29,14 @@ const CB: [number, number] = [-28, 40]; // settled view: both places
 const ZOOM = 18; // close-up on Kosovo
 
 const COLORS = {
-  water: "#cfe6f6",
-  waterEdge: "#a8cbe6",
+  water: "#eef2f5",
+  waterEdge: "#d5dde3",
   grid: "#ffffff",
-  land: "#a9c99a",
-  coast: "#b59b78",
+  land: "#c3cfc7",
+  coast: "#a9b6ae",
   highlight: "#2F6BFF",
   state: "#0B2F8F",
-  ink: "#0B0D10",
+  ink: "#15252D",
 };
 
 // Timeline of the opening, in ms.

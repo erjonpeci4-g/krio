@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  /* Warm off-white page, warm grey bands, near-black ink. */
-  --color-page: #fbfaf7;
-  --color-alt: #f3f1ec;
-  --color-ink: #15130f;
-  --color-muted: #5c574f;
-  --color-line: #e5e1d8;
-  --color-line-strong: #d2ccc0;
-  /* A deeper shade of the logo blue. accent-ink is darker still for small text (4.5:1 on the grey bands). */
-  --color-accent: #2150d8;
-  --color-accent-ink: #1a40b0;
-  --color-accent-soft: #e9eefb;
+  /* Clean, cool slate: white page, light slate bands, deep slate ink, one clear blue. */
+  --color-page: #ffffff;
+  --color-alt: #f4f6f8;
+  --color-ink: #15252d;
+  --color-muted: #5b6e78;
+  --color-line: #e3e8ec;
+  --color-line-strong: #cbd4da;
+  /* accent-ink is darker for small text (4.5:1 on the slate bands). */
+  --color-accent: #2a55c9;
+  --color-accent-ink: #2148ad;
+  --color-accent-soft: #eaf0fb;
 
   /* Sharper corners than the usual template defaults. */
   --radius-lg: 0.375rem;
