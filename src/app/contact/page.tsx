@@ -47,7 +47,7 @@ export default function ContactPage() {
                   <WithPlaceholders text={person.name} />, <span className="text-muted font-normal">{person.role}</span>
                 </p>
                 {shown(person.reply) && (
-                  <p className="text-muted text-sm">
+                  <p className="text-muted mt-2 text-sm">
                     <WithPlaceholders text={person.reply} />
                   </p>
                 )}
