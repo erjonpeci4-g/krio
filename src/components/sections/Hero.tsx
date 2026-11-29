@@ -21,7 +21,7 @@ export function Hero() {
             <span className="sr-only">{hero.headline}</span>
             {/* Three lines reserved so the page below doesn't jump while the words change length. */}
             <span aria-hidden="true" className="block min-h-[3.06em]">
-              <TypeCycle words={hero.typed} once /> <span className="text-muted">{hero.typedTail}</span>
+              <TypeCycle words={hero.typed} once tail={<span className="text-muted">{hero.typedTail}</span>} />
             </span>
           </h1>
           <div className="m-rise mt-7 flex flex-wrap items-center gap-x-6 gap-y-4" style={d(350)}>
@@ -36,6 +36,20 @@ export function Hero() {
               <ArrowRight size={16} strokeWidth={1.75} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
+          {/* What every client gets, in the editor style of the frame. */}
+          <ul
+            className="m-rise text-muted mt-8 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-xs sm:text-[13px]"
+            style={d(500)}
+          >
+            {hero.promises.map((p) => (
+              <li key={p} className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="text-emerald-600">
+                  ✓
+                </span>
+                {p}
+              </li>
+            ))}
+          </ul>
         </Stage>
         <div className="flex justify-center md:justify-end">
           <HeroGlobe />

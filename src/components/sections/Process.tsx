@@ -6,8 +6,8 @@ import { BuildScene, LaunchScene, QuoteScene, TalkScene } from "@/components/vis
 import { useInView, useMotionAllowed } from "@/hooks/use-motion";
 import { site } from "@/content";
 
-/** Each scene loops in 4.2s; autoplay moves on after one loop. */
-const STEP_MS = 4200;
+/** Each scene plays twice (2 x 2s); autoplay moves on after the second time. */
+const STEP_MS = 4000;
 const SCENES = [TalkScene, QuoteScene, BuildScene, LaunchScene];
 
 /** "How it works": four steps, each shown as one simple animation with its line of text below. */
@@ -38,7 +38,7 @@ export function Process() {
   const Scene = SCENES[step];
 
   return (
-    <Section id="process" tone="alt" labelledBy="process-heading">
+    <Section id="process" tone="page" labelledBy="process-heading">
       <SectionHeading id="process-heading">{process.heading}</SectionHeading>
 
       <div ref={ref} className="mt-6 grid gap-5 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-10">

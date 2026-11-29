@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, Newsreader, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader, Space_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/content";
@@ -19,6 +19,13 @@ const newsreader = Newsreader({
   weight: ["400", "500"],
   style: ["normal", "italic"],
   variable: "--font-heading",
+  display: "swap",
+});
+/** Code-style details (bars, numbers, prices): IBM Plex Mono, the sibling of the text font. */
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-code",
   display: "swap",
 });
 const spaceGrotesk = Space_Grotesk({
@@ -52,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-US"
-      className={`${plex.variable} ${newsreader.variable} ${spaceGrotesk.variable}`}
+      className={`${plex.variable} ${newsreader.variable} ${plexMono.variable} ${spaceGrotesk.variable}`}
       suppressHydrationWarning
     >
       <head>

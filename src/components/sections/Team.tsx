@@ -159,7 +159,7 @@ export function Team({ tone = "alt" }: { tone?: "page" | "alt" }) {
                 <span className={`mt-3 block font-semibold ${selected ? "text-accent-ink" : ""}`}>
                   <WithPlaceholders text={m.name} />
                 </span>
-                <span className="text-muted mt-0.5 block text-sm">
+                <span className="text-muted mt-0.5 block font-mono text-xs">
                   <WithPlaceholders text={m.role} />
                 </span>
               </button>

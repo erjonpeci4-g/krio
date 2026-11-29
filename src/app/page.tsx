@@ -35,9 +35,9 @@ export default function Home() {
         <Hero />
         <Services />
         <Process />
-        <Why />
-        <Team tone="alt" />
-        <Pricing />
+        <Why tone="alt" />
+        <Team tone="page" />
+        <Pricing tone="alt" />
       </PageFrame>
       <Contact tone="alt" />
     </>

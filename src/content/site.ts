@@ -70,6 +70,8 @@ export const site = {
       from: { place: "Pennsylvania", label: "Sales team" },
       to: { place: "Kosovo", label: "Your build team" },
     },
+    /** Short promises under the hero buttons. Only things every project really gets. */
+    promises: ["Free quote", "Fixed price, in writing", "Reply within 1 business day"],
     secondary: { label: "See what we build", href: "#services" },
   },
 
@@ -119,7 +121,7 @@ export const site = {
       {
         name: "Project",
         for: "Built and launched for you.",
-        price: "From $3,000",
+        price: "Quoted per project",
         how: "Fixed price for the agreed scope.",
         details: ["Free quote", "Fixed price, in writing", "Launch and handover"],
       },

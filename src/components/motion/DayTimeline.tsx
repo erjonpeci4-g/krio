@@ -117,7 +117,7 @@ export function DayTimeline() {
                     {row.place} <span className="text-muted font-normal">· {row.team}</span>
                   </p>
                   <p className="flex flex-wrap items-center gap-x-2 text-sm">
-                    <span className="font-display text-lg font-semibold whitespace-nowrap tabular-nums">
+                    <span className="font-mono text-base font-medium whitespace-nowrap tabular-nums">
                       {formatHour(local)}
                     </span>
                     <span
