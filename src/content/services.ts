@@ -23,7 +23,7 @@ export const servicePages: ServicePage[] = [
       "Clinics, law firms, contractors, salons, gyms, and any business whose website is missing, slow, or out of date.",
     tools: ["Next.js", "React", "Tailwind CSS", "Vercel"],
     timeline: "Usually 2 weeks to a month, depending on scope",
-    price: "From $3,000",
+    price: "Quoted for your project",
     compare: [
       { today: "Visitors leave before they call.", krio: "A fast site that makes the next step obvious." },
       { today: "The site breaks on a phone.", krio: "Built for phones first." },

@@ -20,6 +20,7 @@
 
   --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), ui-serif, Georgia, serif;
+  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -288,7 +289,25 @@
   animation: pulse 1.6s ease-out infinite;
 }
 
-/* "How it works" scenes: simple looping illustrations (4.2s). Base state is the finished picture. */
+/* Inside the home page frame, each section heading gets a small code-comment number: // 01, // 02 ... */
+.page-frame {
+  counter-reset: section;
+}
+.page-frame h2[id$="-heading"] {
+  counter-increment: section;
+}
+.page-frame h2[id$="-heading"]::before {
+  content: "// " counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-muted);
+}
+
+/* "How it works" scenes: each illustration plays twice (2 x 2s), then rests on its finished picture. */
 .scene * {
   transform-box: fill-box;
 }
@@ -326,11 +345,11 @@
 }
 .sc-pop-0 {
   transform-origin: center bottom;
-  animation: sc-pop-0 4.2s var(--ease) infinite;
+  animation: sc-pop-0 2s var(--ease) 2;
 }
 .sc-grow-0 {
   transform-origin: left center;
-  animation: sc-grow-0 4.2s var(--ease) infinite;
+  animation: sc-grow-0 2s var(--ease) 2;
 }
 @keyframes sc-pop-1 {
   0%,
@@ -366,11 +385,11 @@
 }
 .sc-pop-1 {
   transform-origin: center bottom;
-  animation: sc-pop-1 4.2s var(--ease) infinite;
+  animation: sc-pop-1 2s var(--ease) 2;
 }
 .sc-grow-1 {
   transform-origin: left center;
-  animation: sc-grow-1 4.2s var(--ease) infinite;
+  animation: sc-grow-1 2s var(--ease) 2;
 }
 @keyframes sc-pop-2 {
   0%,
@@ -406,11 +425,11 @@
 }
 .sc-pop-2 {
   transform-origin: center bottom;
-  animation: sc-pop-2 4.2s var(--ease) infinite;
+  animation: sc-pop-2 2s var(--ease) 2;
 }
 .sc-grow-2 {
   transform-origin: left center;
-  animation: sc-grow-2 4.2s var(--ease) infinite;
+  animation: sc-grow-2 2s var(--ease) 2;
 }
 @keyframes sc-pop-3 {
   0%,
@@ -446,11 +465,11 @@
 }
 .sc-pop-3 {
   transform-origin: center bottom;
-  animation: sc-pop-3 4.2s var(--ease) infinite;
+  animation: sc-pop-3 2s var(--ease) 2;
 }
 .sc-grow-3 {
   transform-origin: left center;
-  animation: sc-grow-3 4.2s var(--ease) infinite;
+  animation: sc-grow-3 2s var(--ease) 2;
 }
 @keyframes sc-pop-4 {
   0%,
@@ -486,11 +505,11 @@
 }
 .sc-pop-4 {
   transform-origin: center bottom;
-  animation: sc-pop-4 4.2s var(--ease) infinite;
+  animation: sc-pop-4 2s var(--ease) 2;
 }
 .sc-grow-4 {
   transform-origin: left center;
-  animation: sc-grow-4 4.2s var(--ease) infinite;
+  animation: sc-grow-4 2s var(--ease) 2;
 }
 @keyframes sc-pop-5 {
   0%,
@@ -526,11 +545,11 @@
 }
 .sc-pop-5 {
   transform-origin: center bottom;
-  animation: sc-pop-5 4.2s var(--ease) infinite;
+  animation: sc-pop-5 2s var(--ease) 2;
 }
 .sc-grow-5 {
   transform-origin: left center;
-  animation: sc-grow-5 4.2s var(--ease) infinite;
+  animation: sc-grow-5 2s var(--ease) 2;
 }
 @keyframes sc-type {
   0%,
@@ -542,7 +561,7 @@
   }
 }
 .sc-type {
-  animation: sc-type 0.35s ease-in-out infinite;
+  animation: sc-type 0.35s ease-in-out 11;
 }
 @keyframes sc-blink {
   50% {
@@ -550,7 +569,7 @@
   }
 }
 .sc-blink {
-  animation: sc-blink 1s steps(1) infinite;
+  animation: sc-blink 1s steps(1) 4;
 }
 @keyframes sc-steam {
   0% {
@@ -566,7 +585,7 @@
   }
 }
 .sc-steam {
-  animation: sc-steam 2.4s ease-out infinite;
+  animation: sc-steam 1.4s ease-out 3;
 }
 @keyframes sc-rocket {
   0%,
@@ -582,7 +601,7 @@
   }
 }
 .sc-rocket {
-  animation: sc-rocket 4.2s cubic-bezier(0.5, 0, 0.6, 1) infinite;
+  animation: sc-rocket 2s cubic-bezier(0.5, 0, 0.6, 1) 2;
 }
 @keyframes sc-flame {
   50% {
@@ -591,7 +610,7 @@
 }
 .sc-flame {
   transform-origin: center top;
-  animation: sc-flame 0.2s ease-in-out infinite;
+  animation: sc-flame 0.2s ease-in-out 20;
 }
 @keyframes sc-ring {
   0% {
@@ -605,7 +624,7 @@
 }
 .sc-ring {
   transform-origin: center;
-  animation: sc-ring 1.8s ease-out infinite;
+  animation: sc-ring 1.2s ease-out 3;
 }
 
 /* Motion off: run every animation straight to its end state. */

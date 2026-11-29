@@ -44,7 +44,7 @@ export function PricingPlans() {
               } ${on ? "bg-accent-soft border-b-accent border-b-2" : "hover:bg-alt"}`}
             >
               <span className="font-display text-base font-semibold sm:text-xl">{p.name}</span>
-              <span className="text-muted text-xs sm:text-sm">{p.price}</span>
+              <span className="text-muted font-mono text-xs sm:text-sm">{p.price}</span>
             </button>
           );
         })}
