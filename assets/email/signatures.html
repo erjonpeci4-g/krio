@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krio email signatures</title>
+<style>
+  body{margin:0;padding:40px 24px;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;color:#15252d}
+  h1{font-size:20px;margin:0 0 6px}
+  p.help{color:#5b6e78;margin:0 0 28px;font-size:14px}
+  .card{background:#fff;border:1px solid #e3e8ec;border-radius:8px;padding:24px;margin-bottom:20px;max-width:640px}
+  .card h2{font-size:13px;font-weight:600;color:#5b6e78;margin:0 0 16px;text-transform:uppercase;letter-spacing:.04em}
+  button{margin-top:18px;background:#2a55c9;color:#fff;border:0;border-radius:6px;padding:9px 16px;font-size:14px;cursor:pointer}
+  button.done{background:#15803d}
+</style>
+</head>
+<body>
+<h1>Krio email signatures</h1>
+<p class="help">Click "Copy", then in Outlook go to Settings → Account → Signatures, click in the signature box and press Ctrl+V.</p>
+
+<!-- Each .sig is what gets copied. Inline styles only, so Outlook keeps them. -->
+<div class="card"><h2>erjon@krio.studio</h2>
+<div class="sig">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">
+  <tr>
+    <td style="padding:0 18px 0 0;vertical-align:middle;">
+      <a href="https://www.krio.studio" style="text-decoration:none;"><img src="https://www.krio.studio/email/krio-logo.png" width="86" height="40" alt="Krio" style="display:block;border:0;width:86px;height:40px;"></a>
+    </td>
+    <td style="padding:2px 0 2px 18px;border-left:2px solid #2a55c9;vertical-align:middle;">
+      <div style="font-size:15px;font-weight:bold;color:#15252d;line-height:20px;">Erjon Peci</div>
+      <div style="font-size:13px;color:#5b6e78;line-height:18px;">AI Developer, Krio</div>
+      <div style="font-size:13px;color:#5b6e78;line-height:18px;padding-top:6px;">Software &amp; AI studio · Pittsburgh, PA</div>
+      <div style="font-size:13px;line-height:18px;"><a href="https://www.krio.studio" style="color:#2a55c9;text-decoration:none;">krio.studio</a> <span style="color:#cbd4da;">|</span> <a href="mailto:erjon@krio.studio" style="color:#2a55c9;text-decoration:none;">erjon@krio.studio</a></div>
+    </td>
+  </tr>
+</table>
+</div>
+<button>Copy</button></div>
+
+<div class="card"><h2>sales@krio.studio</h2>
+<div class="sig">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">
+  <tr>
+    <td style="padding:0 18px 0 0;vertical-align:middle;">
+      <a href="https://www.krio.studio" style="text-decoration:none;"><img src="https://www.krio.studio/email/krio-logo.png" width="86" height="40" alt="Krio" style="display:block;border:0;width:86px;height:40px;"></a>
+    </td>
+    <td style="padding:2px 0 2px 18px;border-left:2px solid #2a55c9;vertical-align:middle;">
+      <div style="font-size:15px;font-weight:bold;color:#15252d;line-height:20px;">Krio Sales</div>
+      <div style="font-size:13px;color:#5b6e78;line-height:18px;">Free quotes · Fixed price, in writing</div>
+      <div style="font-size:13px;color:#5b6e78;line-height:18px;padding-top:6px;">Software &amp; AI studio · Pittsburgh, PA</div>
+      <div style="font-size:13px;line-height:18px;"><a href="https://www.krio.studio" style="color:#2a55c9;text-decoration:none;">krio.studio</a> <span style="color:#cbd4da;">|</span> <a href="mailto:sales@krio.studio" style="color:#2a55c9;text-decoration:none;">sales@krio.studio</a></div>
+    </td>
+  </tr>
+</table>
+</div>
+<button>Copy</button></div>
+
+<div class="card"><h2>hello@krio.studio</h2>
+<div class="sig">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">
+  <tr>
+    <td style="padding:0 18px 0 0;vertical-align:middle;">
+      <a href="https://www.krio.studio" style="text-decoration:none;"><img src="https://www.krio.studio/email/krio-logo.png" width="86" height="40" alt="Krio" style="display:block;border:0;width:86px;height:40px;"></a>
+    </td>
+    <td style="padding:2px 0 2px 18px;border-left:2px solid #2a55c9;vertical-align:middle;">
+      <div style="font-size:15px;font-weight:bold;color:#15252d;line-height:20px;">The Krio team</div>
+      <div style="font-size:13px;color:#5b6e78;line-height:18px;">We reply within one business day</div>
+      <div style="font-size:13px;color:#5b6e78;line-height:18px;padding-top:6px;">Software &amp; AI studio · Pittsburgh, PA</div>
+      <div style="font-size:13px;line-height:18px;"><a href="https://www.krio.studio" style="color:#2a55c9;text-decoration:none;">krio.studio</a> <span style="color:#cbd4da;">|</span> <a href="mailto:hello@krio.studio" style="color:#2a55c9;text-decoration:none;">hello@krio.studio</a></div>
+    </td>
+  </tr>
+</table>
+</div>
+<button>Copy</button></div>
+
+<script>
+  document.querySelectorAll("button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var sig = btn.parentElement.querySelector(".sig");
+      var range = document.createRange();
+      range.selectNodeContents(sig);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand("copy");
+      sel.removeAllRanges();
+      btn.textContent = "Copied, now paste in Outlook";
+      btn.className = "done";
+    });
+  });
+</script>
+</body>
+</html>
