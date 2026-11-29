@@ -74,7 +74,7 @@ export async function POST(request: Request) {
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${message}`;
   const html = `<table>${rows
     .map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#4B5563">${k}</td><td>${escape(v)}</td></tr>`)
-    .join("")}</table><p style="white-space:pre-wrap">${escape(message)}</p>`;
+    .join("")}</table><p>${escape(message).replace(/\r?\n/g, "<br>")}</p>`;
 
   try {
     const resend = new Resend(apiKey);
