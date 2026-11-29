@@ -18,7 +18,7 @@ export const site = {
   legalEntity: "Krio",
 
   contact: {
-    email: "[sales@DOMAIN]",
+    email: "hello@krio.studio",
     phone: "[US PHONE NUMBER]",
     calendarUrl: "[CALENDAR BOOKING LINK]",
     linkedinUrl: "https://www.linkedin.com/company/hellokrio",
@@ -155,8 +155,8 @@ export const site = {
       "Tell Krio what you need built and get a clear answer on price and timing, by message or a quick call.",
     firstContact: {
       label: "Your first contact",
-      name: "Leana Kerveshi",
-      role: "Marketing Lead",
+      name: "Erjon Peci",
+      role: "AI Developer",
       reply: "We reply within one business day.",
     },
   },
