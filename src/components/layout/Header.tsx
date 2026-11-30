@@ -45,24 +45,23 @@ function Dropdown({ label, items }: { label: string; items: NavLink[] }) {
           className={`transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
-      {open && (
-        <div id={id} className="absolute top-full left-1/2 z-10 -translate-x-1/2">
-          <ul className="border-line bg-page w-80 rounded-xl border p-2 shadow-[0_12px_32px_-12px_rgba(11,13,16,0.18)]">
-            {items.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="hover:bg-alt block rounded-lg px-3 py-2.5 transition-colors"
-                >
-                  <span className="text-ink block text-[15px] font-medium">{link.label}</span>
-                  {link.description && <span className="text-muted mt-0.5 block text-sm">{link.description}</span>}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {/* Always in the page (hidden until opened) so search engines can follow the links. */}
+      <div id={id} hidden={!open} className="absolute top-full left-1/2 z-10 -translate-x-1/2">
+        <ul className="border-line bg-page w-80 rounded-xl border p-2 shadow-[0_12px_32px_-12px_rgba(11,13,16,0.18)]">
+          {items.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="hover:bg-alt block rounded-lg px-3 py-2.5 transition-colors"
+              >
+                <span className="text-ink block text-[15px] font-medium">{link.label}</span>
+                {link.description && <span className="text-muted mt-0.5 block text-sm">{link.description}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </li>
   );
 }
