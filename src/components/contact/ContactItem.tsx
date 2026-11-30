@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Mail, MessageSquare, Phone } from "lucide-react";
+import { Mail, MessageSquare } from "lucide-react";
 import { WithPlaceholders } from "@/components/ui";
 import { isPlaceholder } from "@/lib/placeholders";
 
@@ -13,13 +13,12 @@ function LinkedInIcon({ size }: { size: number }) {
   );
 }
 
-type Kind = "message" | "email" | "phone" | "linkedin";
+type Kind = "message" | "email" | "linkedin";
 
-const LABEL: Record<Kind, string> = { message: "Contact form", email: "Email", phone: "Phone", linkedin: "LinkedIn" };
+const LABEL: Record<Kind, string> = { message: "Contact form", email: "Email", linkedin: "LinkedIn" };
 
 function href(kind: Kind, value: string) {
   if (kind === "email") return `mailto:${value}`;
-  if (kind === "phone") return `tel:${value.replace(/[^+\d]/g, "")}`;
   return value;
 }
 
@@ -45,8 +44,6 @@ export function ContactItem({
       <MessageSquare size={iconSize} strokeWidth={1.75} aria-hidden="true" />
     ) : kind === "email" ? (
       <Mail size={iconSize} strokeWidth={1.75} aria-hidden="true" />
-    ) : kind === "phone" ? (
-      <Phone size={iconSize} strokeWidth={1.75} aria-hidden="true" />
     ) : (
       <LinkedInIcon size={iconSize - 2} />
     );

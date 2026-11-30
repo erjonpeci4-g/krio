@@ -20,7 +20,6 @@ export const site = {
   contact: {
     email: "hello@krio.studio",
     salesEmail: "sales@krio.studio",
-    phone: "[US PHONE NUMBER]",
     calendarUrl: "https://calendly.com/krio-studio/30min",
     linkedinUrl: "https://www.linkedin.com/company/hellokrio",
   },
