@@ -30,7 +30,6 @@ function Face({ member, size, className = "" }: { member: TeamMember; size: numb
         height={size}
         className={`h-full w-full object-cover ${className}`}
         sizes={`${size}px`}
-        quality={100}
         unoptimized
       />
     );
