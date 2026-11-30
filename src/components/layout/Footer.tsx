@@ -10,7 +10,7 @@ const heading = "mb-4 font-sans text-sm font-semibold text-ink";
 const column = "shrink-0 border-l border-line pl-6 text-sm sm:pl-10";
 
 export function Footer() {
-  const { email, phone, linkedinUrl } = site.contact;
+  const { email, linkedinUrl } = site.contact;
   const year = new Date().getFullYear();
 
   return (
@@ -31,11 +31,6 @@ export function Footer() {
             {shown(email) && (
               <li>
                 <ContactItem kind="email" value={email} small />
-              </li>
-            )}
-            {shown(phone) && (
-              <li>
-                <ContactItem kind="phone" value={phone} small />
               </li>
             )}
             {shown(linkedinUrl) && (

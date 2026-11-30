@@ -4,20 +4,15 @@ import { ContactItem } from "@/components/contact/ContactItem";
 import { site } from "@/content";
 import { isPlaceholder, shown } from "@/lib/placeholders";
 
-/** Email, phone, LinkedIn and the calendar button. Unfilled ones are hidden on the live site. */
+/** Email, LinkedIn and the calendar button. Unfilled ones are hidden on the live site. */
 export function ContactLinks() {
-  const { salesEmail: email, phone, linkedinUrl, calendarUrl } = site.contact;
+  const { salesEmail: email, linkedinUrl, calendarUrl } = site.contact;
   return (
     <div>
       <ul className="space-y-3">
         {shown(email) && (
           <li>
             <ContactItem kind="email" value={email} />
-          </li>
-        )}
-        {shown(phone) && (
-          <li>
-            <ContactItem kind="phone" value={phone} />
           </li>
         )}
         {shown(linkedinUrl) && (
