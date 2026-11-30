@@ -61,8 +61,14 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-2xl font-semibold">Ask us to delete your data</h2>
           <p className="text-muted mt-3">
-            Email <WithPlaceholders text={site.contact.email} fallback="us through the contact page" /> and ask us to
-            delete what you sent. We will confirm once it is done.
+            Email{" "}
+            <a
+              href={`mailto:${site.contact.email}`}
+              className="text-accent-ink font-medium underline underline-offset-2"
+            >
+              {site.contact.email}
+            </a>{" "}
+            and ask us to delete what you sent. We will confirm once it is done.
           </p>
         </section>
 
