@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <h1 className="text-4xl leading-tight font-semibold sm:text-5xl">Privacy policy</h1>
       {showPlaceholders && (
         <p className="text-muted mt-4 text-sm">
-          Last updated: <WithPlaceholders text="[DATE]" />
+          Last updated: November 30, 2026
         </p>
       )}
 
