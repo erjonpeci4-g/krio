@@ -13,11 +13,7 @@ export default function PrivacyPage() {
   return (
     <article className="mx-auto w-full max-w-3xl px-4 py-20 sm:px-6 sm:py-28">
       <h1 className="text-4xl leading-tight font-semibold sm:text-5xl">Privacy policy</h1>
-      {showPlaceholders && (
-        <p className="text-muted mt-4 text-sm">
-          Last updated: November 30, 2026
-        </p>
-      )}
+      {showPlaceholders && <p className="text-muted mt-4 text-sm">Last updated: November 30, 2026</p>}
 
       <div className="mt-12 space-y-10 text-[17px] leading-relaxed">
         <section>
