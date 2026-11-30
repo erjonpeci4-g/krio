@@ -1,37 +1,28 @@
-import { ArrowRight, CalendarDays, Mail, Phone } from "lucide-react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import { WithPlaceholders, buttonStyles } from "@/components/ui";
+import { ContactItem } from "@/components/contact/ContactItem";
 import { site } from "@/content";
 import { isPlaceholder, shown } from "@/lib/placeholders";
 
-/** Email, phone and calendar link. Unfilled ones are hidden on the live site. */
+/** Email, phone, LinkedIn and the calendar button. Unfilled ones are hidden on the live site. */
 export function ContactLinks() {
-  const { salesEmail: email, phone, calendarUrl } = site.contact;
-  const icon = "shrink-0 text-accent-ink";
+  const { salesEmail: email, phone, linkedinUrl, calendarUrl } = site.contact;
   return (
     <div>
       <ul className="space-y-3">
         {shown(email) && (
-          <li className="flex items-center gap-3">
-            <Mail size={18} strokeWidth={1.75} className={icon} aria-hidden="true" />
-            {isPlaceholder(email) ? (
-              <WithPlaceholders text={email} />
-            ) : (
-              <a href={`mailto:${email}`} className="hover:text-accent-ink">
-                {email}
-              </a>
-            )}
+          <li>
+            <ContactItem kind="email" value={email} />
           </li>
         )}
         {shown(phone) && (
-          <li className="flex items-center gap-3">
-            <Phone size={18} strokeWidth={1.75} className={icon} aria-hidden="true" />
-            {isPlaceholder(phone) ? (
-              <WithPlaceholders text={phone} />
-            ) : (
-              <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="hover:text-accent-ink">
-                {phone}
-              </a>
-            )}
+          <li>
+            <ContactItem kind="phone" value={phone} />
+          </li>
+        )}
+        {shown(linkedinUrl) && (
+          <li>
+            <ContactItem kind="linkedin" value={linkedinUrl} text="Follow Krio on LinkedIn" />
           </li>
         )}
       </ul>
