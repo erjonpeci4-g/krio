@@ -1,4 +1,4 @@
-import { CalendarDays, Mail, Phone } from "lucide-react";
+import { ArrowRight, CalendarDays, Mail, Phone } from "lucide-react";
 import { WithPlaceholders, buttonStyles } from "@/components/ui";
 import { site } from "@/content";
 import { isPlaceholder, shown } from "@/lib/placeholders";
@@ -42,9 +42,20 @@ export function ContactLinks() {
             <WithPlaceholders text={calendarUrl} />
           </p>
         ) : (
-          <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className={`${buttonStyles.secondary} mt-5`}>
+          <a
+            href={calendarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${buttonStyles.primary} group mt-5 shadow-sm`}
+          >
             <CalendarDays size={18} strokeWidth={1.75} aria-hidden="true" />
             Pick a time on our calendar
+            <ArrowRight
+              size={16}
+              strokeWidth={2}
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-0.5"
+            />
           </a>
         ))}
     </div>
